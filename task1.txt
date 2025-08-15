@@ -1,0 +1,13 @@
+1. //*[@id='Добро_пожаловать_в_Википедию,']
+2. //*[@id='coll-download-as-rl']
+3. //*[@id='main-tfa']//*[@class='mw-halign-right']//*[@class='mw-file-element']
+4. //tt[contains(text(), 'Редактировать просто — что введёшь, то и увидишь.')]
+5. //label[@for='wpName1']
+6. //input[@id='wpName1']
+7. //label[@for='wpPassword1']
+8. //input[@id='wpPassword1']
+9. //input[@id='wpRemember']
+10. //button[@id='wpLoginAttempt']
+11. //*[contains(@class, 'mw-userlogin-help')]//a
+12. //a[@title='Служебная:Сброс пароля']
+13. //a[@id='mw-createaccount-join']
