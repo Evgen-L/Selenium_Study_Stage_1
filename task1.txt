@@ -11,3 +11,18 @@
 11. //*[contains(@class, 'mw-userlogin-help')]//a
 12. //a[@title='Служебная:Сброс пароля']
 13. //a[@id='mw-createaccount-join']
+
+Задание под звёздочкой
+1. -
+2. //*[@id='coll-download-as-rl']//a
+3. -
+4. //tbody//tr[4]//td[2]
+5. //label[@for='wpName1']
+6. //input[@id='wpName1']
+7. //label[@for='wpPassword1']
+8. //input[@id='wpPassword1']
+9. //input[@id='wpRemember']
+10. //button[@id='wpLoginAttempt']
+11. //*[contains(@class, 'mw-userlogin-help')]//a
+12. -
+13. //a[@id='mw-createaccount-join']
