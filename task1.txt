@@ -1,5 +1,5 @@
 1. //*[@id='Добро_пожаловать_в_Википедию,']
-2. //*[@id='coll-download-as-rl']
+2. //*[@id='coll-download-as-rl']//a
 3. //*[@id='main-tfa']//*[@class='mw-halign-right']//*[@class='mw-file-element']
 4. //tt[contains(text(), 'Редактировать просто — что введёшь, то и увидишь.')]
 5. //label[@for='wpName1']
