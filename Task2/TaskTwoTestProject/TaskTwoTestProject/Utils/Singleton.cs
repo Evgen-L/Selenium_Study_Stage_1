@@ -8,7 +8,7 @@ public abstract class Singleton<T> where T : class, new()
     {
         get
         {
-            if (_instance == null)
+            if (_instance is null)
                 _instance = new T();
             return _instance;
         }
