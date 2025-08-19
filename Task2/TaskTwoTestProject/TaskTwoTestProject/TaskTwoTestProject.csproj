@@ -27,4 +27,11 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Data\" />
+      <Folder Include="Pages\" />
+      <Folder Include="Tests\" />
+      <Folder Include="Utils\" />
+    </ItemGroup>
+
 </Project>
