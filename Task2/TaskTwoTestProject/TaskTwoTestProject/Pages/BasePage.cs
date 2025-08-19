@@ -1,0 +1,31 @@
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
+
+namespace TaskTwoTestProject.Pages;
+
+public abstract class BasePage
+{
+    protected readonly IWebDriver _driver;
+    protected readonly WebDriverWait _waiter;
+
+    private const int WAIT_SECONDS_TIME = 15;
+
+    public BasePage(IWebDriver driver)
+    {
+        _driver = driver;
+        _waiter = new WebDriverWait(_driver, TimeSpan.FromSeconds(WAIT_SECONDS_TIME));
+    }
+    
+    public BasePage(IWebDriver driver, int waitingTime)
+    {
+        _driver = driver;
+        _waiter = new WebDriverWait(_driver, TimeSpan.FromSeconds(waitingTime));
+    }
+    
+    protected IWebElement FindElement(By by) => _waiter.Until(d => _driver.FindElement(by));
+
+    // protected bool IsElementVisible(By by)
+    // {
+    //     
+    // }
+}

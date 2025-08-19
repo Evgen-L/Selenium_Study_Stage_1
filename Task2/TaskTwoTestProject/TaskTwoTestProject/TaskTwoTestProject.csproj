@@ -29,7 +29,6 @@
 
     <ItemGroup>
       <Folder Include="Data\" />
-      <Folder Include="Pages\" />
       <Folder Include="Tests\" />
     </ItemGroup>
 
