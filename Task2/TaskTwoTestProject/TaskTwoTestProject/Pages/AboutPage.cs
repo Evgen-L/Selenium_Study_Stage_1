@@ -18,7 +18,7 @@ public class AboutPage : BasePage
     
     private int GetUsersInGame()
     {
-        var element = FindElement(searchUsersInOnline);
+        var element = FindElement(searchUsersInGame);
         string text = element.Text;             
         string numberOnly = text.ToLower().Replace("в сети", "").Trim();
         return int.Parse(numberOnly.Replace(",", "")); 
