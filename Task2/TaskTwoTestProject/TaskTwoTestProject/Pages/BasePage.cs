@@ -7,7 +7,9 @@ public abstract class BasePage
 {
     protected readonly IWebDriver _driver;
     protected readonly WebDriverWait _waiter;
-
+    
+    protected abstract By UniqueElement { get; }
+    
     private const int WAIT_SECONDS_TIME = 15;
 
     public BasePage(IWebDriver driver)
@@ -24,8 +26,20 @@ public abstract class BasePage
     
     protected IWebElement FindElement(By by) => _waiter.Until(d => _driver.FindElement(by));
 
-    // protected bool IsElementVisible(By by)
-    // {
-    //     
-    // }
+    protected bool IsElementVisible(By by)
+    {
+        try
+        {
+            return FindElement(by).Displayed;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+    
+    public bool IsLoaded()
+    {
+        return IsElementVisible(UniqueElement);
+    }
 }
