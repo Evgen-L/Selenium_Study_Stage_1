@@ -7,6 +7,8 @@ public class AboutPage : BasePage
     protected By searchUsersInOnline = By.XPath("//*[@class='online_stat' and contains(., 'online')]");
     protected By searchUsersInGame = By.XPath("//*[@class='online_stat' and contains(., 'playing now')]");
     
+    protected By searchStoreButton = By.XPath("//*[@alt='Link to the Steam Homepage']");
+    
     protected override By UniqueElement { get => searchUsersInOnline; }
     
     public AboutPage(IWebDriver driver) : base(driver)
@@ -30,5 +32,10 @@ public class AboutPage : BasePage
         string text = element.Text;             
         string numberOnly = text.ToLower().Replace("online", "").Trim();
         return int.Parse(numberOnly.Replace(",", "")); 
+    }
+
+    public void ClickOnStoreButton()
+    {
+        FindElement(searchStoreButton).Click();
     }
 }
