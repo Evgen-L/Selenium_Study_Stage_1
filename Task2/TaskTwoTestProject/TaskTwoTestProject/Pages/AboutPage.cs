@@ -15,10 +15,8 @@ public class AboutPage : BasePage
     {
         
     }
-
-    public bool IsPlayersLessOnline() => GetUsersInGame() < GetUsersInOnline(); 
     
-    private int GetUsersInGame()
+    public int GetUsersInGame()
     {
         var element = FindElement(searchUsersInGame);
         string text = element.Text;             
@@ -26,7 +24,7 @@ public class AboutPage : BasePage
         return int.Parse(numberOnly.Replace(",", "")); 
     }
     
-    private int GetUsersInOnline()
+    public int GetUsersInOnline()
     {
         var element = FindElement(searchUsersInOnline);
         string text = element.Text;             
