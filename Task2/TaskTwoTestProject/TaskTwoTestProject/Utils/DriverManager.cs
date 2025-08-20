@@ -13,6 +13,7 @@ public class DriverManager : Singleton<DriverManager>
         {
             ChromeOptions options = new ChromeOptions();
             options.AddArgument("--incognito");
+            options.AddArgument("--lang=en");
             _driver = new ChromeDriver(options);
             _driver.Manage().Window.Maximize();
         }
