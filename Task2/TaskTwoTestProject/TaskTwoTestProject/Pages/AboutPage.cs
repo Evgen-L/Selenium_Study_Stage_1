@@ -27,7 +27,7 @@ public class AboutPage : BasePage
         return int.Parse(numberOnly.Replace(",", "")); 
     }
 
-    public void ClickOnStoreButton()
+    public void ClickStoreButton()
     {
         FindElement(searchStoreButton).Click();
     }
