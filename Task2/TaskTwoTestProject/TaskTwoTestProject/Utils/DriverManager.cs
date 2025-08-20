@@ -24,6 +24,6 @@ public class DriverManager : Singleton<DriverManager>
     {
         if (_driver is null) return;
         _driver.Quit();
-        
+        _driver = null;
     }
 }

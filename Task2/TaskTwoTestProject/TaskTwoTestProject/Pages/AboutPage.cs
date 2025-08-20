@@ -16,19 +16,14 @@ public class AboutPage : BasePage
         
     }
     
-    public int GetUsersInGame()
-    {
-        var element = FindElement(searchUsersInGame);
-        string text = element.Text;             
-        string numberOnly = text.ToLower().Replace("playing now", "").Trim();
-        return int.Parse(numberOnly.Replace(",", "")); 
-    }
+    public int GetUsersInGame() => ExtractNumber(searchUsersInGame, "playing now");
+    public int GetUsersInOnline() => ExtractNumber(searchUsersInOnline, "online");
     
-    public int GetUsersInOnline()
+    private int ExtractNumber(By locator, string textToRemove)
     {
-        var element = FindElement(searchUsersInOnline);
+        var element = FindElement(locator);
         string text = element.Text;             
-        string numberOnly = text.ToLower().Replace("online", "").Trim();
+        string numberOnly = text.Replace(textToRemove, "", StringComparison.OrdinalIgnoreCase).Trim();
         return int.Parse(numberOnly.Replace(",", "")); 
     }
 
