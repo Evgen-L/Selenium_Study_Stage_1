@@ -4,8 +4,8 @@ namespace TaskTwoTestProject.Pages;
 
 public class AboutPage : BasePage
 {
-    protected By searchUsersInOnline = By.XPath("//*[@class='online_stat' and contains(., 'в сети')]");
-    protected By searchUsersInGame = By.XPath("//*[@class='online_stat' and contains(., 'в игре')]");
+    protected By searchUsersInOnline = By.XPath("//*[@class='online_stat' and contains(., 'online')]");
+    protected By searchUsersInGame = By.XPath("//*[@class='online_stat' and contains(., 'playing now')]");
     
     protected override By UniqueElement { get => searchUsersInOnline; }
     
@@ -20,7 +20,7 @@ public class AboutPage : BasePage
     {
         var element = FindElement(searchUsersInGame);
         string text = element.Text;             
-        string numberOnly = text.ToLower().Replace("в сети", "").Trim();
+        string numberOnly = text.ToLower().Replace("playing now", "").Trim();
         return int.Parse(numberOnly.Replace(",", "")); 
     }
     
@@ -28,7 +28,7 @@ public class AboutPage : BasePage
     {
         var element = FindElement(searchUsersInOnline);
         string text = element.Text;             
-        string numberOnly = text.ToLower().Replace("в сети", "").Trim();
+        string numberOnly = text.ToLower().Replace("online", "").Trim();
         return int.Parse(numberOnly.Replace(",", "")); 
     }
 }
