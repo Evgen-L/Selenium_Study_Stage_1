@@ -1,30 +1,18 @@
-using OpenQA.Selenium;
+using TaskTwoTestProject.Core;
 using TaskTwoTestProject.Pages;
 using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.SteamTests
 {
     [TestFixture]
-    public class PlayersStatsTests
+    public class PlayersStatsTest : BaseSteamTest
     {
-#pragma warning disable NUnit1032
-        private IWebDriver _driver;
-#pragma warning restore NUnit1032
-        
-        [SetUp]
-        public void SetUp()
-        {
-            _driver = DriverManager.Instance.GetDriver();
-            _driver.Navigate().GoToUrl("https://store.steampowered.com/");
-        }
-        
-
         [Test]
-        public void IsUsersInGame_Less_OnlineUsers()
+        public void IsUsersInGameLessOnlineUsers()
         {
-            HomePage homePage = new HomePage(_driver);
-            AboutPage aboutPage = new AboutPage(_driver);
-            StorePage storePage = new StorePage(_driver);
+            HomePage homePage = new HomePage(DriverManager.Instance.GetDriver());
+            AboutPage aboutPage = new AboutPage(DriverManager.Instance.GetDriver());
+            StorePage storePage = new StorePage(DriverManager.Instance.GetDriver());
             
             Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
             homePage.ClickAbout();
@@ -37,12 +25,6 @@ namespace TaskTwoTestProject.SteamTests
             
             aboutPage.ClickStoreButton();
             Assert.IsTrue(storePage.IsLoaded(), "Store page did not load");
-        }
-        
-        [TearDown]
-        public void TearDown()
-        {
-            DriverManager.Instance.QuitDriver();
         }
     }
 }
