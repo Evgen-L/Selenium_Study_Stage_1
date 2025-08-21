@@ -1,0 +1,11 @@
+{
+  "DriverSettings": {
+    "Headless": false,
+    "Maximize": true,
+    "Incognito": true,
+    "Timeout": 5,
+    "Locale": "en-US",
+    "Browser": "chrome",
+    "HomeUrl": "https://store.steampowered.com/"
+  }
+}
