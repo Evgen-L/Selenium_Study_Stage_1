@@ -10,6 +10,8 @@ public class HomePage : BasePage
     private readonly By searchAboutButton = By.XPath("//*[@class='supernav_container']//a[contains(@href, 'about')]");
     protected override By UniqueElement => searchStoreNavBar;
     
+    private const string SEARCH_MENU_BUTTON = "//a[@class='pulldown_desktop' and contains(., '{0}')]";
+    
     public SubMenuPage SubMenuPage => new SubMenuPage(_driver);
 
     public HomePage(IWebDriver driver) : base(driver)
@@ -24,7 +26,7 @@ public class HomePage : BasePage
 
     public void HoverOnMenuButton(string buttonName)
     {
-        IWebElement button = FindElement(By.XPath($"//a[@class='pulldown_desktop' and contains(., '{buttonName}')]"));
+        IWebElement button = FindElement(By.XPath(string.Format(SEARCH_MENU_BUTTON, buttonName)));
         
         new Actions(_driver).MoveToElement(button).Perform();
     }
