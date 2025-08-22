@@ -24,7 +24,7 @@ public abstract class BasePage
         _waiter = new WebDriverWait(_driver, TimeSpan.FromSeconds(waitingTime));
     }
     
-    protected IWebElement FindElement(By by) => _waiter.Until(d => _driver.FindElement(by));
+    protected IWebElement FindElement(By by) => _driver.FindElement(by);
 
     protected bool IsElementVisible(By by)
     {
