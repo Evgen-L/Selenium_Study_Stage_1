@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace TaskTwoTestProject.Utils;
 
@@ -16,7 +17,13 @@ public static class JsonHelper
 
         var json = File.ReadAllText(path);
 
-        var result = JsonSerializer.Deserialize<T>(json);
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            Converters = { new JsonStringEnumConverter() }
+        };
+        
+        var result = JsonSerializer.Deserialize<T>(json, options);
 
         if (result == null)
             throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
