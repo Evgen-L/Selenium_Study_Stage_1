@@ -1,3 +1,5 @@
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using TaskTwoTestProject.Models;
 using TaskTwoTestProject.Utils;
 
@@ -12,6 +14,33 @@ public abstract class BaseSteamTest
         
         DriverManager.Instance.SetSettings(settings);
         DriverManager.Instance.GetDriver().Navigate().GoToUrl(settings.HomeUrl);
+    }
+    
+    public void WaitAndCloseCookiePopup()
+    {
+        var driver = DriverManager.Instance.GetDriver();
+        WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(5));
+
+        
+        try
+        {
+            var popup = wait.Until(drv => drv.FindElement(By.Id("cookiePrefPopup")));
+
+            if (popup.Displayed)
+            {
+                var button = driver.FindElement(By.Id("acceptAllButton"));
+                button.Click();
+            }
+            
+        }
+        catch (WebDriverTimeoutException)
+        {
+            
+        }
+        catch (NoSuchElementException)
+        {
+            
+        }
     }
 
     [TearDown]
