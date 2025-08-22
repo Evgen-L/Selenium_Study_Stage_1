@@ -1,5 +1,4 @@
 using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 using TaskTwoTestProject.Models;
 
 namespace TaskTwoTestProject.Pages;
@@ -59,8 +58,7 @@ public class TopSellersFilterPage : BasePage
             searchInput.Clear();
             searchInput.SendKeys(tag);
             
-            WebDriverWait wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(5));
-            var result = wait.Until(drv =>
+            var result = _waiter.Until(drv =>
                 block.FindElement(By.XPath(String.Format(SEARCH_FILTER, tag)))
             );
 
@@ -80,8 +78,7 @@ public class TopSellersFilterPage : BasePage
         {
             block.Click();
             
-            WebDriverWait wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(5));
-            wait.Until(d => !block.GetAttribute("class").Contains("collapsed"));
+            _waiter.Until(d => !block.GetAttribute("class").Contains("collapsed"));
         }
 
         return block;
