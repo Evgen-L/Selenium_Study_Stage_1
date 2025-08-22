@@ -9,13 +9,17 @@ public class TopSellersFilterPage : BasePage
     protected override By UniqueElement => searchPageHeader;
 
     private const string SEARCH_FILTER_BLOCK = "//*[contains(@class,'search_collapse_block') and contains(., '{0}')]";
-    private const string SEARCH_FILTER = ".//*[@class='tab_filter_control_row ' and contains(., '{0}')]";  
+    private const string SEARCH_FILTER = "//*[@class = 'tab_filter_control_row ']//*[@class='tab_filter_control_label' and normalize-space(text()) = '{0}']";  
     private const string SEARCH_TAG_INPUT = "//input[@id='TagSuggest']";  
     
     public TopSellersFilterPage(IWebDriver driver) : base(driver)
     {
     }
     
+    /// <summary>
+    /// Тут конечно лучше page классы создать для этих фильтров, хотя от switch все равно не удасться избавиться
+    /// </summary>
+    /// <param name="filters"></param>
     public void ApplyFilters(List<FilterData> filters)
     {
         foreach (var filter in filters)
