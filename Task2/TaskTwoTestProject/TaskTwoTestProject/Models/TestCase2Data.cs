@@ -4,12 +4,18 @@ public class TestCase2Data
 {
     public string Menu { get; set; }
     public string SubMenu { get; set; }
-    public FiltersData Filters { get; set; }
+    public FilterData Filters { get; set; }
 }
 
-public class FiltersData
+public class FilterData
 {
-    public string OS { get; set; }
-    public string Players { get; set; }
-    public string Tags { get; set; }
+    public FilterType Type { get; set; }
+    public string Key { get; set; }            
+    public List<string> Values { get; set; }   
+}
+
+public enum FilterType
+{
+    Default, 
+    Tag     
 }

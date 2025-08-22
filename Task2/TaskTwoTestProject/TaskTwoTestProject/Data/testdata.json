@@ -1,9 +1,22 @@
 {
   "Menu": "New & Noteworthy",
   "SubMenu": "Top Sellers",
-  "Filters": {
-    "OS": "SteamOS + Linux",
-    "Players": "LAN Co-op",
-    "Tags": "Action"
-  }
+
+  "Filters": [
+    {
+      "Type": "Default",
+      "Key": "OS",
+      "Values": [ "SteamOS + Linux" ]
+    },
+    {
+      "Type": "Default",
+      "Key": "number of players",
+      "Values": [ "LAN Co-op" ]
+    },
+    {
+      "Type": "Tag",
+      "Key": "tag",
+      "Values": [ "Action" ]
+    }
+  ]
 }
