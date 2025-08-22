@@ -10,7 +10,7 @@ public class HomePage : BasePage
     private readonly By searchAboutButton = By.XPath("//*[@class='supernav_container']//a[contains(@href, 'about')]");
     protected override By UniqueElement => searchStoreNavBar;
     
-    private const string SEARCH_MENU_BUTTON = "//a[@class='pulldown_desktop' and contains(., '{0}')]";
+    private const string SEARCH_MENU_BUTTON = "//a[@class='pulldown_desktop' and normalize-space(text())='{0}']";
     
     public SubMenuPage SubMenuPage => new SubMenuPage(_driver);
 
