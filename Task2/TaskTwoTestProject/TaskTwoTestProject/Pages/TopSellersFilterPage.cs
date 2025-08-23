@@ -19,60 +19,60 @@ public class TopSellersFilterPage : BasePage
         _loading = new LoadingThrobber(driver);
     }
     
-    /// <summary>
-    /// Тут конечно лучше page классы создать для этих фильтров, хотя от switch все равно не удасться избавиться
-    /// </summary>
-    /// <param name="filters"></param>
-    public void ApplyFilters(List<FilterData> filters)
+    public bool ApplyFilterValue(FilterData filter, string value)
     {
-        foreach (var filter in filters)
+        switch (filter.Type)
         {
-            switch (filter.Type)
-            {
-                case FilterType.Default:
-                    ApplyDefaultFilter(filter.Key, filter.Values);
-                    break;
+            case FilterType.Default:
+                return ApplyDefaultFilterValue(filter.Key, value);
 
-                case FilterType.Tag:
-                    ApplyTagFilter(filter.Values);
-                    break;
-            }
+            case FilterType.Tag:
+                return ApplyTagFilterValue(value);
         }
-    }
 
-    private void ApplyDefaultFilter(string key, List<string> values)
+        return false;
+    }
+    
+    private bool ApplyDefaultFilterValue(string key, string value)
     {
         var block = ExpandBlockIfCollapsed(key);
         
-        foreach (var value in values)
+        var checkboxLabel = block.FindElement(By.XPath(string.Format(SEARCH_FILTER, value)));
+        
+        var container = checkboxLabel.FindElement(By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')]"));
+        
+        if (!container.GetAttribute("class").Contains("checked"))
         {
-            var checkbox = block.FindElement(By.XPath(string.Format(SEARCH_FILTER, value)));
-            if (!checkbox.Selected)
-            {
-                checkbox.Click();
-            }
+            checkboxLabel.Click();
         }
+        
+        return container.GetAttribute("class").Contains("checked");
     }
-
-    private void ApplyTagFilter(List<string> values)
+    
+    
+    private bool ApplyTagFilterValue(string value)
     {
         var block = ExpandBlockIfCollapsed("Tag");
         
         var searchInput = block.FindElement(By.XPath(SEARCH_TAG_INPUT));
 
-        foreach (var tag in values)
-        {
-            searchInput.Clear();
-            searchInput.SendKeys(tag);
+        searchInput.Clear();
+        searchInput.SendKeys(value);
             
-            var result = _waiter.Until(drv =>
-                block.FindElement(By.XPath(String.Format(SEARCH_FILTER, tag)))
-            );
+        var tagLabel = _waiter.Until(drv =>
+            block.FindElement(By.XPath(String.Format(SEARCH_FILTER, value)))
+        );
 
-            result.Click();
+        var container = tagLabel.FindElement(By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')]"));
+
+        if (!container.GetAttribute("class").Contains("checked"))
+        {
+            tagLabel.Click();
         }
         
         searchInput.Clear();
+        
+        return container.GetAttribute("class").Contains("checked");
     }
     
     private IWebElement ExpandBlockIfCollapsed(string key)
