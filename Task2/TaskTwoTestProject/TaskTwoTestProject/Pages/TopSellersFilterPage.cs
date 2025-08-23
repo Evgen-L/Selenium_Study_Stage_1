@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using OpenQA.Selenium;
 using TaskTwoTestProject.Models;
 
@@ -6,6 +7,10 @@ namespace TaskTwoTestProject.Pages;
 public class TopSellersFilterPage : BasePage
 {
     private readonly By searchPageHeader = By.XPath("//*[@class='pageheader full']");
+    private readonly By searchResultMatchesTitle = By.XPath("//*[@class='search_results_count']");
+    private readonly By searchResultMatchesElement = By.XPath("//*[contains(@class,'search_result_row')]");
+    private readonly By searchCheckboxContainer = By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')] ");
+
     protected override By UniqueElement => searchPageHeader;
 
     private const string SEARCH_FILTER_BLOCK = "//*[contains(@class,'search_collapse_block') and contains(., '{0}')]";
@@ -63,7 +68,7 @@ public class TopSellersFilterPage : BasePage
             block.FindElement(By.XPath(String.Format(SEARCH_FILTER, value)))
         );
 
-        var container = tagLabel.FindElement(By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')]"));
+        var container = tagLabel.FindElement(searchCheckboxContainer);
 
         if (!container.GetAttribute("class").Contains("checked"))
         {
@@ -91,7 +96,7 @@ public class TopSellersFilterPage : BasePage
         return block;
     }
     
-    public IReadOnlyCollection<IWebElement> GetAllGames()
+    public int GetGameCardsNum()
     {
         int previousCount = 0;
         int sameCountTries = 0;
@@ -100,14 +105,14 @@ public class TopSellersFilterPage : BasePage
 
         while (sameCountTries < 2)
         {
-            var games = _driver.FindElements(By.CssSelector(".search_result_row"));
+            var games = _driver.FindElements(searchResultMatchesElement);
             firstGame = games.First();
             var lastGame = games.Last();
 
             ScrollToElement(lastGame);   
             _loading.WaitForLoading();             
 
-            games = _driver.FindElements(By.CssSelector(".search_result_row"));
+            games = _driver.FindElements(searchResultMatchesElement);
 
             if (games.Count > previousCount)
             {
@@ -121,6 +126,7 @@ public class TopSellersFilterPage : BasePage
         }
 
         ScrollToElement(firstGame);
-        return _driver.FindElements(By.CssSelector(".search_result_row"));
+        return _driver.FindElements(searchResultMatchesElement).Count;
+    }
     }
 }
