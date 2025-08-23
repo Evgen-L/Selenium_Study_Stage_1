@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
 
 namespace TaskTwoTestProject.Pages;
@@ -41,5 +42,14 @@ public abstract class BasePage
     public bool IsLoaded()
     {
         return IsElementVisible(UniqueElement);
+    }
+    
+    protected void ScrollToElement(IWebElement element)
+    {
+        if (element is null) return;
+        
+        new Actions(_driver)
+            .MoveToElement(element)
+            .Perform();
     }
 }

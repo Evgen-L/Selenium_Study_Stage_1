@@ -12,8 +12,9 @@ public class TopSellersPage : BasePage
 
     public void ScrollToMoreButton()
     {
-        IWebElement button = FindElement(searchBrowseMoreButton);
-        new Actions(_driver).ScrollToElement(button).Perform();
+        ScrollToElement(FindElement(searchBrowseMoreButton));
+        // IWebElement button = FindElement(searchBrowseMoreButton);
+        // new Actions(_driver).ScrollToElement(button).Perform();
     }
 
     public void ClickMoreButton()
