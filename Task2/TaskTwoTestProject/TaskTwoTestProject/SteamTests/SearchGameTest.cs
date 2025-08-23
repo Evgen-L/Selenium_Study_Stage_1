@@ -45,7 +45,7 @@ public class SearchGameTest : BaseSteamTest
         
         bannerForm.WaitAndCloseCookiePopup();
         
-        topSellersFilterPage.GetAllGames();
+        Assert.AreEqual(topSellersFilterPage.GetGameCardsNum(), topSellersFilterPage.GetResultsCount());    
         
         Thread.Sleep(10000);
     }

@@ -128,5 +128,15 @@ public class TopSellersFilterPage : BasePage
         ScrollToElement(firstGame);
         return _driver.FindElements(searchResultMatchesElement).Count;
     }
+    
+    public int GetResultsCount()
+    {
+        var countElement = FindElement(searchResultMatchesTitle);
+        string countText = countElement.Text;
+        var match = Regex.Match(countText, @"(\d+)\s+[a-z]+");
+        if (match.Success)
+            return int.Parse(match.Groups[1].Value);
+
+        throw new Exception("Cannot find match results");
     }
 }
