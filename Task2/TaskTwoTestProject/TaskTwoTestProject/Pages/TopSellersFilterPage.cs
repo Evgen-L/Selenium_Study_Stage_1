@@ -10,10 +10,13 @@ public class TopSellersFilterPage : BasePage
 
     private const string SEARCH_FILTER_BLOCK = "//*[contains(@class,'search_collapse_block') and contains(., '{0}')]";
     private const string SEARCH_FILTER = "//*[@class = 'tab_filter_control_row ']//*[@class='tab_filter_control_label' and normalize-space(text()) = '{0}']";  
-    private const string SEARCH_TAG_INPUT = "//input[@id='TagSuggest']";  
+    private const string SEARCH_TAG_INPUT = "//input[@id='TagSuggest']";
+
+    private LoadingThrobber _loading;
     
     public TopSellersFilterPage(IWebDriver driver) : base(driver)
     {
+        _loading = new LoadingThrobber(driver);
     }
     
     /// <summary>
@@ -87,5 +90,37 @@ public class TopSellersFilterPage : BasePage
 
         return block;
     }
+    
+    public IReadOnlyCollection<IWebElement> GetAllGames()
+    {
+        int previousCount = 0;
+        int sameCountTries = 0;
+        
+        IWebElement firstGame = null;
 
+        while (sameCountTries < 2)
+        {
+            var games = _driver.FindElements(By.CssSelector(".search_result_row"));
+            firstGame = games.First();
+            var lastGame = games.Last();
+
+            ScrollToElement(lastGame);   
+            _loading.WaitForLoading();             
+
+            games = _driver.FindElements(By.CssSelector(".search_result_row"));
+
+            if (games.Count > previousCount)
+            {
+                previousCount = games.Count;
+                sameCountTries = 0;
+            }
+            else
+            {
+                sameCountTries++;
+            }
+        }
+
+        ScrollToElement(firstGame);
+        return _driver.FindElements(By.CssSelector(".search_result_row"));
+    }
 }
