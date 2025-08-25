@@ -4,20 +4,20 @@ namespace TaskTwoTestProject.Pages;
 
 public class AboutPage : BasePage
 {
-    protected By searchUsersInOnline = By.XPath("//*[@class='online_stat' and contains(., 'online')]");
-    protected By searchUsersInGame = By.XPath("//*[@class='online_stat' and contains(., 'playing now')]");
+    protected By usersInOnlineLocator = By.XPath("//*[@class='online_stat' and contains(., 'online')]");
+    protected By usersInGameLocator = By.XPath("//*[@class='online_stat' and contains(., 'playing now')]");
     
-    protected By searchStoreButton = By.XPath("//*[@alt='Link to the Steam Homepage']");
+    protected By storeButtonLocator = By.XPath("//*[@alt='Link to the Steam Homepage']");
     
-    protected override By UniqueElement { get => searchUsersInOnline; }
+    protected override By UniqueElement { get => usersInOnlineLocator; }
     
     public AboutPage(IWebDriver driver) : base(driver)
     {
         
     }
     
-    public int GetUsersInGame() => ExtractNumber(searchUsersInGame, "playing now");
-    public int GetUsersInOnline() => ExtractNumber(searchUsersInOnline, "online");
+    public int GetUsersInGame() => ExtractNumber(usersInGameLocator, "playing now");
+    public int GetUsersInOnline() => ExtractNumber(usersInOnlineLocator, "online");
     
     private int ExtractNumber(By locator, string textToRemove)
     {
@@ -29,6 +29,6 @@ public class AboutPage : BasePage
 
     public void ClickStoreButton()
     {
-        FindElement(searchStoreButton).Click();
+        FindElement(storeButtonLocator).Click();
     }
 }

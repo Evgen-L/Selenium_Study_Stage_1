@@ -4,8 +4,8 @@ namespace TaskTwoTestProject.Pages;
 
 public class BannerForm : BasePage
 {
-    protected By searchForm = By.XPath("//*[@id='cookiePrefPopup']");
-    protected By searchAcceptButton = By.XPath("//*[@id='acceptAllButton']");
+    protected By formLocator = By.XPath("//*[@id='cookiePrefPopup']");
+    protected By acceptButtonLocator = By.XPath("//*[@id='acceptAllButton']");
     
     protected override By UniqueElement { get; }
     
@@ -17,11 +17,11 @@ public class BannerForm : BasePage
     {
         try
         {
-            var popup = _waiter.Until(drv => drv.FindElement(searchForm));
+            var form = _waiter.Until(drv => drv.FindElement(formLocator));
 
-            if (popup.Displayed)
+            if (form.Displayed)
             {
-                var button = _driver.FindElement(searchAcceptButton);
+                var button = _driver.FindElement(acceptButtonLocator);
                 button.Click();
             }
             

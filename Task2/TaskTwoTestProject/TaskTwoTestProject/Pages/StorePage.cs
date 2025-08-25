@@ -4,11 +4,11 @@ namespace TaskTwoTestProject.Pages;
 
 public class StorePage : BasePage
 {
-    private readonly By searchStoreNavBar = By.XPath("//*[@class='store_nav_bg']"); 
+    private readonly By storeNavBarLocator = By.XPath("//*[@class='store_nav_bg']"); 
     
     protected override By UniqueElement
     {
-        get => searchStoreNavBar;
+        get => storeNavBarLocator;
     }
     
     public StorePage(IWebDriver driver) : base(driver)

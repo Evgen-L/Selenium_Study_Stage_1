@@ -7,27 +7,27 @@ namespace TaskTwoTestProject.Pages;
 
 public class TopSellersFilterPage : BasePage
 {
-    private readonly By searchPageHeader = By.XPath("//*[@class='pageheader full']");
-    private readonly By searchResultMatchesTitle = By.XPath("//*[contains(@class,'search_results_count')]");
-    private readonly By searchWarningResultMatchesTitle = By.XPath("//*[@id='search_results_filtered_warning_persistent']");
-    private readonly By searchResultMatchesElement = By.XPath("//*[contains(@class,'search_result_row')]");
-    private readonly By searchCheckboxContainer = By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')] ");
+    private readonly By pageHeaderLocator = By.XPath("//*[@class='pageheader full']");
+    private readonly By resultMatchesTitleLocator = By.XPath("//*[contains(@class,'search_results_count')]");
+    private readonly By warningResultMatchesTitleLocator = By.XPath("//*[@id='search_results_filtered_warning_persistent']");
+    private readonly By resultMatchesElementLocator = By.XPath("//*[contains(@class,'search_result_row')]");
+    private readonly By checkboxContainerLocator = By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')] ");
 
     #region Game Locators
 
-    private readonly By searchGameTitle = By.XPath(".//*[@class='title']");
-    private readonly By searchGameReleaseDate = By.XPath(".//*[contains(@class,'search_released')]");
-    private readonly By searchGamePrice = By.XPath(".//*[contains(@class,'search_price') or contains(@class,'discount_final_price')]");
-    private readonly By searchGameDiscountedPrice = By.XPath(".//*[contains(@class,'discount_final_price')]");
+    private readonly By gameTitleLocator = By.XPath(".//*[@class='title']");
+    private readonly By gameReleaseDateLocator = By.XPath(".//*[contains(@class,'search_released')]");
+    private readonly By gamePriceLocator = By.XPath(".//*[contains(@class,'search_price') or contains(@class,'discount_final_price')]");
+    private readonly By gameDiscountedPriceLocator = By.XPath(".//*[contains(@class,'discount_final_price')]");
 
     #endregion
     
 
-    protected override By UniqueElement => searchPageHeader;
+    protected override By UniqueElement => pageHeaderLocator;
 
-    private const string SEARCH_FILTER_BLOCK = "//*[contains(@class,'search_collapse_block') and contains(., '{0}')]";
-    private const string SEARCH_FILTER = "//*[@class = 'tab_filter_control_row ']//*[@class='tab_filter_control_label' and normalize-space(text()) = '{0}']";  
-    private const string SEARCH_TAG_INPUT = "//input[@id='TagSuggest']";
+    private const string FILTER_BLOCK_LOCATOR = "//*[contains(@class,'search_collapse_block') and contains(., '{0}')]";
+    private const string FILTER_LOCATOR = "//*[@class = 'tab_filter_control_row ']//*[@class='tab_filter_control_label' and normalize-space(text()) = '{0}']";  
+    private const string TAG_INPUT_LOCATOR = "//input[@id='TagSuggest']";
 
     private LoadingThrobber _loading;
     
@@ -54,7 +54,7 @@ public class TopSellersFilterPage : BasePage
     {
         var block = ExpandBlockIfCollapsed(key);
         
-        var checkboxLabel = block.FindElement(By.XPath(string.Format(SEARCH_FILTER, value)));
+        var checkboxLabel = block.FindElement(By.XPath(string.Format(FILTER_LOCATOR, value)));
         
         var container = checkboxLabel.FindElement(By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')]"));
         
@@ -71,30 +71,30 @@ public class TopSellersFilterPage : BasePage
     {
         var block = ExpandBlockIfCollapsed("Tag");
         
-        var searchInput = block.FindElement(By.XPath(SEARCH_TAG_INPUT));
+        var input = block.FindElement(By.XPath(TAG_INPUT_LOCATOR));
 
-        searchInput.Clear();
-        searchInput.SendKeys(value);
+        input.Clear();
+        input.SendKeys(value);
             
         var tagLabel = _waiter.Until(drv =>
-            block.FindElement(By.XPath(String.Format(SEARCH_FILTER, value)))
+            block.FindElement(By.XPath(String.Format(FILTER_LOCATOR, value)))
         );
 
-        var container = tagLabel.FindElement(searchCheckboxContainer);
+        var container = tagLabel.FindElement(checkboxContainerLocator);
 
         if (!container.GetAttribute("class").Contains("checked"))
         {
             tagLabel.Click();
         }
         
-        searchInput.Clear();
+        input.Clear();
         
         return container.GetAttribute("class").Contains("checked");
     }
     
     private IWebElement ExpandBlockIfCollapsed(string key)
     {
-        string locator = string.Format(SEARCH_FILTER_BLOCK, key);
+        string locator = string.Format(FILTER_BLOCK_LOCATOR, key);
         IWebElement block = FindElement(By.XPath(locator));
         
         string? attribute = block.GetAttribute("class");
@@ -117,14 +117,14 @@ public class TopSellersFilterPage : BasePage
 
         while (sameCountTries < 2)
         {
-            var games = _driver.FindElements(searchResultMatchesElement);
+            var games = _driver.FindElements(resultMatchesElementLocator);
             firstGame = games.First();
             var lastGame = games.Last();
 
             ScrollToElement(lastGame);   
             _loading.WaitForLoading();             
 
-            games = _driver.FindElements(searchResultMatchesElement);
+            games = _driver.FindElements(resultMatchesElementLocator);
 
             if (games.Count > previousCount)
             {
@@ -138,15 +138,15 @@ public class TopSellersFilterPage : BasePage
         }
 
         ScrollToElement(firstGame);
-        return _driver.FindElements(searchResultMatchesElement).Count;
+        return _driver.FindElements(resultMatchesElementLocator).Count;
     }
     
     public int GetResultsCount()
     {
-        var countElement = _driver.FindElements(searchResultMatchesTitle).FirstOrDefault();
+        var countElement = _driver.FindElements(resultMatchesTitleLocator).FirstOrDefault();
 
         if (countElement == null)
-            countElement = FindElement(searchWarningResultMatchesTitle);
+            countElement = FindElement(warningResultMatchesTitleLocator);
         
         string countText = countElement.Text;
         var match = Regex.Match(countText, @"(\d+)\s+[a-z]+");
@@ -158,22 +158,22 @@ public class TopSellersFilterPage : BasePage
 
     public Game GetFirstResultGame()
     {
-        var firstGameElement = _driver.FindElements(searchResultMatchesElement).First();
+        var firstGameElement = _driver.FindElements(resultMatchesElementLocator).First();
 
-        string title = firstGameElement.FindElement(searchGameTitle).Text;
+        string title = firstGameElement.FindElement(gameTitleLocator).Text;
 
-        string releaseDateText = firstGameElement.FindElement(searchGameReleaseDate).Text;
+        string releaseDateText = firstGameElement.FindElement(gameReleaseDateLocator).Text;
 
         string priceText;
         
-        var discountedPriceEl = firstGameElement.FindElements(searchGameDiscountedPrice).FirstOrDefault();
+        var discountedPriceEl = firstGameElement.FindElements(gameDiscountedPriceLocator).FirstOrDefault();
         if (discountedPriceEl != null)
         {
             priceText = discountedPriceEl.Text;
         }
         else
         {
-            var regularPriceEl = firstGameElement.FindElement(searchGamePrice);
+            var regularPriceEl = firstGameElement.FindElement(gamePriceLocator);
             priceText = regularPriceEl.Text;
         }
 
@@ -183,6 +183,6 @@ public class TopSellersFilterPage : BasePage
 
     public void ClickFirstGame()
     {
-        _driver.FindElements(searchResultMatchesElement).First().Click();
+        _driver.FindElements(resultMatchesElementLocator).First().Click();
     }
 }
