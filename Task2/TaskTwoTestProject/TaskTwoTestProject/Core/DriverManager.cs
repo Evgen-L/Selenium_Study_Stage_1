@@ -31,21 +31,11 @@ public class DriverManager : Singleton<DriverManager>
                     Locale = "en-US"
                 }
             };
-
-            var options = new ChromeOptions();
-
-            if (settings.Maximize)
-                options.AddArgument("--start-maximized");
-
-            if (settings.Incognito)
-                options.AddArgument("--incognito");
             
-            options.AddArgument($"--lang={settings.Locale}");
-
-            _driver = new ChromeDriver(options);
-            _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(settings.Timeout);
+            _driver = DriverFactory.CreateDriver(config);
+            
         }
-
+        
         return _driver;
     }
 
