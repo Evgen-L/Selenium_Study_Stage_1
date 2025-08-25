@@ -3,17 +3,14 @@
   "SubMenu": "Top Sellers",
   "Filters": [
     {
-      "Type": "Default",
       "Key": "OS",
       "Values": [ "SteamOS + Linux" ]
     },
     {
-      "Type": "Default",
       "Key": "number of players",
       "Values": [ "LAN Co-op" ]
     },
     {
-      "Type": "Tag",
       "Key": "tag",
       "Values": [ "Action" ],
       "HasSearchInput": true
