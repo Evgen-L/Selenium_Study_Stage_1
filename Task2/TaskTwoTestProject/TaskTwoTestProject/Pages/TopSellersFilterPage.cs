@@ -163,7 +163,6 @@ public class TopSellersFilterPage : BasePage
         string title = firstGameElement.FindElement(searchGameTitle).Text;
 
         string releaseDateText = firstGameElement.FindElement(searchGameReleaseDate).Text;
-        DateTime releaseDate = DateTime.TryParse(releaseDateText, out var parsedDate) ? parsedDate : DateTime.MinValue;
 
         string priceText;
         
@@ -178,9 +177,12 @@ public class TopSellersFilterPage : BasePage
             priceText = regularPriceEl.Text;
         }
 
-        var (price, currency) = PriceParser.ParsePrice(priceText);
 
+        return GameParser.Parse(title, releaseDateText, priceText);
+    }
 
-        return new Game(title, releaseDate, price, currency);
+    public void ClickFirstGame()
+    {
+        _driver.FindElements(searchResultMatchesElement).First().Click();
     }
 }
