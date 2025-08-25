@@ -117,14 +117,14 @@ public class TopSellersFilterPage : BasePage
 
         while (sameCountTries < 2)
         {
-            var games = _driver.FindElements(resultMatchesElementLocator);
+            var games = FindElements(resultMatchesElementLocator);
             firstGame = games.First();
             var lastGame = games.Last();
 
             ScrollToElement(lastGame);   
             _loading.WaitForLoading();             
 
-            games = _driver.FindElements(resultMatchesElementLocator);
+            games = FindElements(resultMatchesElementLocator);
 
             if (games.Count > previousCount)
             {
@@ -138,12 +138,12 @@ public class TopSellersFilterPage : BasePage
         }
 
         ScrollToElement(firstGame);
-        return _driver.FindElements(resultMatchesElementLocator).Count;
+        return FindElements(resultMatchesElementLocator).Count;
     }
     
     public int GetResultsCount()
     {
-        var countElement = _driver.FindElements(resultMatchesTitleLocator).FirstOrDefault();
+        var countElement = FindElements(resultMatchesTitleLocator).FirstOrDefault();
 
         if (countElement == null)
             countElement = FindElement(warningResultMatchesTitleLocator);
@@ -158,7 +158,7 @@ public class TopSellersFilterPage : BasePage
 
     public Game GetFirstResultGame()
     {
-        var firstGameElement = _driver.FindElements(resultMatchesElementLocator).First();
+        var firstGameElement = FindElements(resultMatchesElementLocator).First();
 
         string title = firstGameElement.FindElement(gameTitleLocator).Text;
 
@@ -183,6 +183,6 @@ public class TopSellersFilterPage : BasePage
 
     public void ClickFirstGame()
     {
-        _driver.FindElements(resultMatchesElementLocator).First().Click();
+        FindElements(resultMatchesElementLocator).First().Click();
     }
 }

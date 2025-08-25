@@ -21,7 +21,7 @@ public class BannerForm : BasePage
 
             if (form.Displayed)
             {
-                var button = _driver.FindElement(acceptButtonLocator);
+                var button = FindElement(acceptButtonLocator);
                 button.Click();
             }
             

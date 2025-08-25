@@ -22,7 +22,7 @@ public class GameProfilePage : BasePage
 
         string priceText;
         
-        var discountedPriceEl = _driver.FindElements(discountedPriceLocator).FirstOrDefault();
+        var discountedPriceEl = FindElements(discountedPriceLocator).FirstOrDefault();
         if (discountedPriceEl != null)
         {
             priceText = discountedPriceEl.Text;

@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
@@ -26,6 +27,7 @@ public abstract class BasePage
     }
     
     protected IWebElement FindElement(By by) => _driver.FindElement(by);
+    protected ReadOnlyCollection<IWebElement> FindElements(By by) => _driver.FindElements(by);
 
     protected bool IsElementVisible(By by)
     {
