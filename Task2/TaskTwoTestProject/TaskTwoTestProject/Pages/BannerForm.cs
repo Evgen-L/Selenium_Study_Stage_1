@@ -17,7 +17,7 @@ public class BannerForm : BasePage
     {
         try
         {
-            var popup = _waiter.Until(drv => drv.FindElement(By.Id("cookiePrefPopup")));
+            var popup = _waiter.Until(drv => drv.FindElement(searchForm));
 
             if (popup.Displayed)
             {
