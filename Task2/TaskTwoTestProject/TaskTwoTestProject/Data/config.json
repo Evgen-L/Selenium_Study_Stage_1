@@ -1,10 +1,12 @@
 {
-  "DriverSettings": {
-    "Maximize": true,
-    "Incognito": true,
-    "Timeout": 5,
-    "Locale": "en-US",
+  "DriverConfig": {
     "Browser": "chrome",
-    "HomeUrl": "https://store.steampowered.com/"
+    "DriverSettings": {
+      "Maximize": true,
+      "Incognito": true,
+      "Timeout": 5,
+      "Locale": "en-US",
+      "HomeUrl": "https://store.steampowered.com/"
+    }
   }
 }

@@ -1,5 +1,6 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using TaskTwoTestProject.Core;
 using TaskTwoTestProject.Models;
 
 namespace TaskTwoTestProject.Utils;
@@ -7,25 +8,28 @@ namespace TaskTwoTestProject.Utils;
 public class DriverManager : Singleton<DriverManager>
 {
     private IWebDriver _driver;
-    private DriverSettings _settings;
+    private DriverConfig _config;
     
-    public void SetSettings(DriverSettings settings)
+    public void SetSettings(DriverConfig config)
     {
-        _settings = settings;
+        _config = config;
     }
 
     public IWebDriver GetDriver()
     {
         if (_driver == null)
         {
-            DriverSettings settings = _settings ?? new DriverSettings
+            DriverConfig config = _config ?? new DriverConfig
             {
-                Browser = "chrome",
-                Timeout = 10,
-                HomeUrl = "https://store.steampowered.com/",
-                Maximize = true,
-                Incognito = true,
-                Locale = "en-US"
+                Browser = BrowserType.Chrome,
+                DriverSettings =
+                {
+                    Timeout = 10,
+                    HomeUrl = "https://store.steampowered.com/",
+                    Maximize = true,
+                    Incognito = true,
+                    Locale = "en-US"
+                }
             };
 
             var options = new ChromeOptions();

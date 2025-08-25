@@ -8,10 +8,10 @@ public abstract class BaseSteamTest
     [SetUp]
     public void SetUp()
     {
-        var settings = JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json")).DriverSettings;
+        var settings = JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json")).DriverConfig;
         
         DriverManager.Instance.SetSettings(settings);
-        DriverManager.Instance.GetDriver().Navigate().GoToUrl(settings.HomeUrl);
+        DriverManager.Instance.GetDriver().Navigate().GoToUrl(settings.DriverSettings.HomeUrl);
     }
 
     [TearDown]
