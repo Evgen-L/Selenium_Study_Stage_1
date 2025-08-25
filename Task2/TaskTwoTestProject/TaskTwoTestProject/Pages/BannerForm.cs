@@ -4,6 +4,9 @@ namespace TaskTwoTestProject.Pages;
 
 public class BannerForm : BasePage
 {
+    protected By searchForm = By.XPath("//*[@id='cookiePrefPopup']");
+    protected By searchAcceptButton = By.XPath("//*[@id='acceptAllButton']");
+    
     protected override By UniqueElement { get; }
     
     public BannerForm(IWebDriver driver) : base(driver) { }
@@ -18,7 +21,7 @@ public class BannerForm : BasePage
 
             if (popup.Displayed)
             {
-                var button = _driver.FindElement(By.Id("acceptAllButton"));
+                var button = _driver.FindElement(searchAcceptButton);
                 button.Click();
             }
             
