@@ -1,6 +1,5 @@
 {
   "DriverSettings": {
-    "Headless": false,
     "Maximize": true,
     "Incognito": true,
     "Timeout": 5,

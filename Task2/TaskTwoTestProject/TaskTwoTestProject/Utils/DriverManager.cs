@@ -21,7 +21,6 @@ public class DriverManager : Singleton<DriverManager>
             DriverSettings settings = _settings ?? new DriverSettings
             {
                 Browser = "chrome",
-                Headless = false,
                 Timeout = 10,
                 HomeUrl = "https://store.steampowered.com/",
                 Maximize = true,
@@ -30,9 +29,6 @@ public class DriverManager : Singleton<DriverManager>
             };
 
             var options = new ChromeOptions();
-
-            if (settings.Headless)
-                options.AddArgument("--headless=new");
 
             if (settings.Maximize)
                 options.AddArgument("--start-maximized");
