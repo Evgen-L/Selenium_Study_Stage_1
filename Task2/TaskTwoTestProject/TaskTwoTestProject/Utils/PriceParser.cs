@@ -15,7 +15,7 @@ public static class PriceParser
         if (priceText.Equals("Free", StringComparison.OrdinalIgnoreCase))
             return (0, "FREE");
         
-        var match = Regex.Match(priceText, @"([\d\.,]+)\s*(.+)");
+        var match = Regex.Match(priceText, @"([\d\.,]+)\s*([^\d\s\.]+)");
         if (!match.Success)
             return (0, "N/A");
 
