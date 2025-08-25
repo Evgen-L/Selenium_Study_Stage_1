@@ -8,7 +8,7 @@ namespace TaskTwoTestProject.Pages;
 public class TopSellersFilterPage : BasePage
 {
     private readonly By searchPageHeader = By.XPath("//*[@class='pageheader full']");
-    private readonly By searchResultMatchesTitle = By.XPath("//*[@class='search_results_count']");
+    private readonly By searchResultMatchesTitle = By.XPath("//*[contains(@class,'search_results_count')]");
     private readonly By searchWarningResultMatchesTitle = By.XPath("//*[@id='search_results_filtered_warning_persistent']");
     private readonly By searchResultMatchesElement = By.XPath("//*[contains(@class,'search_result_row')]");
     private readonly By searchCheckboxContainer = By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')] ");
@@ -143,7 +143,11 @@ public class TopSellersFilterPage : BasePage
     
     public int GetResultsCount()
     {
-        var countElement = FindElement(searchResultMatchesTitle);
+        var countElement = _driver.FindElements(searchResultMatchesTitle).FirstOrDefault();
+
+        if (countElement == null)
+            countElement = FindElement(searchWarningResultMatchesTitle);
+        
         string countText = countElement.Text;
         var match = Regex.Match(countText, @"(\d+)\s+[a-z]+");
         if (match.Success)
