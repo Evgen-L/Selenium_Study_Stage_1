@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using OpenQA.Selenium;
 
 namespace TaskTwoTestProject.Pages;
@@ -9,22 +10,22 @@ public class AboutPage : BasePage
     
     protected By storeButtonLocator = By.XPath("//*[@alt='Link to the Steam Homepage']");
     
-    protected override By UniqueElement { get => usersInOnlineLocator; }
+    protected override By UniqueElement => usersInOnlineLocator;
     
-    public AboutPage(IWebDriver driver) : base(driver)
-    {
-        
-    }
+    public AboutPage(IWebDriver driver) : base(driver) { }
     
-    public int GetUsersInGame() => ExtractNumber(usersInGameLocator, "playing now");
-    public int GetUsersInOnline() => ExtractNumber(usersInOnlineLocator, "online");
+    public int GetUsersInGame() => ExtractNumber(usersInGameLocator);
+    public int GetUsersInOnline() => ExtractNumber(usersInOnlineLocator);
     
-    private int ExtractNumber(By locator, string textToRemove)
+    private int ExtractNumber(By locator)
     {
         var element = FindElement(locator);
-        string text = element.Text;             
-        string numberOnly = text.Replace(textToRemove, "", StringComparison.OrdinalIgnoreCase).Trim();
-        return int.Parse(numberOnly.Replace(",", "")); 
+        string text = element.Text;
+        
+        var match = Regex.Match(text, @"([\d,]+)");
+
+        string numberOnly = match.Groups[1].Value.Replace(",", "");
+        return int.Parse(numberOnly);
     }
 
     public void ClickStoreButton()
