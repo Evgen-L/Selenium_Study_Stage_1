@@ -10,8 +10,7 @@ public class SearchGameTest : BaseSteamTest
     [Test]
     public void TestSearchGame()
     {
-        var testData = JsonHelper.LoadFromFile<TestCase2Data>(
-            "C:\\MyData\\Work\\projects\\TQuality\\Task2\\TaskTwoTestProject\\TaskTwoTestProject\\Data\\testdata.json");
+        var testData = JsonHelper.LoadFromFile<TestCase2Data>(ProjectPathsUtility.GetDataFilePath("testdata.json"));
         
         
         HomePage homePage = new HomePage(DriverManager.Instance.GetDriver());
