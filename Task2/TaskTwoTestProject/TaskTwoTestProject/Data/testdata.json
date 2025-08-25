@@ -15,7 +15,8 @@
     {
       "Type": "Tag",
       "Key": "tag",
-      "Values": [ "Action" ]
+      "Values": [ "Action" ],
+      "HasSearchInput": true
     }
   ]
 }

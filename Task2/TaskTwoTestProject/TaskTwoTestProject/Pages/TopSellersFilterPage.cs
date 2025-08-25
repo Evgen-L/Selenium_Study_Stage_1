@@ -38,16 +38,14 @@ public class TopSellersFilterPage : BasePage
     
     public bool ApplyFilterValue(FilterData filter, string value)
     {
-        switch (filter.Type)
+        if (filter.HasSearchInput)
         {
-            case FilterType.Default:
-                return ApplyDefaultFilterValue(filter.Key, value);
-
-            case FilterType.Tag:
-                return ApplyTagFilterValue(value);
+            return ApplySearchFilterValue(filter.Key, value);
         }
-
-        return false;
+        else
+        {
+            return ApplyDefaultFilterValue(filter.Key, value);
+        }
     }
     
     private bool ApplyDefaultFilterValue(string key, string value)
@@ -67,9 +65,9 @@ public class TopSellersFilterPage : BasePage
     }
     
     
-    private bool ApplyTagFilterValue(string value)
+    private bool ApplySearchFilterValue(string key, string value)
     {
-        var block = ExpandBlockIfCollapsed("Tag");
+        var block = ExpandBlockIfCollapsed(key);
         
         var input = block.FindElement(By.XPath(TAG_INPUT_LOCATOR));
 

@@ -9,13 +9,8 @@ public class TestCase2Data
 
 public class FilterData
 {
-    public FilterType Type { get; set; }
     public string Key { get; set; }            
-    public List<string> Values { get; set; }   
-}
-
-public enum FilterType
-{
-    Default, 
-    Tag     
+    public List<string> Values { get; set; }
+    
+    public bool HasSearchInput { get; set; }
 }
