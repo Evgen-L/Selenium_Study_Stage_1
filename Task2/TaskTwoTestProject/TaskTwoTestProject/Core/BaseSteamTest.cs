@@ -1,5 +1,3 @@
-using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 using TaskTwoTestProject.Models;
 using TaskTwoTestProject.Utils;
 

@@ -1,5 +1,4 @@
 using OpenQA.Selenium;
-using OpenQA.Selenium.Interactions;
 
 namespace TaskTwoTestProject.Pages;
 
@@ -13,8 +12,6 @@ public class TopSellersPage : BasePage
     public void ScrollToMoreButton()
     {
         ScrollToElement(FindElement(searchBrowseMoreButton));
-        // IWebElement button = FindElement(searchBrowseMoreButton);
-        // new Actions(_driver).ScrollToElement(button).Perform();
     }
 
     public void ClickMoreButton()
