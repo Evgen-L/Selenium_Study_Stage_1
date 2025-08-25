@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using OpenQA.Selenium;
 using TaskTwoTestProject.Models;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Pages;
 
@@ -8,8 +9,19 @@ public class TopSellersFilterPage : BasePage
 {
     private readonly By searchPageHeader = By.XPath("//*[@class='pageheader full']");
     private readonly By searchResultMatchesTitle = By.XPath("//*[@class='search_results_count']");
+    private readonly By searchWarningResultMatchesTitle = By.XPath("//*[@id='search_results_filtered_warning_persistent']");
     private readonly By searchResultMatchesElement = By.XPath("//*[contains(@class,'search_result_row')]");
     private readonly By searchCheckboxContainer = By.XPath("./ancestor::*[contains(@class,'tab_filter_control_row')] ");
+
+    #region Game Locators
+
+    private readonly By searchGameTitle = By.XPath(".//*[@class='title']");
+    private readonly By searchGameReleaseDate = By.XPath(".//*[contains(@class,'search_released')]");
+    private readonly By searchGamePrice = By.XPath(".//*[contains(@class,'search_price') or contains(@class,'discount_final_price')]");
+    private readonly By searchGameDiscountedPrice = By.XPath(".//*[contains(@class,'discount_final_price')]");
+
+    #endregion
+    
 
     protected override By UniqueElement => searchPageHeader;
 
@@ -138,5 +150,33 @@ public class TopSellersFilterPage : BasePage
             return int.Parse(match.Groups[1].Value);
 
         throw new Exception("Cannot find match results");
+    }
+
+    public Game GetFirstResultGame()
+    {
+        var firstGameElement = _driver.FindElements(searchResultMatchesElement).First();
+
+        string title = firstGameElement.FindElement(searchGameTitle).Text;
+
+        string releaseDateText = firstGameElement.FindElement(searchGameReleaseDate).Text;
+        DateTime releaseDate = DateTime.TryParse(releaseDateText, out var parsedDate) ? parsedDate : DateTime.MinValue;
+
+        string priceText;
+        
+        var discountedPriceEl = firstGameElement.FindElements(searchGameDiscountedPrice).FirstOrDefault();
+        if (discountedPriceEl != null)
+        {
+            priceText = discountedPriceEl.Text;
+        }
+        else
+        {
+            var regularPriceEl = firstGameElement.FindElement(searchGamePrice);
+            priceText = regularPriceEl.Text;
+        }
+
+        var (price, currency) = PriceParser.ParsePrice(priceText);
+
+
+        return new Game(title, releaseDate, price, currency);
     }
 }
