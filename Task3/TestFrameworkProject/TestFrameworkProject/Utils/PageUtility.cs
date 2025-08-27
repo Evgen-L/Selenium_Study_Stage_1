@@ -1,0 +1,16 @@
+using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
+
+namespace TaskTwoTestProject.Utils;
+
+public static class PageUtility
+{
+    public static void ScrollToElement(IWebDriver? driver, IWebElement? element)
+    {
+        if (driver is null || element is null ) return;
+        
+        new Actions(driver)
+            .MoveToElement(element)
+            .Perform();
+    }
+}
