@@ -21,7 +21,6 @@ public class ChromeDriveBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new ChromeDriver(options);
-        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(_settings.Timeout);
         
         return driver;
     }

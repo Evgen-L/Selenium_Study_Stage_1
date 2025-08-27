@@ -23,7 +23,6 @@ public class FirefoxDriverBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new FirefoxDriver(options);
-        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(_settings.Timeout);
 
         return driver;
     }

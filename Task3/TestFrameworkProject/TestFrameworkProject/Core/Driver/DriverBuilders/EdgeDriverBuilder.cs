@@ -23,7 +23,6 @@ public class EdgeDriverBuilder : WebDriverBuilder
        options.AddArgument($"--lang={_settings.Locale}");
 
        var driver = new EdgeDriver(options);
-       driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(_settings.Timeout);
 
        return driver;
     }
