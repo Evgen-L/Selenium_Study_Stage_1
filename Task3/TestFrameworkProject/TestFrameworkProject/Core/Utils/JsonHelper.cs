@@ -5,6 +5,12 @@ namespace TaskTwoTestProject.Utils;
 
 public static class JsonHelper
 {
+    private static JsonSerializerOptions _options = new JsonSerializerOptions
+    {
+        PropertyNameCaseInsensitive = true,
+        Converters = { new JsonStringEnumConverter() }
+    };
+    
     public static T LoadFromFile<T>(string path)
     {
         if (!File.Exists(path))
@@ -12,13 +18,7 @@ public static class JsonHelper
 
         var json = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-            Converters = { new JsonStringEnumConverter() }
-        };
-        
-        var result = JsonSerializer.Deserialize<T>(json, options);
+        var result = JsonSerializer.Deserialize<T>(json, _options);
 
         if (result == null)
             throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
