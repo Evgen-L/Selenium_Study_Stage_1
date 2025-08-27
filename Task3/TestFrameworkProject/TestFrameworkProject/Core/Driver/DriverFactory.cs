@@ -19,6 +19,9 @@ public static class DriverFactory
             case BrowserType.Edge:
                 builder = new EdgeDriverBuilder(driverConfig.DriverSettings);
                 break;
+            case BrowserType.Firefox:
+                builder = new FirefoxDriverBuilder(driverConfig.DriverSettings);
+                break;
             
             default:
                 throw new ArgumentOutOfRangeException();

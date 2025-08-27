@@ -9,5 +9,6 @@ public class DriverConfig
 public enum BrowserType
 {
     Chrome,
-    Edge
+    Edge,
+    Firefox,
 }
