@@ -18,21 +18,7 @@ public class DriverManager : Singleton<DriverManager>
     {
         if (_driver == null)
         {
-            DriverConfig config = _config ?? new DriverConfig
-            {
-                Browser = BrowserType.Chrome,
-                DriverSettings =
-                {
-                    Timeout = 10,
-                    HomeUrl = "https://demoqa.com/",
-                    Maximize = true,
-                    Incognito = true,
-                    Locale = "en-US"
-                }
-            };
-            
-            _driver = DriverFactory.CreateDriver(config);
-            
+            _driver = DriverFactory.CreateDriver(_config);
         }
         
         return _driver;
