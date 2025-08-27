@@ -30,7 +30,6 @@
       <Folder Include="DemoQAPages\" />
       <Folder Include="DemoQATests\" />
       <Folder Include="Models\" />
-      <Folder Include="Utils\" />
     </ItemGroup>
 
 </Project>
