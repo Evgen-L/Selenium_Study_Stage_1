@@ -24,7 +24,7 @@ public class DriverManager : Singleton<DriverManager>
                 DriverSettings =
                 {
                     Timeout = 10,
-                    HomeUrl = "https://store.steampowered.com/",
+                    HomeUrl = "https://demoqa.com/",
                     Maximize = true,
                     Incognito = true,
                     Locale = "en-US"
