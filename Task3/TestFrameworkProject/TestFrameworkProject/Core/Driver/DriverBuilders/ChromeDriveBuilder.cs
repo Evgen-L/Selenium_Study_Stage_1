@@ -22,6 +22,9 @@ public class ChromeDriveBuilder : WebDriverBuilder
 
         var driver = new ChromeDriver(options);
         
+        //Убрать после выполнения задания
+        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(_settings.Timeout);
+        
         return driver;
     }
 }
