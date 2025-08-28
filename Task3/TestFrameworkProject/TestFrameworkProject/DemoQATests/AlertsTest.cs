@@ -12,8 +12,6 @@ public class AlertsTest : BaseDemoQATest
         var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
         var alertPage = new AlertPage();
 
-        string alertText;
-        
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
         
         homePage.ClickOnCard("Alerts, Frame & Windows");
@@ -24,11 +22,11 @@ public class AlertsTest : BaseDemoQATest
         alertPage.ClickButtonByDescription("Click Button to see alert");
         
         Assert.IsTrue(AlertHelper.IsAlertPresent(), "Alert did not appear");
-        alertText = AlertHelper.GetAlertText();
+        var alertText = AlertHelper.GetAlertText();
         StringAssert.Contains("You clicked a button", alertText, "Alert text mismatch");
         
         AlertHelper.AcceptAlert();
-        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Alert did not close after Accept"); // ← Проверка закрытия
+        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Alert did not close after Accept");
         
         alertPage.ClickButtonByDescription("On button click, confirm box will appear");
         
@@ -51,7 +49,7 @@ public class AlertsTest : BaseDemoQATest
         AlertHelper.SendKeysToAlert(randomText);
         
         AlertHelper.AcceptAlert();
-        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Prompt alert did not close after Accept"); // ← Проверка закрытия
+        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Prompt alert did not close after Accept");
         
         string expectedResult = $"You entered {randomText}";
         Assert.That(alertPage.GetPromptResult(), Is.EqualTo(expectedResult), "Prompt result text mismatch");

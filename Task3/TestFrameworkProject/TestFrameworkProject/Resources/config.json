@@ -1,6 +1,6 @@
 {
   "DriverConfig": {
-    "Browser": "edge",
+    "Browser": "chrome",
     "DriverSettings": {
       "Maximize": true,
       "Incognito": true,
