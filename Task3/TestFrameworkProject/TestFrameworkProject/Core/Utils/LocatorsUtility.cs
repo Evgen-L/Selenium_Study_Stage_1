@@ -1,0 +1,11 @@
+using OpenQA.Selenium;
+
+namespace TaskTwoTestProject.Utils;
+
+public static class LocatorsUtility
+{
+    public static By ConstructXPathLocator(string locator, params string[] elements)
+    {
+        return By.XPath(string.Format(locator, elements));
+    }
+}
