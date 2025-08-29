@@ -16,7 +16,7 @@ public class AlertsTest : BaseDemoQATest
         
         homePage.ClickOnCard("Alerts, Frame & Windows");
         Assert.IsTrue(alertsFrameWindowsSectionPage.IsLoaded(), "Alert section did not load");
-        alertsFrameWindowsSectionPage.ClickMenuItem("Alerts");
+        alertsFrameWindowsSectionPage.LeftMenu.ClickMenuItem("Alerts");
         Assert.IsTrue(alertPage.IsLoaded(), "Alert page did not load");
         
         alertPage.ClickButtonByDescription("Click Button to see alert");
@@ -53,6 +53,5 @@ public class AlertsTest : BaseDemoQATest
         
         string expectedResult = $"You entered {randomText}";
         Assert.That(alertPage.GetPromptResult(), Is.EqualTo(expectedResult), "Prompt result text mismatch");
-        ;
     }
 }
