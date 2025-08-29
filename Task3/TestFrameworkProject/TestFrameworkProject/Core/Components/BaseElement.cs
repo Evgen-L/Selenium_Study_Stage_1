@@ -7,13 +7,17 @@ public abstract class BaseElement
 {
     private By _locator;
     private string _name;
-    protected IWebDriver Driver => DriverManager.Instance.GetDriver();
+    private IWebDriver Driver => DriverManager.Instance.GetDriver();
     protected IWebElement Element => Driver.FindElement(_locator);
+    
+    public JsActions JsActions { get; }
 
     public BaseElement(By locator, string name)
     {
         _locator = locator;
         _name = name;
+        
+        JsActions = new JsActions(() => Element);
     }
 
     public virtual void Click() => Element.Click();
@@ -29,29 +33,6 @@ public abstract class BaseElement
         catch (NoSuchElementException)
         {
             return false;
-        }
-    }
-
-    public void ScrollToElement()
-    {
-        PageUtility.ScrollToElement(Driver, Element);
-    }
-    
-    public void HighlightElement(int durationMs = 200)
-    {
-        IWebElement element = Element;
-        var driver = DriverManager.Instance.GetDriver();
-        var jsDriver = (IJavaScriptExecutor)driver;
-
-        string highlight = "arguments[0].style.border='3px solid red';";
-        string unhighlight = "arguments[0].style.border='';";
-
-        for (int i = 0; i < 2; i++)
-        {
-            jsDriver.ExecuteScript(highlight, element);
-            Thread.Sleep(durationMs);
-            jsDriver.ExecuteScript(unhighlight, element);
-            Thread.Sleep(durationMs);
         }
     }
 }

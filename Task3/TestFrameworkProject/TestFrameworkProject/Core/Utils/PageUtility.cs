@@ -9,7 +9,7 @@ public static class PageUtility
     {
         if (driver is null || element is null ) return;
         
-        // new Actions(driver)
+        // new Actions(driver) <- Нерабочий вариант, возможно не дописал. Спросить 
         //     .MoveToElement(element)
         //     .Perform();
         
