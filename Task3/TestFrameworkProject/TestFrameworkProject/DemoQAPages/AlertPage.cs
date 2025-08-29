@@ -25,7 +25,7 @@ public class AlertPage : BaseForm
         );
 
         Button button = new Button(buttonLocator, $"{descriptionText} Button");
-        button.HighlightElement();
+        button.JsActions.Highlight();
         button.Click();
     }
     
