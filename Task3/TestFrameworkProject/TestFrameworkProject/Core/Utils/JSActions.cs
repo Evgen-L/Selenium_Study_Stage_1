@@ -4,14 +4,16 @@ namespace TaskTwoTestProject.Utils;
 
 public class JsActions
 {
-    private readonly Func<IWebElement> _elementProvider;
+    private readonly Func<IWebElement> _findElement;
+    private IWebElement Element => _findElement();
+    
+    private IWebDriver Driver => DriverManager.Instance.GetDriver();
 
-    public JsActions(Func<IWebElement> elementProvider)
+    public JsActions(Func<IWebElement> findElement)
     {
-        _elementProvider = elementProvider;
+        _findElement = findElement;
     }
 
-    private IWebElement Element => _elementProvider();
     
     public void ScrollToElement(bool alignToTop = true, int offset = 0)
     {
@@ -47,13 +49,13 @@ public class JsActions
     
     private void ExecuteScript(string script, params object[] args)
     {
-        var driver = (IJavaScriptExecutor)DriverManager.Instance.GetDriver();
+        var driver = (IJavaScriptExecutor)Driver;
         driver.ExecuteScript(script, args);
     }
 
     private T ExecuteScript<T>(string script, params object[] args)
     {
-        var driver = (IJavaScriptExecutor)DriverManager.Instance.GetDriver();
+        var driver = (IJavaScriptExecutor)Driver;
         return (T)driver.ExecuteScript(script, args);
     }
 }

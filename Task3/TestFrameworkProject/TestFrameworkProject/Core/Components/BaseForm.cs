@@ -8,7 +8,6 @@ public abstract class BaseForm
 {
     protected IWebDriver Driver => DriverManager.Instance.GetDriver();
     
-    //Можно ли было здесь обойтись By локатором или же архитектурно лучше BaseElement
     protected abstract BaseElement UniqueElement { get; }
 
     /// <summary>

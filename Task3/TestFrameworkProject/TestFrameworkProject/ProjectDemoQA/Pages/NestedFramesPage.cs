@@ -14,8 +14,6 @@ public class NestedFramesPage : BaseForm
 
     protected override BaseElement UniqueElement => FramesContainer;
     
-    public LeftMenu LeftMenu => new();
-    
     public string GetParentFrameText()
     {
         Browser.Frame.SwitchTo(_parentFrameLocator);

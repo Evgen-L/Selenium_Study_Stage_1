@@ -12,21 +12,6 @@ public static class FrameHelper
         Driver.SwitchTo().Frame(frameElement);
     }
 
-    public static void SwitchTo(string frameNameOrId)
-    {
-        Driver.SwitchTo().Frame(frameNameOrId);
-    }
-
-    public static void SwitchTo(int frameIndex)
-    {
-        Driver.SwitchTo().Frame(frameIndex);
-    }
-
-    public static void SwitchToParent()
-    {
-        Driver.SwitchTo().ParentFrame();
-    }
-
     public static void SwitchToDefault()
     {
         Driver.SwitchTo().DefaultContent();

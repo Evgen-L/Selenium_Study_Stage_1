@@ -8,6 +8,7 @@ public class FrameTest : BaseDemoQATest
     public void VerifyFrames()
     {
         var homePage = new HomePage();
+        var leftMenu = new LeftMenu();
         var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
         var nestedFramesPage = new NestedFramesPage();
         var framePage = new FramePage();
@@ -17,7 +18,7 @@ public class FrameTest : BaseDemoQATest
         homePage.ClickOnCard("Alerts, Frame & Windows");
         Assert.IsTrue(alertsFrameWindowsSectionPage.IsLoaded(), "Alerts, Frame & Windows section did not load");
 
-        alertsFrameWindowsSectionPage.LeftMenu.ClickMenuItem("Nested Frames");
+        leftMenu.ClickMenuItem("Nested Frames");
         Assert.IsTrue(nestedFramesPage.IsLoaded(), "Nested Frames page did not load");
 
         string parentFrameText = nestedFramesPage.GetParentFrameText();
@@ -26,7 +27,7 @@ public class FrameTest : BaseDemoQATest
         string childFrameText = nestedFramesPage.GetChildFrameText();
         StringAssert.Contains("Child Iframe", childFrameText, "Child frame text did not contain 'Child Iframe'");
 
-        nestedFramesPage.LeftMenu.ClickMenuItem("Frames");
+        leftMenu.ClickMenuItem("Frames");
         Assert.IsTrue(framePage.IsLoaded(), "Frames page did not load");
 
         string firstFrameText = framePage.GetFirstFrameText();

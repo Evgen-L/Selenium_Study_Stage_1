@@ -9,6 +9,7 @@ public class AlertsTest : BaseDemoQATest
     public void VerifyAlerts()
     {
         var homePage = new HomePage();
+        var leftMenu = new LeftMenu();
         var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
         var alertPage = new AlertPage();
 
@@ -16,7 +17,7 @@ public class AlertsTest : BaseDemoQATest
         
         homePage.ClickOnCard("Alerts, Frame & Windows");
         Assert.IsTrue(alertsFrameWindowsSectionPage.IsLoaded(), "Alert section did not load");
-        alertsFrameWindowsSectionPage.LeftMenu.ClickMenuItem("Alerts");
+        leftMenu.ClickMenuItem("Alerts");
         Assert.IsTrue(alertPage.IsLoaded(), "Alert page did not load");
         
         alertPage.ClickButtonByDescription("Click Button to see alert");

@@ -14,8 +14,6 @@ public class FramePage : BaseForm
 
     protected override BaseElement UniqueElement => FramesContainer;
     
-    public LeftMenu LeftMenu => new();
-    
     public string GetFirstFrameText()
     {
         Browser.Frame.SwitchTo(_frameOneLocator);
