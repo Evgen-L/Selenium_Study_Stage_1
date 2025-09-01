@@ -9,28 +9,23 @@ public abstract class BaseForm
     protected IWebDriver Driver => DriverManager.Instance.GetDriver();
     
     protected abstract BaseElement UniqueElement { get; }
-
-    /// <summary>
-    /// Потенциально не нужные методы, так как теперь реализация есть в элементах, правда FindElements может еще сгодиться
-    /// </summary>
-    /// <returns></returns>
-    /*protected IWebElement FindElement(By by) => Driver.FindElement(by);
-    protected ReadOnlyCollection<IWebElement> FindElements(By by) => Driver.FindElements(by);
-
-    protected bool IsElementDisplay(By by)
-    {
-        try
-        {
-            return FindElement(by).Displayed;
-        }
-        catch
-        {
-            return false;
-        }
-    }*/
     
-    public bool IsLoaded()
-    {
-        return UniqueElement.IsDisplayed();
-    }
+     protected ReadOnlyCollection<IWebElement> FindElements(By by) => Driver.FindElements(by);
+     
+    
+     public bool IsLoaded()
+     {
+         try
+         {
+             return UniqueElement.IsDisplayed();
+         }
+         catch (NoSuchElementException)
+         {
+             return false;
+         }
+         catch (StaleElementReferenceException)
+         {
+             return false;
+         }
+     }
 }
