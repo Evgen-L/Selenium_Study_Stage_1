@@ -10,7 +10,7 @@ public class AlertsTest : BaseDemoQATest
     {
         var homePage = new HomePage();
         var leftMenu = new LeftMenu();
-        var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
+        var alertsFrameWindowsSectionPage = new ElementsSectionPage();
         var alertPage = new AlertPage();
 
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");

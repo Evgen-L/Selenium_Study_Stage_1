@@ -9,7 +9,7 @@ public class FrameTest : BaseDemoQATest
     {
         var homePage = new HomePage();
         var leftMenu = new LeftMenu();
-        var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
+        var alertsFrameWindowsSectionPage = new ElementsSectionPage();
         var nestedFramesPage = new NestedFramesPage();
         var framePage = new FramePage();
 

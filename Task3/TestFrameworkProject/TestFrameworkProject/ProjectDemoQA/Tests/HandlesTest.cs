@@ -12,7 +12,7 @@ public class HandlesTest : BaseDemoQATest
     public void VerifyWindowSwitching()
     {
         var homePage = new HomePage();
-        var alertsFrameWindowsSectionPage = new AlertsFrameWindowsSectionPage();
+        var alertsFrameWindowsSectionPage = new ElementsSectionPage();
         var browserWindowsPage = new BrowserWindowsPage();
         var linksPage = new LinksPage();
         var simplePage = new SimplePage();
