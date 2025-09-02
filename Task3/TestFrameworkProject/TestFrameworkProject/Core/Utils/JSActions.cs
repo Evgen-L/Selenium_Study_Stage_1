@@ -17,7 +17,7 @@ public class JsActions
     
     public void ScrollToElement(bool alignToTop = true, int offset = 0)
     {
-        string script = $@"
+        var script = $@"
                 arguments[0].scrollIntoView({alignToTop.ToString().ToLower()});
                 window.scrollBy(0, {offset});
             ";
@@ -39,7 +39,7 @@ public class JsActions
     
     public void Highlight(int durationMs = 200, string color = "red")
     {
-        string originalStyle = ExecuteScript<string>(
+        var originalStyle = ExecuteScript<string>(
             "return arguments[0].getAttribute('style');", Element) ?? "";
 
         ExecuteScript($"arguments[0].style.border='3px solid {color}';", Element);

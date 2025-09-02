@@ -4,7 +4,6 @@ namespace TestFrameworkProject.DemoQATests;
 
 public abstract class BaseDemoQATest
 {
-    
     [SetUp]
     public void SetUp()
     {

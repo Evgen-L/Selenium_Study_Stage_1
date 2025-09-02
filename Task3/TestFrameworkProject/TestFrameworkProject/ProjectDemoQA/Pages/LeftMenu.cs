@@ -41,8 +41,8 @@ public class LeftMenu : BaseForm
 
     public void ClickMenuItem(string label)
     {
-        By menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, label);
-        By listContainerLocator = LocatorsUtility.ConstructXPathLocator(ListContainerLocator, label);
+        var menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, label);
+        var listContainerLocator = LocatorsUtility.ConstructXPathLocator(ListContainerLocator, label);
 
         try
         {
@@ -52,8 +52,8 @@ public class LeftMenu : BaseForm
             if (!listContainer.GetAttribute("class").Contains("show"))
             {
                 // В этом случае надо найти заголовок(секцию) и раскрыть
-                By headerLocator = LocatorsUtility.ConstructXPathLocator(SectionLocator, label);
-                Button headerButton = new Button(headerLocator, $"Header for {label}");
+                var headerLocator = LocatorsUtility.ConstructXPathLocator(SectionLocator, label);
+                var headerButton = new Button(headerLocator, $"Header for {label}");
                 headerButton.JsActions.ScrollToElement();
                 headerButton.Click();
                 
@@ -68,7 +68,7 @@ public class LeftMenu : BaseForm
             
         }
         
-        Button menuItem = new Button(menuItemLocator, label);
+        var menuItem = new Button(menuItemLocator, label);
         menuItem.JsActions.ScrollToElement();
         menuItem.Click();
     }

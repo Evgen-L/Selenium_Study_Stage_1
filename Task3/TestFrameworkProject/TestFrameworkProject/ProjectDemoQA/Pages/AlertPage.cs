@@ -18,26 +18,26 @@ public class AlertPage : BaseForm
 
     public void ClickButtonByDescription(string descriptionText)
     {
-        By buttonLocator = LocatorsUtility.ConstructXPathLocator(
+        var buttonLocator = LocatorsUtility.ConstructXPathLocator(
             ButtonByDescriptionLocator,
             descriptionText,
             ButtonText
         );
 
-        Button button = new Button(buttonLocator, $"{descriptionText} Button");
+        var button = new Button(buttonLocator, $"{descriptionText} Button");
         button.JsActions.Highlight();
         button.Click();
     }
     
     public string GetConfirmResult()
     {
-        Label resultLabel = new Label(_confirmResultLocator, "Confirm Result");
+        var resultLabel = new Label(_confirmResultLocator, "Confirm Result");
         return resultLabel.GetText();
     }
     
     public string GetPromptResult()
     {
-        Label resultLabel = new Label(_promptResultLocator, "Prompt Result");
+        var resultLabel = new Label(_promptResultLocator, "Prompt Result");
         return resultLabel.GetText();
     }
 }

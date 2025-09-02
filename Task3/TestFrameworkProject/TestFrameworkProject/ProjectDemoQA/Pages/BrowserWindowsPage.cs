@@ -13,9 +13,9 @@ public class BrowserWindowsPage : BaseForm
 
     public void ClickOn(string label)
     {
-        By buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonLocator, label);
+        var buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonLocator, label);
         
-        Button button = new Button(buttonLocator, label);
+        var button = new Button(buttonLocator, label);
         
         button.Click();
     }

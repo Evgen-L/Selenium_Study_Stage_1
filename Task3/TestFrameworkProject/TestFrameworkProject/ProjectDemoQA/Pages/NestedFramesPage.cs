@@ -17,7 +17,7 @@ public class NestedFramesPage : BaseForm
     public string GetParentFrameText()
     {
         Browser.Frame.SwitchTo(_parentFrameLocator);
-        string text = new Label(_frameBodyTextLocator, "Parent Frame Text").GetText();
+        var text = new Label(_frameBodyTextLocator, "Parent Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
         return text;
     }
@@ -27,7 +27,7 @@ public class NestedFramesPage : BaseForm
         Browser.Frame.SwitchTo(_parentFrameLocator);
         Browser.Frame.SwitchTo(_childFrameLocator);
         
-        string text = new Label(By.TagName("p"), "Child Frame Text").GetText(); // <- Пока быстро накидал под тег <p>Child Iframe</p>. Поменять и вынести в поле
+        var text = new Label(By.TagName("p"), "Child Frame Text").GetText(); // <- Пока быстро накидал под тег <p>Child Iframe</p>. Поменять и вынести в поле
         Browser.Frame.SwitchToDefault();
         return text;
     }

@@ -19,7 +19,7 @@ public class FramePage : BaseForm
     public string GetFirstFrameText()
     {
         Browser.Frame.SwitchTo(_frameOneLocator);
-        string text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
+        var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
         return text;
     }
@@ -27,7 +27,7 @@ public class FramePage : BaseForm
     public string GetSecondFrameText()
     {
         Browser.Frame.SwitchTo(_frameTwoLocator);
-        string text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
+        var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
         return text;
     }

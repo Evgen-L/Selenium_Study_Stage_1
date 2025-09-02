@@ -14,8 +14,8 @@ public class LinksPage : BaseForm
 
     public void OpenLink(string linkName)
     {
-        By linkLocator = LocatorsUtility.ConstructXPathLocator(LinkLocator, linkName);
-        Href link = new Href(linkLocator, linkName);
+        var linkLocator = LocatorsUtility.ConstructXPathLocator(LinkLocator, linkName);
+        var link = new Href(linkLocator, linkName);
         link.Click();
     }
 }

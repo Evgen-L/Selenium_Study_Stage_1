@@ -8,7 +8,7 @@ public static class FrameHelper
 
     public static void SwitchTo(By frameLocator)
     {
-        IWebElement frameElement = Driver.FindElement(frameLocator);
+        var frameElement = Driver.FindElement(frameLocator);
         Driver.SwitchTo().Frame(frameElement);
     }
 

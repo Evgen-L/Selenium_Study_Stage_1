@@ -44,7 +44,7 @@ public static class AlertHelper
 
     public static void SendKeysToAlertAndAccept(string text)
     {
-        IAlert alert = Driver.SwitchTo().Alert();
+        var alert = Driver.SwitchTo().Alert();
         alert.SendKeys(text);
         alert.Accept();
     }

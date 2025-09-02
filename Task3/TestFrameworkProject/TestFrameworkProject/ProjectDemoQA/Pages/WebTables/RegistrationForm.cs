@@ -39,8 +39,8 @@ public class RegistrationForm : BaseForm
 
     private void FillTextBox(string id, string value)
     {
-        By locator = LocatorsUtility.ConstructXPathLocator(TextBoxLocator, id);
-        TextBox textBox = new TextBox(locator, $"{id} Field");
+        var locator = LocatorsUtility.ConstructXPathLocator(TextBoxLocator, id);
+        var textBox = new TextBox(locator, $"{id} Field");
         textBox.TypeText(value);
     }
 
