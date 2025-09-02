@@ -1,20 +1,64 @@
 {
-  "case3": [
-    {
-      "firstName": "Jon",
-      "lastName": "Snow",
-      "email": "knownothing@gmail.com",
-      "age": 30,
-      "salary": 3000,
-      "department": "alpha"
+  "WebTables": {
+    "Users": [
+      {
+        "firstName": "Jon",
+        "lastName": "Snow",
+        "email": "knownothing@gmail.com",
+        "age": 30,
+        "salary": 3000,
+        "department": "alpha"
+      },
+      {
+        "firstName": "Buttercup",
+        "lastName": "Cumbersnatch",
+        "email": "BudapestCandygram@mail.ru",
+        "age": 41,
+        "salary": 2000,
+        "department": "beta"
+      }
+    ]
+  },
+  "Elements": {
+    "Cards": {
+      "alertsFrameWindows": "Alerts, Frame & Windows",
+      "elements": "Elements"
     },
-    {
-      "firstName": "Buttercup",
-      "lastName": "Cumbersnatch",
-      "email": "BudapestCandygram@mail.ru.com",
-      "age": 41,
-      "salary": 2000,
-      "department": "beta"
+    "MenuItems": {
+      "webTables": "Web Tables",
+      "links": "Links",
+      "alerts": "Alerts",
+      "browserWindows": "Browser Windows",
+      "nestedFrames": "Nested Frames",
+      "frames": "Frames"
+    },
+    "Buttons": {
+      "newTab": "New Tab",
+      "appearConfirmBox": "On button click, confirm box will appear",
+      "appearPromptBox": "On button click, prompt box will appear",
+      "callAlert": "Click Button to see alert"
+    },
+    "Links": {
+      "home": "Home"
     }
-  ]
+  },
+  "Messages": {
+    "samplePageTitle": "Sample Page",
+    "alertNotify": "You clicked a button",
+    "alertConfirm": "Do you confirm action?",
+    "alertOk": "You selected Ok",
+    "alertEnterName": "Please enter your name",
+    "alertYouEntered": "You entered {0}"
+  },
+  "Urls": {
+    "samplePage": "/sample",
+    "homePage": "https://demoqa.com"
+  },
+  "TextParams": {
+    "charsNumber": 10
+  },
+  "FrameText": {
+    "ParentFrame": "Parent frame",
+    "ChildFrame": "Child Iframe"
+  }
 }
