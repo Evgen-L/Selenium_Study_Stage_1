@@ -32,7 +32,7 @@ public class WebTablesPage : BaseForm
                 .//*[@role='gridcell'][6][text()='{5}']
             ]";
     
-    private const string DeleteRecordButtonLocator = ".//span[contains(@id, 'delete-record-')]";
+    private const string DeleteRecordButtonLocator = "//span[contains(@id, 'delete-record-')]";
     
 
     public void ClickAddButton()
@@ -42,29 +42,20 @@ public class WebTablesPage : BaseForm
     
     public bool IsUserPresent(User user)
     {
-        return FindRow(user) != null;
+        return FindRow(By.XPath(GetUserLocator(user))) != null;
     }
     
     public int GetRowCount()
     {
-        ReadOnlyCollection<IWebElement> rows = FindElements(_recordsLocator);
+        var rows = FindElements(_recordsLocator);
         return rows.Count;
     }
     
-    private IWebElement? FindRow(User user)
+    private IWebElement? FindRow(By locator)
     {
-        string firstName = user.FirstName;
-        string lastName = user.LastName;
-        string age = user.Age.ToString();
-        string email = user.Email;
-        string salary = user.Salary.ToString();
-        string department = user.Department;
-        
-        By userLocator = LocatorsUtility.ConstructXPathLocator(OneRecordLocator, firstName, lastName, age, email, salary, department);
-
         try
         {
-            IWebElement row = Driver.FindElement(userLocator);
+            var row = Driver.FindElement(locator);
             return row;
         }
         catch (NoSuchElementException e)
@@ -72,12 +63,31 @@ public class WebTablesPage : BaseForm
             return null;
         }
     }
-    
+
+    private static string GetUserLocator(User user)
+    {
+        var firstName = user.FirstName;
+        var lastName = user.LastName;
+        var age = user.Age.ToString();
+        var email = user.Email;
+        var salary = user.Salary.ToString();
+        var department = user.Department;
+        
+        var userLocator = LocatorsUtility.XpathToFind(OneRecordLocator, firstName, lastName, age, email, salary, department);
+        return userLocator;
+    }
+
     public void DeleteUser(User user)
     {
-        var row = FindRow(user);
+        var userLocator = GetUserLocator(user);
+        FindRow(By.XPath(userLocator));
+
+        var deleteUserButtonLocator = By.XPath($"{userLocator}{DeleteRecordButtonLocator}");
         
-        row.FindElement(By.XPath(DeleteRecordButtonLocator)).Click();
+        var deleteButton = new Button(deleteUserButtonLocator, "Delete User Button");
+        
+        deleteButton.JsActions.ScrollToElement();
+        deleteButton.Click();
     }
     
     
