@@ -12,10 +12,7 @@ public class FirefoxDriverBuilder : WebDriverBuilder
 
     public override IWebDriver Build()
     {
-        FirefoxOptions options = new FirefoxOptions();
-
-        if (_settings.Maximize)
-            options.AddArgument("--start-maximized");
+        var options = new FirefoxOptions();
 
         if (_settings.Incognito)
             options.AddArgument("--private");
@@ -23,6 +20,11 @@ public class FirefoxDriverBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new FirefoxDriver(options);
+        
+        if (_settings.Maximize)
+        {
+            driver.Manage().Window.Maximize();
+        }
 
         return driver;
     }
