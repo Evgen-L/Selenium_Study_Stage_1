@@ -20,16 +20,6 @@ public static class WindowHelper
     {
         Driver.SwitchTo().Window(Driver.WindowHandles.Last());
     }
-    
-    public static void SwitchToNext()
-    {
-        string currentHandle = Driver.CurrentWindowHandle;
-        string? nextHandle = Driver.WindowHandles.FirstOrDefault(handle => handle != currentHandle);
-        if (nextHandle == null)
-            throw new NoSuchWindowException("Can't switch to next window");
-        
-        Driver.SwitchTo().Window(nextHandle);
-    }
 
     public static bool CurrentUrlContains(string value)
     {
