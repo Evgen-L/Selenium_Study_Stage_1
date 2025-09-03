@@ -76,7 +76,7 @@ public static class Logger
         string status = passed ? "PASSED" : "FAILED";
         Info($"============  {testName}  ============");
         Info($"============  {status}  ============");
-        Info($"============  TEST ENDED ============\n");
+        Info("============  TEST ENDED ============\n");
     }
 
     public static void Step(int stepNumber, string description)
