@@ -13,7 +13,7 @@ public static class DriverFactory
         switch (driverConfig.Browser)
         {
             case BrowserType.Chrome:
-                builder = new ChromeDriveBuilder(driverConfig.DriverSettings);
+                builder = new ChromeDriverBuilder(driverConfig.DriverSettings);
             break;
             
             case BrowserType.Edge:

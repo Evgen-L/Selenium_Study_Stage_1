@@ -1,15 +1,18 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using TaskTwoTestProject.Models;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Core.DriverBuilders;
 
-public class ChromeDriveBuilder : WebDriverBuilder
+public class ChromeDriverBuilder : WebDriverBuilder
 {
-    public ChromeDriveBuilder(DriverSettings settings) : base(settings) { }
+    public ChromeDriverBuilder(DriverSettings settings) : base(settings) { }
 
     public override IWebDriver Build()
     {
+        LogBuild();
+        
         var options = new ChromeOptions();
 
         if (_settings.Maximize)
@@ -21,10 +24,7 @@ public class ChromeDriveBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new ChromeDriver(options);
-        
-        //Убрать после выполнения задания
-        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(_settings.Timeout);
-        
+        Logger.Debug($"[DRIVER CREATED] Chrome");
         return driver;
     }
 }

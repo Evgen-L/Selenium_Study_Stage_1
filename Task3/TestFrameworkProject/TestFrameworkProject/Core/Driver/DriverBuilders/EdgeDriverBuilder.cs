@@ -1,6 +1,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Edge;
 using TaskTwoTestProject.Models;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Core.DriverBuilders;
 
@@ -12,18 +13,21 @@ public class EdgeDriverBuilder : WebDriverBuilder
 
     public override IWebDriver Build()
     {
-       EdgeOptions options = new EdgeOptions(); 
-       
-       if (_settings.Maximize)
-           options.AddArgument("--start-maximized");
+        LogBuild();
+        EdgeOptions options = new EdgeOptions();
 
-       if (_settings.Incognito)
-           options.AddArgument("--inprivate");
+        if (_settings.Maximize)
+            options.AddArgument("--start-maximized");
 
-       options.AddArgument($"--lang={_settings.Locale}");
+        if (_settings.Incognito)
+            options.AddArgument("--inprivate");
 
-       var driver = new EdgeDriver(options);
+        options.AddArgument($"--lang={_settings.Locale}");
 
-       return driver;
+        var driver = new EdgeDriver(options);
+
+        Logger.Debug($"[DRIVER CREATED] Edge");
+
+        return driver;
     }
 }

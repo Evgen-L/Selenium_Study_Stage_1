@@ -1,6 +1,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Firefox;
 using TaskTwoTestProject.Models;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Core.DriverBuilders;
 
@@ -12,6 +13,7 @@ public class FirefoxDriverBuilder : WebDriverBuilder
 
     public override IWebDriver Build()
     {
+        LogBuild();
         var options = new FirefoxOptions();
 
         if (_settings.Incognito)
@@ -26,6 +28,7 @@ public class FirefoxDriverBuilder : WebDriverBuilder
             driver.Manage().Window.Maximize();
         }
 
+        Logger.Debug($"[DRIVER CREATED] Firefox");
         return driver;
     }
 }
