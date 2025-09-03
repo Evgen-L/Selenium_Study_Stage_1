@@ -1,3 +1,5 @@
+using OpenQA.Selenium;
+
 namespace TaskTwoTestProject.Models;
 
 public class DriverSettings
@@ -7,4 +9,5 @@ public class DriverSettings
     public bool Maximize { get; set; }
     public bool Incognito { get; set; }
     public string Locale { get; set; }
+    public PageLoadStrategy LoadStrategy { get; set; }
 }

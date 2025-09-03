@@ -14,6 +14,8 @@ public class ChromeDriverBuilder : WebDriverBuilder
         LogBuild();
         
         var options = new ChromeOptions();
+        
+        options.PageLoadStrategy = _settings.LoadStrategy;
 
         if (_settings.Maximize)
             options.AddArgument("--start-maximized");

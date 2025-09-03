@@ -6,7 +6,8 @@
       "Incognito": true,
       "Timeout": 5,
       "Locale": "en-US",
-      "HomeUrl": "https://demoqa.com/"
+      "HomeUrl": "https://demoqa.com/",
+      "LoadStrategy": "Eager"
     }
   },
   "Logging": {

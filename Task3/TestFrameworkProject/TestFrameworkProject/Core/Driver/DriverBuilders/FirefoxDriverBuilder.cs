@@ -16,6 +16,8 @@ public class FirefoxDriverBuilder : WebDriverBuilder
         LogBuild();
         var options = new FirefoxOptions();
 
+        options.PageLoadStrategy = _settings.LoadStrategy;
+        
         if (_settings.Incognito)
             options.AddArgument("--private");
 

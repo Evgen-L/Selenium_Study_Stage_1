@@ -15,6 +15,8 @@ public class EdgeDriverBuilder : WebDriverBuilder
     {
         LogBuild();
         EdgeOptions options = new EdgeOptions();
+        
+        options.PageLoadStrategy = _settings.LoadStrategy;
 
         if (_settings.Maximize)
             options.AddArgument("--start-maximized");
