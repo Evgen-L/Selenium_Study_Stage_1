@@ -16,6 +16,8 @@ public abstract class BaseDemoQATest
     {
         DriverManager.Instance.QuitDriver();
         var passed = TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Passed;
+        if (!passed)
+            Logger.Error($"Test failed: {TestContext.CurrentContext.Result.Message}");
         Logger.EndTest(TestContext.CurrentContext.Test.Name, passed);
     }
 }
