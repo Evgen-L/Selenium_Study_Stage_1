@@ -24,6 +24,8 @@ public class LeftMenu : BaseForm
 
     protected override BaseElement UniqueElement => MenuContainer;
 
+    private const int ExpandWaitSecondsTime = 3;
+
     public void ClickMenuItem(string itemName)
     {
         Logger.Debug($"[LEFT MENU] Clicking menu item: {itemName}");
@@ -70,7 +72,7 @@ public class LeftMenu : BaseForm
 
             WaitHelper.WaitForCondition(driver =>
                     IsSectionExpanded(itemName),
-                TimeSpan.FromSeconds(3)
+                TimeSpan.FromSeconds(ExpandWaitSecondsTime )
             );
 
             Logger.Debug($"[LEFT MENU] Section expanded successfully for: {itemName}");

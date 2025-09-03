@@ -9,10 +9,10 @@ public class RegistrationForm : BaseForm
 {
     private By _headerLocator = By.XPath("//*[@id='registration-form-modal']");  
     private By _submitButtonLocator = By.XPath("//*[@id='submit']");  
-    private Label RegistrationFormHeader => new(_headerLocator, "Registration Form Header");
-    private Button SubmitButton => new(_submitButtonLocator, "Submit Button");
+    private readonly Label _registrationFormHeader;
+    private readonly Button _submitButton;
     
-    protected override BaseElement UniqueElement => RegistrationFormHeader;
+    protected override BaseElement UniqueElement => _registrationFormHeader;
 
     private const string TextBoxLocator = "//*[@id='{0}']";
 
@@ -26,6 +26,12 @@ public class RegistrationForm : BaseForm
     private const string DepartmentId = "department";
 
     #endregion
+
+    public RegistrationForm()
+    {
+        _registrationFormHeader = new Label(_headerLocator, "Registration Form Header");
+        _submitButton = new Button(_submitButtonLocator, "Submit");
+    }
 
     public void EnterUserData(User user)
     {
@@ -49,6 +55,6 @@ public class RegistrationForm : BaseForm
     public void ClickSubmitForm()
     {
         Logger.Debug("[FORM] Clicking Submit button");
-        SubmitButton.Click();
+        _submitButton.Click();
     }
 }
