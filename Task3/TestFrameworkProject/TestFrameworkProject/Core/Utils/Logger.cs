@@ -61,7 +61,7 @@ public static class Logger
     
     public static void Error(Exception ex, string message = null)
     {
-        string logMessage = string.IsNullOrEmpty(message) ? ex.Message : $"{message}";
+        var logMessage = string.IsNullOrEmpty(message) ? ex.Message : $"{message}";
         _logger?.Error(ex, logMessage);
     }
     

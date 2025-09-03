@@ -11,8 +11,6 @@ public class FramePage : BaseForm
     private By _frameTwoLocator = By.XPath("//*[@id='frame2']");
     private By _frameBodyTextLocator = By.XPath("//body");
     private Container FramesContainer => new(_framesContainerLocator, "Frames Container");
-    private Container FrameOne => new(_frameOneLocator, "Frame One");
-    private Container FrameTwo => new(_frameTwoLocator, "Frame Two");
 
     protected override BaseElement UniqueElement => FramesContainer;
     

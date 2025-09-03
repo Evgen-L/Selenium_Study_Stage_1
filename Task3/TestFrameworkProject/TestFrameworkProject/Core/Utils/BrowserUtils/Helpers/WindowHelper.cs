@@ -8,7 +8,7 @@ public static class WindowHelper
     
     public static string GetCurrentHandle()
     {
-        string handle = Driver.CurrentWindowHandle;
+        var handle = Driver.CurrentWindowHandle;
         Logger.Debug($"[WINDOW] Current handle: {handle}");
         return Driver.CurrentWindowHandle;
     }
@@ -21,14 +21,14 @@ public static class WindowHelper
     
     public static void SwitchToLast()
     {
-        string lastHandle = Driver.WindowHandles.Last();
+        var lastHandle = Driver.WindowHandles.Last();
         Logger.Debug($"[WINDOW] Switching to last window: {lastHandle}");
         Driver.SwitchTo().Window(Driver.WindowHandles.Last());
     }
 
     public static bool CurrentUrlContains(string value)
     {
-        bool contains = Driver.Url.Contains(value);
+        var contains = Driver.Url.Contains(value);
         Logger.Debug($"[WINDOW] URL contains '{value}': {contains}");
         return contains;
     }

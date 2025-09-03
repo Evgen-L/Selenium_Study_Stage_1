@@ -17,7 +17,7 @@ public abstract class BaseForm
     {
         try
         {
-            bool loaded = UniqueElement.IsDisplayed();
+            var loaded = UniqueElement.IsDisplayed();
             if (loaded)
                 Logger.Debug($"[PAGE LOADED] {GetType().Name}");
             else

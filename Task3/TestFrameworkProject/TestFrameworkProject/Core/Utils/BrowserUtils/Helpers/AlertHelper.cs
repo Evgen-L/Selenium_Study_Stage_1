@@ -31,7 +31,7 @@ public static class AlertHelper
 
     public static string GetAlertText()
     {
-        string text = Driver.SwitchTo().Alert().Text;
+        var text = Driver.SwitchTo().Alert().Text;
         Logger.Debug($"[ALERT] Got text: '{text}'");
         return text;
     }
