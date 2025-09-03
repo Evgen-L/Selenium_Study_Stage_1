@@ -10,7 +10,6 @@
     }
   },
   "Logging": {
-    "Enabled": true,
     "Console": {
       "Enabled": true,
       "MinLevel": "Info",
