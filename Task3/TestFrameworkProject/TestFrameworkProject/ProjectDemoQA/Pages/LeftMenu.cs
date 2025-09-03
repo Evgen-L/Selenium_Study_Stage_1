@@ -7,69 +7,81 @@ namespace TestFrameworkProject.DemoQAPages;
 public class LeftMenu : BaseForm
 {
     private By _menuLocator = By.XPath("//*[@class='left-pannel']");
-    private Container MenuContainer => new Container(_menuLocator, "Left Menu");
+    private Container MenuContainer => new(_menuLocator, "Left Menu");
 
-
+    private const string MenuItemLocator =
+         "//li[contains(@class, 'btn-light') and contains(., '{0}')]";
     
-    // "Browser Windows", "Links"
-    private const string MenuItemLocator = 
-        "//li[contains(@class, 'btn') and contains(@class, 'btn-light') and contains(., '{0}')]";
+    // private const string MenuItemLocator = 
+    //     "//li[contains(@class, 'btn-light')]//span[contains(., '{0}')]";
 
-    // "Elements", "Alerts, Frame & Windows"
-    private const string SectionLocator =
-        "//li[@class='btn btn-light ' and contains(., '{0}')]" +
-        "/ancestor::div[@class='element-group']" +
-        "//div[contains(@class, 'header-wrapper')]";
+    private const string SectionHeaderLocator =
+        "//li[contains(@class, 'btn-light') and contains(., '{0}')]" +
+        "/ancestor::*[@class='element-group']" +
+        "//*[contains(@class, 'header-wrapper')]";
 
-    // (collapse/show)
-    private const string ListContainerLocator =
-        "//li[@class='btn btn-light ' and contains(., '{0}')]" +
-        "/ancestor::div[@class='element-group']" +
-        "//div[contains(@class, 'element-list')]";
+    private const string SectionStateLocator =
+        "//li[contains(@class, 'btn-light') and contains(., '{0}')]" +
+        "/ancestor::*[@class='element-group']" +
+        "//*[contains(@class, 'element-list')]";
 
     protected override BaseElement UniqueElement => MenuContainer;
 
-    // public void ClickMenuItem(string label)
-    // {
-    //     By menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, label);
-    //     Button menuItem = new Button(menuItemLocator, label);
-    //     
-    //     menuItem.JsActions.ScrollToElement();
-    //     
-    //     menuItem.Click();
-    // }
-
-    public void ClickMenuItem(string label)
+    public void ClickMenuItem(string itemName)
     {
-        Logger.Debug($"[LEFT MENU] Clicking menu item: {label}");
-        var menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, label);
-        var listContainerLocator = LocatorsUtility.ConstructXPathLocator(ListContainerLocator, label);
+        Logger.Debug($"[LEFT MENU] Clicking menu item: {itemName}");
 
+        if (!IsSectionExpanded(itemName))
+        {
+            ExpandSection(itemName);
+        }
+
+        var menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, itemName);
+        var menuItem = new Button(menuItemLocator, itemName);
+
+        menuItem.JsActions.ScrollToElement(true, 500);
+        menuItem.Click();
+    }
+
+    private bool IsSectionExpanded(string itemName)
+    {
         try
         {
-            var listContainer = Driver.FindElement(listContainerLocator);
+            var stateLocator = LocatorsUtility.ConstructXPathLocator(SectionStateLocator, itemName);
+            var stateElement = Driver.FindElement(stateLocator);
 
-            if (!listContainer.GetAttribute("class").Contains("show"))
-            {
-                var headerLocator = LocatorsUtility.ConstructXPathLocator(SectionLocator, label);
-                var headerButton = new Button(headerLocator, $"Header for {label}");
-                headerButton.JsActions.ScrollToElement();
-                headerButton.Click();
-
-                Logger.Debug($"[LEFT MENU] Wait for expanding section for: {label}");
-                WaitHelper.WaitForCondition(driver =>
-                    driver.FindElement(listContainerLocator)
-                        .GetAttribute("class").Contains("show")
-                );
-            }
+            return stateElement.GetAttribute("class").Contains("show");
         }
         catch (NoSuchElementException)
         {
-            Logger.Debug($"[LEFT MENU] No section {label}");
+            Logger.Debug($"[LEFT MENU] Section state element not found for: {itemName}");
+            return false;
         }
+    }
 
-        var menuItem = new Button(menuItemLocator, label);
-        menuItem.JsActions.ScrollToElement();
-        menuItem.Click();
+    private void ExpandSection(string itemName)
+    {
+        try
+        {
+            Logger.Debug($"[LEFT MENU] Expanding section for: {itemName}");
+
+            var headerLocator = LocatorsUtility.ConstructXPathLocator(SectionHeaderLocator, itemName);
+            var headerButton = new Button(headerLocator, $"{itemName} Section Header");
+
+            headerButton.JsActions.ScrollToElement();
+            headerButton.Click();
+
+            WaitHelper.WaitForCondition(driver =>
+                    IsSectionExpanded(itemName),
+                TimeSpan.FromSeconds(3)
+            );
+
+            Logger.Debug($"[LEFT MENU] Section expanded successfully for: {itemName}");
+        }
+        catch (Exception ex)
+        {
+            Logger.Error($"[LEFT MENU] Failed to expand section for {itemName}: {ex.Message}");
+            throw;
+        }
     }
 }
