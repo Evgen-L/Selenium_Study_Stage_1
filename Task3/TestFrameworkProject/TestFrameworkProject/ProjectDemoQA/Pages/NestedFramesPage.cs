@@ -17,7 +17,7 @@ public class NestedFramesPage : BaseForm
     public string GetParentFrameText()
     {
         Logger.Debug("[NESTED FRAMES] Switching to Parent Frame");
-        WaitHelper.WaitForFrame(_parentFrameLocator);
+        WaitHelper.WaitForElementBeStable(_parentFrameLocator);
         Browser.Frame.SwitchTo(_parentFrameLocator);
         var text = new Label(_frameBodyTextLocator, "Parent Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
@@ -28,10 +28,10 @@ public class NestedFramesPage : BaseForm
     public string GetChildFrameText()
     {
         Logger.Debug("[NESTED FRAMES] Switching to Child Frame");
-        WaitHelper.WaitForFrame(_parentFrameLocator);
+        WaitHelper.WaitForElementBeStable(_parentFrameLocator);
         Browser.Frame.SwitchTo(_parentFrameLocator);
         
-        WaitHelper.WaitForFrame(_childFrameLocator);
+        WaitHelper.WaitForElementBeStable(_childFrameLocator);
         Browser.Frame.SwitchTo(_childFrameLocator);
         
         var text = new Label(By.TagName("p"), "Child Frame Text").GetText(); // <- Пока быстро накидал под тег <p>Child Iframe</p>. Поменять и вынести в поле

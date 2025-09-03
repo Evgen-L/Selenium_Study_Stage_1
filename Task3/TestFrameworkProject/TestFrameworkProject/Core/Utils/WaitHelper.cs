@@ -67,7 +67,7 @@ public static class WaitHelper
         }, timeout);
     }
     
-    public static bool WaitForFrame(By locator, TimeSpan? timeout = null)
+    public static bool WaitForElementBeStable(By locator, TimeSpan? timeout = null)
     {
         return WaitForCondition(driver =>
         {
