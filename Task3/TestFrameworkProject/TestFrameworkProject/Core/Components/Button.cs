@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Pages;
 
@@ -8,7 +9,7 @@ public class Button : BaseElement
     
     public override void Click()
     {
-        // Логировщик ($"[INFO] Клик по кнопке: {Name}");
-        base.Click();
+        Logger.Debug($"[BUTTON CLICK] {Name}");
+        Element.Click();
     }
 }

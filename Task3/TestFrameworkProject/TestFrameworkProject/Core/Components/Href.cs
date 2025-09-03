@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using TaskTwoTestProject.Utils;
 
 namespace TaskTwoTestProject.Pages;
 
@@ -10,9 +11,14 @@ public class Href : BaseElement
 
     public override void Click()
     {
-        //логировщик: произошло нажатие на ссылку
-        base.Click();
+        Logger.Debug($"[LINK CLICK] {Name}");
+        Element.Click();
     }
     
-    public string GetHref() => Element.GetAttribute("href");
+    public string GetHref()
+    {
+        var href = Element.GetAttribute("href");
+        Logger.Debug($"[GET HREF] {Name} = '{href}'");
+        return href;
+    }
 }
