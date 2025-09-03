@@ -26,18 +26,7 @@ public static class AlertHelper
 
     public static IAlert? WaitForAlertToBePresent(TimeSpan? timeout = null)
     {
-        Logger.Debug("[ALERT] Waiting for alert to be present");
-        return WaitHelper.WaitForCondition(driver =>
-        {
-            try
-            {
-                return ExpectedConditions.AlertIsPresent().Invoke(driver);
-            }
-            catch
-            {
-                return null;
-            }
-        }, timeout);
+        return WaitHelper.WaitForAlert(timeout);
     }
 
     public static string GetAlertText()

@@ -47,7 +47,23 @@ public static class WaitHelper
     public static T WaitForCondition<T>(Func<IWebDriver, T> condition, TimeSpan? timeout = null) where T : class
     {
         Logger.Debug($"[WAIT] Waiting for condition (T): {typeof(T).Name}");
-        var wait = new WebDriverWait(DriverManager.Instance.GetDriver(), timeout ?? DefaultTimeout);
+        var wait = new WebDriverWait(Driver, timeout ?? DefaultTimeout);
         return wait.Until(condition);
+    }
+    
+    public static IAlert? WaitForAlert(TimeSpan? timeout = null)
+    {
+        Logger.Debug("[WAIT] Waiting for alert to be present");
+        return WaitForCondition(driver =>
+        {
+            try
+            {
+                return driver.SwitchTo().Alert();
+            }
+            catch (NoAlertPresentException)
+            {
+                return null;
+            }
+        }, timeout);
     }
 }
