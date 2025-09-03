@@ -17,9 +17,11 @@ public abstract class BaseForm
      {
          try
          {
-             var loaded = UniqueElement.IsDisplayed();
-             Logger.Debug($"[PAGE LOADED] {GetType().Name}");
-             
+             bool loaded = UniqueElement.IsDisplayed();
+             if (loaded)
+                 Logger.Debug($"[PAGE LOADED] {GetType().Name}");
+             else
+                 Logger.Debug($"[PAGE NOT LOADED] {GetType().Name}");
              return loaded;
          }
          catch (NoSuchElementException)
