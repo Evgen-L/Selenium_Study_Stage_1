@@ -6,4 +6,6 @@ public static class ProjectPathsUtility
         Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", ".."));
 
     public static string GetDataFilePath(string relativeFileName) => Path.Combine(Root, "Resources", relativeFileName);
+    
+    public static string GetLogsPath() => Path.Combine(Root, "ProjectDemoQA", "Tests", "Logs");
 }
