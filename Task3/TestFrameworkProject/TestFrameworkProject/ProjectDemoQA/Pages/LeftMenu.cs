@@ -41,6 +41,7 @@ public class LeftMenu : BaseForm
 
     public void ClickMenuItem(string label)
     {
+        Logger.Debug($"[LEFT MENU] Clicking menu item: {label}");
         var menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, label);
         var listContainerLocator = LocatorsUtility.ConstructXPathLocator(ListContainerLocator, label);
 
@@ -48,15 +49,14 @@ public class LeftMenu : BaseForm
         {
             var listContainer = Driver.FindElement(listContainerLocator);
 
-            // Если нет класса 'show' — значит, меню свёрнуто
             if (!listContainer.GetAttribute("class").Contains("show"))
             {
-                // В этом случае надо найти заголовок(секцию) и раскрыть
                 var headerLocator = LocatorsUtility.ConstructXPathLocator(SectionLocator, label);
                 var headerButton = new Button(headerLocator, $"Header for {label}");
                 headerButton.JsActions.ScrollToElement();
                 headerButton.Click();
-                
+
+                Logger.Debug($"[LEFT MENU] Wait for expanding section for: {label}");
                 WaitHelper.WaitForCondition(driver =>
                     driver.FindElement(listContainerLocator)
                         .GetAttribute("class").Contains("show")
@@ -65,9 +65,9 @@ public class LeftMenu : BaseForm
         }
         catch (NoSuchElementException)
         {
-            
+            Logger.Debug($"[LEFT MENU] No section {label}");
         }
-        
+
         var menuItem = new Button(menuItemLocator, label);
         menuItem.JsActions.ScrollToElement();
         menuItem.Click();

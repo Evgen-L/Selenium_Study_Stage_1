@@ -29,6 +29,7 @@ public class RegistrationForm : BaseForm
 
     public void EnterUserData(User user)
     {
+        Logger.Debug($"[FORM] Entering user {user.FirstName} {user.LastName} data");
         FillTextBox(FirstNameId, user.FirstName);
         FillTextBox(LastNameId, user.LastName);
         FillTextBox(EmailId, user.Email);
@@ -39,6 +40,7 @@ public class RegistrationForm : BaseForm
 
     private void FillTextBox(string id, string value)
     {
+        Logger.Debug($"[FORM] Filling field: {id} = '{value}'");
         var locator = LocatorsUtility.ConstructXPathLocator(TextBoxLocator, id);
         var textBox = new TextBox(locator, $"{id} Field");
         textBox.TypeText(value);
@@ -46,6 +48,7 @@ public class RegistrationForm : BaseForm
 
     public void ClickSubmitForm()
     {
+        Logger.Debug("[FORM] Clicking Submit button");
         SubmitButton.Click();
     }
 }

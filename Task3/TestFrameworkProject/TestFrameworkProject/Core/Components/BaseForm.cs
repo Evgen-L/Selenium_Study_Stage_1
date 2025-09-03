@@ -17,14 +17,19 @@ public abstract class BaseForm
      {
          try
          {
-             return UniqueElement.IsDisplayed();
+             var loaded = UniqueElement.IsDisplayed();
+             Logger.Debug($"[PAGE LOADED] {GetType().Name}");
+             
+             return loaded;
          }
          catch (NoSuchElementException)
          {
+             Logger.Debug($"[PAGE NOT LOADED] {GetType().Name} - Unique element not found");
              return false;
          }
          catch (StaleElementReferenceException)
          {
+             Logger.Debug($"[PAGE NOT LOADED] {GetType().Name} - Stale element");
              return false;
          }
      }

@@ -13,6 +13,7 @@ public class BrowserWindowsPage : BaseForm
 
     public void ClickOn(string label)
     {
+        Logger.Debug($"[BROWSER WINDOWS] Clicking button: {label}");
         var buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonLocator, label);
         
         var button = new Button(buttonLocator, label);

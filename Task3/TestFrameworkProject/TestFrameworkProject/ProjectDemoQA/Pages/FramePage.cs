@@ -18,17 +18,21 @@ public class FramePage : BaseForm
     
     public string GetFirstFrameText()
     {
+        Logger.Debug("[FRAMES] Switching to Frame 1");
         Browser.Frame.SwitchTo(_frameOneLocator);
         var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
+        Logger.Debug($"[FRAMES] First frame text: '{text}'");
         return text;
     }
-    
+
     public string GetSecondFrameText()
     {
+        Logger.Debug("[FRAMES] Switching to Frame 2");
         Browser.Frame.SwitchTo(_frameTwoLocator);
         var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
+        Logger.Debug($"[FRAMES] Second frame text: '{text}'");
         return text;
     }
 }

@@ -37,29 +37,34 @@ public class WebTablesPage : BaseForm
 
     public void ClickAddButton()
     {
+        Logger.Debug("[WEB TABLES] Clicking 'Add New Record'");
         AddButton.Click();
     }
-    
+
     public bool IsUserPresent(User user)
     {
+        Logger.Debug($"[WEB TABLES] Checking if user {user.FirstName} {user.LastName} is present");
         return FindRow(By.XPath(GetUserLocator(user))) != null;
     }
-    
+
     public int GetRowCount()
     {
-        var rows = FindElements(_recordsLocator);
-        return rows.Count;
+        var count = FindElements(_recordsLocator).Count;
+        Logger.Debug($"[WEB TABLES] Current row count: {count}");
+        return count;
     }
-    
+
     private IWebElement? FindRow(By locator)
     {
         try
         {
             var row = Driver.FindElement(locator);
+            Logger.Debug("[WEB TABLES] Row found");
             return row;
         }
-        catch (NoSuchElementException e)
+        catch (NoSuchElementException)
         {
+            Logger.Debug("[WEB TABLES] Row not found");
             return null;
         }
     }
@@ -72,23 +77,19 @@ public class WebTablesPage : BaseForm
         var email = user.Email;
         var salary = user.Salary.ToString();
         var department = user.Department;
-        
+
         var userLocator = LocatorsUtility.XpathToFind(OneRecordLocator, firstName, lastName, age, email, salary, department);
         return userLocator;
     }
 
     public void DeleteUser(User user)
     {
+        Logger.Debug($"[WEB TABLES] Deleting user {user.FirstName} {user.LastName}");
         var userLocator = GetUserLocator(user);
-        FindRow(By.XPath(userLocator));
-
         var deleteUserButtonLocator = By.XPath($"{userLocator}{DeleteRecordButtonLocator}");
-        
+
         var deleteButton = new Button(deleteUserButtonLocator, "Delete User Button");
-        
         deleteButton.JsActions.ScrollToElement();
         deleteButton.Click();
     }
-    
-    
 }

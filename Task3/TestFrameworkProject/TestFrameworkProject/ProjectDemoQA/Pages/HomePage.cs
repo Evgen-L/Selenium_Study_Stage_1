@@ -16,6 +16,7 @@ public class HomePage : BaseForm
 
     public void ClickOnCard(string cardName)
     {
+        Logger.Debug($"[HOME PAGE] Clicking on card: {cardName}");
         var cardButton = new Button(LocatorsUtility.ConstructXPathLocator(CardLocator, cardName), $"{cardName} card");
         cardButton.JsActions.ScrollToElement();
         cardButton.Click();
