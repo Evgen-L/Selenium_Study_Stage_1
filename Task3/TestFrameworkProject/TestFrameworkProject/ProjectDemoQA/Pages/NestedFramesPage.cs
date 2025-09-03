@@ -6,10 +6,11 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class NestedFramesPage : BaseForm
 {
-    private By _framesContainerLocator = By.XPath("//*[@id='framesWrapper']"); // <- локатор не уникальный, надо написать другой
+    private By _framesContainerLocator = By.XPath("//*[@class='text-center' and text()='Nested Frames']");
     private By _parentFrameLocator = By.XPath("//*[@id='frame1']");
     private By _childFrameLocator = By.XPath(".//iframe");
     private By _frameBodyTextLocator = By.XPath("//body"); 
+    private By _childLabelLocator = By.XPath(".//p"); 
     private Container FramesContainer => new(_framesContainerLocator, "Frames Container");
 
     protected override BaseElement UniqueElement => FramesContainer;
@@ -34,7 +35,7 @@ public class NestedFramesPage : BaseForm
         WaitHelper.WaitForElementBeStable(_childFrameLocator);
         Browser.Frame.SwitchTo(_childFrameLocator);
         
-        var text = new Label(By.TagName("p"), "Child Frame Text").GetText(); // <- Пока быстро накидал под тег <p>Child Iframe</p>. Поменять и вынести в поле
+        var text = new Label(_childLabelLocator, "Child Frame Text").GetText(); 
         Browser.Frame.SwitchToDefault();
         Logger.Debug($"[NESTED FRAMES] Child frame text: '{text}'");
         return text;

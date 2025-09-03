@@ -6,7 +6,7 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class FramePage : BaseForm
 {
-    private By _framesContainerLocator = By.XPath("//*[@id='framesWrapper']"); // <- локатор не уникальный, надо написать другой 
+    private By _framesContainerLocator = By.XPath("//*[@class='text-center' and text()='Frames']");  
     private By _frameOneLocator = By.XPath("//*[@id='frame1']");
     private By _frameTwoLocator = By.XPath("//*[@id='frame2']");
     private By _frameBodyTextLocator = By.XPath("//body");
