@@ -19,6 +19,8 @@ public class FramePage : BaseForm
     public string GetFirstFrameText()
     {
         Logger.Debug("[FRAMES] Switching to Frame 1");
+        
+        WaitHelper.WaitForFrame(_frameOneLocator);
         Browser.Frame.SwitchTo(_frameOneLocator);
         var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
         Browser.Frame.SwitchToDefault();
@@ -26,9 +28,11 @@ public class FramePage : BaseForm
         return text;
     }
 
+
     public string GetSecondFrameText()
     {
         Logger.Debug("[FRAMES] Switching to Frame 2");
+        WaitHelper.WaitForFrame(_frameTwoLocator);
         Browser.Frame.SwitchTo(_frameTwoLocator);
         var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
         Browser.Frame.SwitchToDefault();

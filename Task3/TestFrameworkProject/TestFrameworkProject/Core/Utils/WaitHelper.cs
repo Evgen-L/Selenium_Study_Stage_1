@@ -66,4 +66,25 @@ public static class WaitHelper
             }
         }, timeout);
     }
+    
+    public static bool WaitForFrame(By locator, TimeSpan? timeout = null)
+    {
+        return WaitForCondition(driver =>
+        {
+            var element = driver.FindElement(locator);
+            return !IsStale(element);
+        }, timeout);
+    }
+    private static bool IsStale(IWebElement element)
+    {
+        try
+        {
+            var tagName = element.TagName;
+            return false;
+        }
+        catch (StaleElementReferenceException)
+        {
+            return true;
+        }
+    }
 }
