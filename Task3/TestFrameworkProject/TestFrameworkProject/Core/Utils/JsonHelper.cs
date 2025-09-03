@@ -13,11 +13,8 @@ public static class JsonHelper
     
     public static T LoadFromFile<T>(string path)
     {
-        Logger.Debug($"[JSON] Loading data from file: {path}");
-        
         if (!File.Exists(path))
         {
-            Logger.Error($"JSON file not found: {path}");
             throw new FileNotFoundException($"JSON file not found: {path}");
         }
 
@@ -27,7 +24,6 @@ public static class JsonHelper
 
         if (result == null)
         {
-            Logger.Error($"Failed to deserialize JSON file: {path}");
             throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
         }
         

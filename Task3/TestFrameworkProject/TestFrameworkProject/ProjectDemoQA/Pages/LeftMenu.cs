@@ -11,9 +11,6 @@ public class LeftMenu : BaseForm
 
     private const string MenuItemLocator =
          "//li[contains(@class, 'btn-light') and contains(., '{0}')]";
-    
-    // private const string MenuItemLocator = 
-    //     "//li[contains(@class, 'btn-light')]//span[contains(., '{0}')]";
 
     private const string SectionHeaderLocator =
         "//li[contains(@class, 'btn-light') and contains(., '{0}')]" +
