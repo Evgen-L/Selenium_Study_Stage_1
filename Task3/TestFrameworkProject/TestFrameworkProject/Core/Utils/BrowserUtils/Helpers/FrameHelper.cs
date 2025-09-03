@@ -15,7 +15,7 @@ public static class FrameHelper
 
     public static void SwitchToDefault()
     {
-        Logger.Debug($"[FRAME SWITCH] DefaultContext");
+        Logger.Debug("[FRAME SWITCH] DefaultContext");
         Driver.SwitchTo().DefaultContent();
     }
 }

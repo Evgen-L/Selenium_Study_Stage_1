@@ -24,7 +24,7 @@ public class ChromeDriverBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new ChromeDriver(options);
-        Logger.Debug($"[DRIVER CREATED] Chrome");
+        Logger.Debug("[DRIVER CREATED] Chrome");
         return driver;
     }
 }
