@@ -9,7 +9,7 @@ public class AlertPage : BaseForm
     private By _alertContainerLocator = By.XPath("//*[@id='javascriptAlertsWrapper']");
     private By _confirmResultLocator = By.XPath("//*[@id='confirmResult']");
     private By _promptResultLocator = By.XPath("//*[@id='promptResult']");
-    private Container AlertContainer => new Container(_alertContainerLocator, "Alert Container");
+    private Container AlertContainer => new(_alertContainerLocator, "Alert Container");
     
     private const string ButtonText = "Click me";
     private static readonly string ButtonByDescriptionLocator = "//*[contains(., '{0}')]/../following-sibling::*//button[text()='{1}']";

@@ -70,7 +70,7 @@ public class LeftMenu : BaseForm
             headerButton.JsActions.ScrollToElement();
             headerButton.Click();
 
-            WaitHelper.WaitForCondition(driver =>
+            WaitHelper.WaitForCondition(_ =>
                     IsSectionExpanded(itemName),
                 TimeSpan.FromSeconds(ExpandWaitSecondsTime )
             );

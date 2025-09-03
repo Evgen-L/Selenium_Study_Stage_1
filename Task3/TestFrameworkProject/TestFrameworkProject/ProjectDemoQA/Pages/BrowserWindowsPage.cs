@@ -7,7 +7,7 @@ namespace TestFrameworkProject.DemoQAPages;
 public class BrowserWindowsPage : BaseForm
 {
     private By _framesContainerLocator = By.XPath("//*[@id='browserWindows']");
-    private Container WindowsContainer => new Container(_framesContainerLocator, "Browser Windows");
+    private Container WindowsContainer => new(_framesContainerLocator, "Browser Windows");
     protected override BaseElement UniqueElement => WindowsContainer;
     private const string  ButtonLocator = "//*[@type='button' and text()='{0}']";
 

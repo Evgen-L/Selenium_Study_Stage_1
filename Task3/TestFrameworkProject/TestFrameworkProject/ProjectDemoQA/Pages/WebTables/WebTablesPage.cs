@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using OpenQA.Selenium;
 using TaskTwoTestProject.Pages;
 using TaskTwoTestProject.Utils;
