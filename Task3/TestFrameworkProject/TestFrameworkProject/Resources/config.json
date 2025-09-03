@@ -1,12 +1,25 @@
 {
   "DriverConfig": {
-    "Browser": "edge",
+    "Browser": "chrome",
     "DriverSettings": {
       "Maximize": true,
       "Incognito": true,
       "Timeout": 5,
       "Locale": "en-US",
       "HomeUrl": "https://demoqa.com/"
+    }
+  },
+  "Logging": {
+    "Enabled": true,
+    "Console": {
+      "Enabled": true,
+      "MinLevel": "Info",
+      "MaxLevel": "Error"
+    },
+    "File": {
+      "Enabled": true,
+      "MinLevel": "Debug",
+      "MaxLevel": "Error"
     }
   }
 }
