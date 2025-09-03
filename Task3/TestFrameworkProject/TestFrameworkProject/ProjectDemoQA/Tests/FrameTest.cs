@@ -1,3 +1,4 @@
+using TaskTwoTestProject.Utils;
 using TestFrameworkProject.DemoQAPages;
 using TestFrameworkProject.ProjectDemoQA;
 
@@ -17,9 +18,11 @@ public class FrameTest : BaseDemoQATest
 
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
 
+        Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
         homePage.ClickOnCard(testData.Elements.Cards["alertsFrameWindows"]);
         Assert.IsTrue(elementsSectionPage.IsLoaded(), "Alerts, Frame & Windows section did not load");
 
+        Logger.Step(2, "Clicking 'Nested Frames'");
         leftMenu.ClickMenuItem(testData.Elements.MenuItems["nestedFrames"]);
         Assert.IsTrue(nestedFramesPage.IsLoaded(), "Nested Frames page did not load");
 
@@ -31,6 +34,7 @@ public class FrameTest : BaseDemoQATest
         Assert.That(childFrameText, Is.EqualTo(testData.FrameText.ChildFrame), 
             "Child frame text mismatch");
 
+        Logger.Step(3, "Clicking 'Frames'");
         leftMenu.ClickMenuItem(testData.Elements.MenuItems["frames"]);
         Assert.IsTrue(framePage.IsLoaded(), "Frames page did not load");
 

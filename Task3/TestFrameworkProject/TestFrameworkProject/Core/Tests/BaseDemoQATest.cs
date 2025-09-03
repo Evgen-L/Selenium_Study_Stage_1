@@ -7,6 +7,7 @@ public abstract class BaseDemoQATest
     [SetUp]
     public void SetUp()
     {
+        Logger.StartTest(TestContext.CurrentContext.Test.Name);
         DriverManager.Instance.GoToHome();
     }
 
@@ -14,5 +15,7 @@ public abstract class BaseDemoQATest
     public void TearDown()
     {
         DriverManager.Instance.QuitDriver();
+        var passed = TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Passed;
+        Logger.EndTest(TestContext.CurrentContext.Test.Name, passed);
     }
 }
