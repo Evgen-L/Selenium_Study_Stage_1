@@ -25,6 +25,21 @@ public class JsActions
         ExecuteScript(script, Element);
     }
     
+    // public void ScrollToElement(bool alignToTop = true, int offset = 0)
+    // {
+    //     Logger.Debug($"[JS] Scroll to element: {Element.TagName}, alignToTop: {alignToTop}, offset: {offset}");
+    //     
+    //     JsScriptHelper.Execute(Driver, "scroll.js", Element, alignToTop, offset);
+    //     Thread.Sleep(1500);
+    // }
+    
+    // public void ScrollToElement(bool alignToTop = true, int offset = 0)
+    // {
+    //     Logger.Debug($"[Actions] Scroll to element");
+    //     
+    //     new Actions(Driver).MoveToElement(Element).Perform();
+    // }
+    
     private void ExecuteScript(string script, params object[] args)
     {
         var driver = (IJavaScriptExecutor)Driver;
