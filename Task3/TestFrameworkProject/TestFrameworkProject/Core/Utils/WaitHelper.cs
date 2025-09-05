@@ -5,7 +5,7 @@ namespace TaskTwoTestProject.Utils;
 
 public static class WaitHelper
 {
-    private static TimeSpan DefaultTimeout => TimeSpan.FromSeconds(ConfigManager.GetWaitTime());
+    private static TimeSpan DefaultTimeout => TimeSpan.FromSeconds(ConfigManager.GetConfig().DriverConfig.DriverSettings.Timeout);
     
     public static bool WaitForCondition(Func<IWebDriver, bool> condition, TimeSpan? timeout = null)
     {
