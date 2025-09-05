@@ -46,7 +46,6 @@ public class RegistrationForm : BaseForm
 
     private void FillTextBox(string id, string value)
     {
-        Logger.Debug($"[FORM] Filling field: {id} = '{value}'");
         var locator = LocatorsUtility.ConstructXPathLocator(TextBoxLocator, id);
         var textBox = new TextBox(locator, $"{id} Field");
         textBox.TypeText(value);
@@ -54,7 +53,6 @@ public class RegistrationForm : BaseForm
 
     public void ClickSubmitForm()
     {
-        Logger.Debug("[FORM] Clicking Submit button");
         _submitButton.Click();
     }
 }

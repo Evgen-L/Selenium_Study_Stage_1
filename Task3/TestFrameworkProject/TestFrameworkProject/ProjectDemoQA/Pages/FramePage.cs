@@ -10,10 +10,15 @@ public class FramePage : BaseForm
     private By _frameOneLocator = By.XPath("//*[@id='frame1']");
     private By _frameTwoLocator = By.XPath("//*[@id='frame2']");
     private By _frameBodyTextLocator = By.XPath("//body");
-    private Container FramesContainer => new(_framesContainerLocator, "Frames Container");
+    private readonly Container _framesContainer;
 
-    protected override BaseElement UniqueElement => FramesContainer;
-    
+    protected override BaseElement UniqueElement => _framesContainer;
+
+    public FramePage()
+    {
+        _framesContainer = new(_framesContainerLocator, "Frames Container");
+    }
+
     public string GetFirstFrameText()
     {
         Logger.Debug("[FRAMES] Switching to Frame 1");

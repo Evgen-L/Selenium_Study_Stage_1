@@ -11,10 +11,15 @@ public class NestedFramesPage : BaseForm
     private By _childFrameLocator = By.XPath(".//iframe");
     private By _frameBodyTextLocator = By.XPath("//body"); 
     private By _childLabelLocator = By.XPath(".//p"); 
-    private Container FramesContainer => new(_framesContainerLocator, "Frames Container");
+    private readonly Container _framesContainer;
 
-    protected override BaseElement UniqueElement => FramesContainer;
-    
+    protected override BaseElement UniqueElement => _framesContainer;
+
+    public NestedFramesPage()
+    {
+        _framesContainer = new(_framesContainerLocator, "Frames Container");
+    }
+
     public string GetParentFrameText()
     {
         Logger.Debug("[NESTED FRAMES] Switching to Parent Frame");

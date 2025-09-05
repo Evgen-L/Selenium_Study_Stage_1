@@ -7,7 +7,7 @@ namespace TestFrameworkProject.DemoQAPages;
 public class LeftMenu : BaseForm
 {
     private By _menuLocator = By.XPath("//*[@class='left-pannel']");
-    private Container MenuContainer => new(_menuLocator, "Left Menu");
+    private readonly Container _menuContainer;
 
     private const string MenuItemLocator =
          "//li[contains(@class, 'btn-light') and contains(., '{0}')]";
@@ -22,14 +22,17 @@ public class LeftMenu : BaseForm
         "/ancestor::*[@class='element-group']" +
         "//*[contains(@class, 'element-list')]";
 
-    protected override BaseElement UniqueElement => MenuContainer;
+    protected override BaseElement UniqueElement => _menuContainer;
 
     private const int ExpandWaitSecondsTime = 3;
 
+    public LeftMenu()
+    {
+        _menuContainer =  new(_menuLocator, "Left Menu");;
+    }
+
     public void ClickMenuItem(string itemName)
     {
-        Logger.Debug($"[LEFT MENU] Clicking menu item: {itemName}");
-
         if (!IsSectionExpanded(itemName))
         {
             ExpandSection(itemName);
@@ -72,7 +75,7 @@ public class LeftMenu : BaseForm
 
             WaitHelper.WaitForCondition(_ =>
                     IsSectionExpanded(itemName),
-                TimeSpan.FromSeconds(ExpandWaitSecondsTime )
+                TimeSpan.FromSeconds(ExpandWaitSecondsTime)
             );
 
             Logger.Debug($"[LEFT MENU] Section expanded successfully for: {itemName}");

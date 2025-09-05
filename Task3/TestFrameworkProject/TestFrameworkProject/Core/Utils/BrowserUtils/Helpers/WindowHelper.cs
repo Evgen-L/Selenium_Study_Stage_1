@@ -29,7 +29,7 @@ public static class WindowHelper
     public static bool CurrentUrlContains(string value)
     {
         var contains = Driver.Url.Contains(value);
-        Logger.Debug($"[WINDOW] URL contains '{value}': {contains}");
+        Logger.Debug($"[WINDOW] URL {Driver.Url} contains '{value}': {contains}");
         return contains;
     }
 

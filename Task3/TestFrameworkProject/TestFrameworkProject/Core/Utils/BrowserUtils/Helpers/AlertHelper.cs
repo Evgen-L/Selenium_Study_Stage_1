@@ -12,7 +12,6 @@ public static class AlertHelper
     {
         try
         {
-            Logger.Debug("[ALERT] Checking if alert is present");
             WaitForAlertToBePresent(timeout);
             Logger.Debug("[ALERT] Alert is present");
             return true;

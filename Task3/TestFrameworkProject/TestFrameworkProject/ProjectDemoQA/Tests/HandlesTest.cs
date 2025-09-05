@@ -30,7 +30,7 @@ public class HandlesTest : BaseDemoQATest
 
         var currentHandle = Browser.Window.CurrentHandle;
         Logger.Step(3, "Clicking 'New Tab' button");
-        browserWindowsPage.ClickOn(testData.Elements.Buttons["newTab"]);
+        browserWindowsPage.ClickOnButton(testData.Elements.Buttons["newTab"]);
         Browser.Window.SwitchToLast();
         
         Assert.IsTrue(WaitHelper.WaitForCondition(_ => simplePage.IsLoaded(), TimeSpan.FromSeconds(waitSecondsTime)), "Sample page did not open in new tab");

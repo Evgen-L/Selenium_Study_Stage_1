@@ -7,14 +7,18 @@ namespace TestFrameworkProject.DemoQAPages;
 public class LinksPage : BaseForm
 {
     private By _linksContainerLocator = By.XPath("//*[@id='linkWrapper']");
-    private Container LinksContainer => new(_linksContainerLocator, "Links Page");
-    protected override BaseElement UniqueElement => LinksContainer;
+    private readonly Container _linksContainer;
+    protected override BaseElement UniqueElement => _linksContainer;
     
     private const string  LinkLocator = "//a[text()='{0}']";
 
+    public LinksPage()
+    {
+        _linksContainer = new(_linksContainerLocator, "Links Page");
+    }
+
     public void OpenLink(string linkName)
     {
-        Logger.Debug($"[LINKS PAGE] Opening link: {linkName}");
         var linkLocator = LocatorsUtility.ConstructXPathLocator(LinkLocator, linkName);
         var link = new Href(linkLocator, linkName);
         link.Click();
