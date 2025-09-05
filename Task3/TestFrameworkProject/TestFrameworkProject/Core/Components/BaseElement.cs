@@ -11,14 +11,10 @@ public abstract class BaseElement
     
     public string Name { get; }
 
-    public JsActions JsActions { get; }
-
     public BaseElement(By locator, string name)
     {
         _locator = locator;
         Name = name;
-        
-        JsActions = new JsActions(() => Element);
     }
 
     public virtual void Click()
