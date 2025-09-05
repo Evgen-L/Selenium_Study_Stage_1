@@ -28,32 +28,32 @@ public class HandlesTest : BaseDemoQATest
         leftMenu.ClickMenuItem(testData.Elements.MenuItems["browserWindows"]);
         Assert.IsTrue(browserWindowsPage.IsLoaded(), "Browser Windows page did not load");
 
-        var currentHandle = Browser.Window.CurrentHandle;
+        var currentHandle = WindowHelper.GetCurrentHandle();
         Logger.Step(3, "Clicking 'New Tab' button");
         browserWindowsPage.ClickOnButton(testData.Elements.Buttons["newTab"]);
-        Browser.Window.SwitchToLast();
+        WindowHelper.SwitchToLast();
         
         Assert.IsTrue(WaitHelper.WaitForCondition(_ => simplePage.IsLoaded(), TimeSpan.FromSeconds(waitSecondsTime)), "Sample page did not open in new tab");
-        Assert.IsTrue(Browser.Window.CurrentUrlContains("sample"), "New tab URL does not contain 'sample'");
+        Assert.IsTrue(WindowHelper.CurrentUrlContains("sample"), "New tab URL does not contain 'sample'");
 
         Logger.Step(4, "Closing new tab");
-        Browser.Window.CloseCurrent();
-        Browser.Window.SwitchTo(currentHandle);
+        WindowHelper.CloseCurrent();
+        WindowHelper.SwitchTo(currentHandle);
         Assert.IsTrue(browserWindowsPage.IsLoaded(), "Browser Windows page did not restore after closing tab");
         
         Logger.Step(5, "Clicking 'Links' in left menu");
         leftMenu.ClickMenuItem(testData.Elements.MenuItems["links"]);
         Assert.IsTrue(linksPage.IsLoaded(), "Links page did not open");
 
-        currentHandle = Browser.Window.CurrentHandle;
+        currentHandle = WindowHelper.GetCurrentHandle();
         Logger.Step(6, "Opening 'Home' link in new tab");
         linksPage.OpenLink(testData.Elements.Links["home"]);
-        Browser.Window.SwitchToLast();
+        WindowHelper.SwitchToLast();
         Assert.IsTrue(WaitHelper.WaitForCondition(_ => homePage.IsLoaded(), TimeSpan.FromSeconds(waitSecondsTime)), "Home page did not open in new tab");
-        Assert.IsTrue(Browser.Window.CurrentUrlContains(testData.Urls.HomePage), "New tab is not on demoqa.com");
+        Assert.IsTrue(WindowHelper.CurrentUrlContains(testData.Urls.HomePage), "New tab is not on demoqa.com");
         
         Logger.Step(7, "Switching back to Links page");
-        Browser.Window.SwitchTo(currentHandle);
+        WindowHelper.SwitchTo(currentHandle);
         Assert.IsTrue(linksPage.IsLoaded(), "Links page did not restore after switch");
     }
 }

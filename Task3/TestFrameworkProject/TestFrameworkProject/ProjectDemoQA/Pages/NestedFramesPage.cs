@@ -18,9 +18,9 @@ public class NestedFramesPage : BaseForm
     {
         Logger.Debug("[NESTED FRAMES] Switching to Parent Frame");
         WaitHelper.WaitForElementBeStable(_parentFrameLocator);
-        Browser.Frame.SwitchTo(_parentFrameLocator);
+        FrameHelper.SwitchTo(_parentFrameLocator);
         var text = new Label(_frameBodyTextLocator, "Parent Frame Text").GetText();
-        Browser.Frame.SwitchToDefault();
+        FrameHelper.SwitchToDefault();
         Logger.Debug($"[NESTED FRAMES] Parent frame text: '{text}'");
         return text;
     }
@@ -29,13 +29,13 @@ public class NestedFramesPage : BaseForm
     {
         Logger.Debug("[NESTED FRAMES] Switching to Child Frame");
         WaitHelper.WaitForElementBeStable(_parentFrameLocator);
-        Browser.Frame.SwitchTo(_parentFrameLocator);
+        FrameHelper.SwitchTo(_parentFrameLocator);
         
         WaitHelper.WaitForElementBeStable(_childFrameLocator);
-        Browser.Frame.SwitchTo(_childFrameLocator);
+        FrameHelper.SwitchTo(_childFrameLocator);
         
         var text = new Label(_childLabelLocator, "Child Frame Text").GetText(); 
-        Browser.Frame.SwitchToDefault();
+        FrameHelper.SwitchToDefault();
         Logger.Debug($"[NESTED FRAMES] Child frame text: '{text}'");
         return text;
     }

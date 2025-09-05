@@ -18,9 +18,9 @@ public class FramePage : BaseForm
         Logger.Debug("[FRAMES] Switching to Frame 1");
         
         WaitHelper.WaitForElementBeStable(_frameOneLocator);
-        Browser.Frame.SwitchTo(_frameOneLocator);
+        FrameHelper.SwitchTo(_frameOneLocator);
         var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
-        Browser.Frame.SwitchToDefault();
+        FrameHelper.SwitchToDefault();
         Logger.Debug($"[FRAMES] First frame text: '{text}'");
         return text;
     }
@@ -29,9 +29,9 @@ public class FramePage : BaseForm
     {
         Logger.Debug("[FRAMES] Switching to Frame 2");
         WaitHelper.WaitForElementBeStable(_frameTwoLocator);
-        Browser.Frame.SwitchTo(_frameTwoLocator);
+        FrameHelper.SwitchTo(_frameTwoLocator);
         var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
-        Browser.Frame.SwitchToDefault();
+        FrameHelper.SwitchToDefault();
         Logger.Debug($"[FRAMES] Second frame text: '{text}'");
         return text;
     }
