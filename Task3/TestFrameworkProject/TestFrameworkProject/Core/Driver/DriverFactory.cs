@@ -13,7 +13,7 @@ public static class DriverFactory
             BrowserType.Chrome => new ChromeDriverBuilder(),
             BrowserType.Edge => new EdgeDriverBuilder(),
             BrowserType.Firefox => new FirefoxDriverBuilder(),
-            _ => throw new ArgumentOutOfRangeException()
+            _ => throw new ArgumentOutOfRangeException($"For the browser {driverConfig.Browser} does not support the creation of a driver")
         };
 
         return builder.Build(driverConfig.DriverSettings);
