@@ -53,7 +53,7 @@ public class WebTablesPage : BaseForm
 
     public int GetRowCount()
     {
-        var count = FindElements(_recordsLocator).Count;
+        var count = DriverManager.Instance.GetDriver().FindElements(_recordsLocator).Count;
         Logger.Debug($"[WEB TABLES] Current user count: {count}");
         return count;
     }
@@ -62,7 +62,7 @@ public class WebTablesPage : BaseForm
     {
         try
         {
-            var row = Driver.FindElement(locator);
+            var row = DriverManager.Instance.GetDriver().FindElement(locator);
             Logger.Debug("[WEB TABLES] User found");
             return row;
         }
@@ -93,7 +93,6 @@ public class WebTablesPage : BaseForm
         var deleteUserButtonLocator = By.XPath($"{userLocator}{DeleteRecordButtonLocator}");
 
         var deleteButton = new Button(deleteUserButtonLocator, "Delete User Button");
-        deleteButton.JsActions.ScrollToElement();
         deleteButton.Click();
     }
 }
