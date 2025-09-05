@@ -6,12 +6,10 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class LeftMenu : BaseForm
 {
-    private By _menuLocator = By.XPath("//*[@class='left-pannel']");
-    private readonly Container _menuContainer;
-
+    private readonly Label _menuLabel = new(By.XPath("//*[@class='left-pannel']"), "Left Menu");
     private const string MenuItemLocator =
          "//li[contains(@class, 'btn-light') and contains(., '{0}')]";
-
+    
     private const string SectionHeaderLocator =
         "//li[contains(@class, 'btn-light') and contains(., '{0}')]" +
         "/ancestor::*[@class='element-group']" +
@@ -21,15 +19,9 @@ public class LeftMenu : BaseForm
         "//li[contains(@class, 'btn-light') and contains(., '{0}')]" +
         "/ancestor::*[@class='element-group']" +
         "//*[contains(@class, 'element-list')]";
-
-    protected override BaseElement UniqueElement => _menuContainer;
-
+    protected override string PageTitle => "Left Menu Form";
+    protected override BaseElement UniqueElement => _menuLabel;
     private const int ExpandWaitSecondsTime = 3;
-
-    public LeftMenu()
-    {
-        _menuContainer =  new(_menuLocator, "Left Menu");;
-    }
 
     public void ClickMenuItem(string itemName)
     {

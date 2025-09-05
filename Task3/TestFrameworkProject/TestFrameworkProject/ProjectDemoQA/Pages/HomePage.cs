@@ -6,18 +6,10 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class HomePage : BaseForm
 {
-    private readonly By _bannerLocator = By.XPath("//*[@class='home-banner']");
-    
     private const string CardLocator = "//*[@class='card-body' and contains(., '{0}')]/..";
-
-    protected override BaseElement UniqueElement => _bannerElement;
-
-    private readonly Container _bannerElement;
-
-    public HomePage()
-    {
-        _bannerElement = new(_bannerLocator, "Home Banner");
-    }
+    protected override string PageTitle => "Home Page";
+    protected override BaseElement UniqueElement => _bannerLabel;
+    private readonly Label _bannerLabel = new(By.XPath("//*[@class='home-banner']"), "Home Banner");
 
     public void ClickOnCard(string cardName)
     {

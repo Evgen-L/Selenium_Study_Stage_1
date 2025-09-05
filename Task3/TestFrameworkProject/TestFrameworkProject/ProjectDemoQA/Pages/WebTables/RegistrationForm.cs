@@ -7,11 +7,9 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class RegistrationForm : BaseForm
 {
-    private By _headerLocator = By.XPath("//*[@id='registration-form-modal']");  
-    private By _submitButtonLocator = By.XPath("//*[@id='submit']");  
-    private readonly Label _registrationFormHeader;
-    private readonly Button _submitButton;
-    
+    private readonly Label _registrationFormHeader = new(By.XPath("//*[@id='registration-form-modal']"), "Registration Form Header");
+    private readonly Button _submitButton = new(By.XPath("//*[@id='submit']"), "Submit");
+    protected override string PageTitle => "Registration Form";
     protected override BaseElement UniqueElement => _registrationFormHeader;
 
     private const string TextBoxLocator = "//*[@id='{0}']";
@@ -27,15 +25,9 @@ public class RegistrationForm : BaseForm
 
     #endregion
 
-    public RegistrationForm()
-    {
-        _registrationFormHeader = new Label(_headerLocator, "Registration Form Header");
-        _submitButton = new Button(_submitButtonLocator, "Submit");
-    }
-
     public void EnterUserData(User user)
     {
-        Logger.Debug($"[FORM] Entering user {user.FirstName} {user.LastName} data");
+        Logger.Debug($"[{PageTitle}] Entering user {user.FirstName} {user.LastName} data");
         FillTextBox(FirstNameId, user.FirstName);
         FillTextBox(LastNameId, user.LastName);
         FillTextBox(EmailId, user.Email);

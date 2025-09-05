@@ -6,19 +6,13 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class NestedFramesPage : BaseForm
 {
-    private By _framesContainerLocator = By.XPath("//*[@class='text-center' and text()='Nested Frames']");
     private By _parentFrameLocator = By.XPath("//*[@id='frame1']");
     private By _childFrameLocator = By.XPath(".//iframe");
     private By _frameBodyTextLocator = By.XPath("//body"); 
     private By _childLabelLocator = By.XPath(".//p"); 
-    private readonly Container _framesContainer;
-
-    protected override BaseElement UniqueElement => _framesContainer;
-
-    public NestedFramesPage()
-    {
-        _framesContainer = new(_framesContainerLocator, "Frames Container");
-    }
+    private readonly Label _framesLabel = new(By.XPath("//*[@class='text-center' and text()='Nested Frames']"), "Nested Frames");
+    protected override string PageTitle => "Nested Frames Form";
+    protected override BaseElement UniqueElement => _framesLabel;
 
     public string GetParentFrameText()
     {

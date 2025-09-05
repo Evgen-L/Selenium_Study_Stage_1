@@ -6,15 +6,10 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class BrowserWindowsPage : BaseForm
 {
-    private By _framesContainerLocator = By.XPath("//*[@id='browserWindows']");
-    private readonly Container _windowsContainer;
-    protected override BaseElement UniqueElement => _windowsContainer;
+    private readonly Label _windowsLabel = new(By.XPath("//*[@id='browserWindows']"), "Browser Windows");
     private const string  ButtonLocator = "//*[@type='button' and text()='{0}']";
-
-    public BrowserWindowsPage()
-    {
-        _windowsContainer = new(_framesContainerLocator, "Browser Windows");
-    }
+    protected override string PageTitle => "Browser Windows Form";
+    protected override BaseElement UniqueElement => _windowsLabel;
 
     public void ClickOnButton(string label)
     {

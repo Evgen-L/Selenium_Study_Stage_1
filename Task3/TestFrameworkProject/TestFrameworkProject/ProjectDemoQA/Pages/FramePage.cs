@@ -6,18 +6,12 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class FramePage : BaseForm
 {
-    private By _framesContainerLocator = By.XPath("//*[@class='text-center' and text()='Frames']");  
     private By _frameOneLocator = By.XPath("//*[@id='frame1']");
     private By _frameTwoLocator = By.XPath("//*[@id='frame2']");
     private By _frameBodyTextLocator = By.XPath("//body");
-    private readonly Container _framesContainer;
-
-    protected override BaseElement UniqueElement => _framesContainer;
-
-    public FramePage()
-    {
-        _framesContainer = new(_framesContainerLocator, "Frames Container");
-    }
+    private readonly Label _framesLabel = new(By.XPath("//*[@class='text-center' and text()='Frames']"), "Frames");
+    protected override string PageTitle => "Frame Form";
+    protected override BaseElement UniqueElement => _framesLabel;
 
     public string GetFirstFrameText()
     {

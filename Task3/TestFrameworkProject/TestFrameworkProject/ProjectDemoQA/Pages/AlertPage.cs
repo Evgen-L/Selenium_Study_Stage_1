@@ -6,25 +6,18 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class AlertPage : BaseForm
 {
-    private By _alertContainerLocator = By.XPath("//*[@id='javascriptAlertsWrapper']");
     private By _confirmResultLocator = By.XPath("//*[@id='confirmResult']");
     private By _promptResultLocator = By.XPath("//*[@id='promptResult']");
-    private readonly Container _alertContainer;
-    
+    private readonly Label _alertLabel = new(By.XPath("//*[@id='javascriptAlertsWrapper']"), "Alerts");
     private const string ButtonText = "Click me";
     private static readonly string ButtonByDescriptionLocator = "//*[contains(., '{0}')]/../following-sibling::*//button[text()='{1}']";
-
-    protected override BaseElement UniqueElement => _alertContainer;
-
-    public AlertPage()
-    {
-        _alertContainer = new(_alertContainerLocator, "Alert Container");
-    }
+    protected override string PageTitle => "Alert Form";
+    protected override BaseElement UniqueElement => _alertLabel;
 
     public void ClickButtonByDescription(string descriptionText)
     {
         var buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonByDescriptionLocator, descriptionText, ButtonText);
-        var button = new Button(buttonLocator, $"{descriptionText} Button");
+        var button = new Button(buttonLocator, $"{descriptionText}");
         button.Click();
     }
 

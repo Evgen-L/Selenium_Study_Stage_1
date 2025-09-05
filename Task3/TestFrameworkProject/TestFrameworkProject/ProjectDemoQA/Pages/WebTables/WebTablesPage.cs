@@ -7,13 +7,11 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class WebTablesPage : BaseForm
 {
-    private By _addButtonLocator = By.XPath("//*[@id='addNewRecordButton']");  
-    private By _webTablesContainerLocator = By.XPath("//*[@class='web-tables-wrapper']");  
     private By _recordsLocator = By.XPath("//*[@class='rt-tr-group' and .//*[contains(@class, 'rt-tr') and not(contains(@class, '-padRow'))]]");  
-    private readonly Container _webTablesContainer;
-    private readonly Container _addButton;
-
-    protected override BaseElement UniqueElement => _webTablesContainer;
+    private readonly Label _webTablesLabel = new(By.XPath("//*[@class='web-tables-wrapper']"), "Web Tables");
+    private readonly Button _addButton = new(By.XPath("//*[@id='addNewRecordButton']"), "Add New");
+    protected override string PageTitle => "Web Tables Form";
+    protected override BaseElement UniqueElement => _webTablesLabel;
 
     private const string OneRecordLocator = @"
             //*[@class='rt-tr-group' and not(.//*[contains(@class, '-padRow')])]
@@ -32,12 +30,6 @@ public class WebTablesPage : BaseForm
             ]";
     
     private const string DeleteRecordButtonLocator = "//span[contains(@id, 'delete-record-')]";
-    
-    public WebTablesPage()
-    {
-        _addButton = new(_addButtonLocator, "Add New Button");
-        _webTablesContainer = new(_webTablesContainerLocator, "Web Tables Container");
-    }
 
     public void ClickAddButton()
     {
