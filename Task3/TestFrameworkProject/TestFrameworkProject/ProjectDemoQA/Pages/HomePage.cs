@@ -23,7 +23,6 @@ public class HomePage : BaseForm
     {
         Logger.Debug($"[HOME PAGE] Clicking on card: {cardName}");
         var cardButton = new Button(GetCardLocator(cardName), $"{cardName} card");
-        cardButton.JsActions.ScrollToElement();
         cardButton.Click();
     }
 

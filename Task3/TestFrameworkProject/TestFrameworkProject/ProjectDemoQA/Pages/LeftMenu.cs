@@ -41,7 +41,6 @@ public class LeftMenu : BaseForm
         var menuItemLocator = LocatorsUtility.ConstructXPathLocator(MenuItemLocator, itemName);
         var menuItem = new Button(menuItemLocator, itemName);
 
-        menuItem.JsActions.ScrollToElement(true, 500);
         menuItem.Click();
     }
 
@@ -50,7 +49,7 @@ public class LeftMenu : BaseForm
         try
         {
             var stateLocator = LocatorsUtility.ConstructXPathLocator(SectionStateLocator, itemName);
-            var stateElement = Driver.FindElement(stateLocator);
+            var stateElement = DriverManager.Instance.GetDriver().FindElement(stateLocator);
 
             return stateElement.GetAttribute("class").Contains("show");
         }
@@ -69,8 +68,7 @@ public class LeftMenu : BaseForm
 
             var headerLocator = LocatorsUtility.ConstructXPathLocator(SectionHeaderLocator, itemName);
             var headerButton = new Button(headerLocator, $"{itemName} Section Header");
-
-            headerButton.JsActions.ScrollToElement();
+            
             headerButton.Click();
 
             WaitHelper.WaitForCondition(_ =>
