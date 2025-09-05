@@ -6,14 +6,7 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public abstract class WebDriverBuilder
 {
-    protected DriverSettings _settings;
-    
-    public WebDriverBuilder(DriverSettings settings)
-    {
-        _settings = settings;
-    }
-
-    public abstract IWebDriver Build();
+    public abstract IWebDriver Build(DriverSettings settings);
 
     protected void LogBuild()
     {

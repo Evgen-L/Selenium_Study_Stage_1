@@ -8,25 +8,14 @@ public static class DriverFactory
 {
     public static IWebDriver CreateDriver(DriverConfig driverConfig)
     {
-        WebDriverBuilder builder;
-        
-        switch (driverConfig.Browser)
+        WebDriverBuilder builder = driverConfig.Browser switch
         {
-            case BrowserType.Chrome:
-                builder = new ChromeDriverBuilder(driverConfig.DriverSettings);
-            break;
-            
-            case BrowserType.Edge:
-                builder = new EdgeDriverBuilder(driverConfig.DriverSettings);
-                break;
-            case BrowserType.Firefox:
-                builder = new FirefoxDriverBuilder(driverConfig.DriverSettings);
-                break;
-            
-            default:
-                throw new ArgumentOutOfRangeException();
-        }
-        
-        return builder.Build();
+            BrowserType.Chrome => new ChromeDriverBuilder(),
+            BrowserType.Edge => new EdgeDriverBuilder(),
+            BrowserType.Firefox => new FirefoxDriverBuilder(),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        return builder.Build(driverConfig.DriverSettings);
     }
 }

@@ -7,23 +7,21 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public class ChromeDriverBuilder : WebDriverBuilder
 {
-    public ChromeDriverBuilder(DriverSettings settings) : base(settings) { }
-
-    public override IWebDriver Build()
+    public override IWebDriver Build(DriverSettings settings)
     {
         LogBuild();
         
         var options = new ChromeOptions();
         
-        options.PageLoadStrategy = _settings.LoadStrategy;
+        options.PageLoadStrategy = settings.LoadStrategy;
 
-        if (_settings.Maximize)
+        if (settings.Maximize)
             options.AddArgument("--start-maximized");
 
-        if (_settings.Incognito)
+        if (settings.Incognito)
             options.AddArgument("--incognito");
             
-        options.AddArgument($"--lang={_settings.Locale}");
+        options.AddArgument($"--lang={settings.Locale}");
 
         var driver = new ChromeDriver(options);
         Logger.Debug("[DRIVER CREATED] Chrome");

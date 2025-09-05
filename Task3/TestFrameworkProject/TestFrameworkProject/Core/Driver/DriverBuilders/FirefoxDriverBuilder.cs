@@ -7,23 +7,21 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public class FirefoxDriverBuilder : WebDriverBuilder
 {
-    public FirefoxDriverBuilder(DriverSettings settings) : base(settings) { }
-
-    public override IWebDriver Build()
+    public override IWebDriver Build(DriverSettings settings)
     {
         LogBuild();
         var options = new FirefoxOptions();
 
-        options.PageLoadStrategy = _settings.LoadStrategy;
+        options.PageLoadStrategy = settings.LoadStrategy;
         
-        if (_settings.Incognito)
+        if (settings.Incognito)
             options.AddArgument("--private");
 
-        options.AddArgument($"--lang={_settings.Locale}");
+        options.AddArgument($"--lang={settings.Locale}");
 
         var driver = new FirefoxDriver(options);
         
-        if (_settings.Maximize)
+        if (settings.Maximize)
         {
             driver.Manage().Window.Maximize();
         }

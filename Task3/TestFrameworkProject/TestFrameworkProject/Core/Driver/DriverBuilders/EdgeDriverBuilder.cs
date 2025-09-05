@@ -7,22 +7,20 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public class EdgeDriverBuilder : WebDriverBuilder
 {
-    public EdgeDriverBuilder(DriverSettings settings) : base(settings) { }
-
-    public override IWebDriver Build()
+    public override IWebDriver Build(DriverSettings settings)
     {
         LogBuild();
         EdgeOptions options = new EdgeOptions();
         
-        options.PageLoadStrategy = _settings.LoadStrategy;
+        options.PageLoadStrategy = settings.LoadStrategy;
 
-        if (_settings.Maximize)
+        if (settings.Maximize)
             options.AddArgument("--start-maximized");
 
-        if (_settings.Incognito)
+        if (settings.Incognito)
             options.AddArgument("--inprivate");
 
-        options.AddArgument($"--lang={_settings.Locale}");
+        options.AddArgument($"--lang={settings.Locale}");
 
         var driver = new EdgeDriver(options);
         Logger.Debug("[DRIVER CREATED] Edge");
