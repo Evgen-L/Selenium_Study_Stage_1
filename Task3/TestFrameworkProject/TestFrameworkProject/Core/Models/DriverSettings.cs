@@ -8,6 +8,6 @@ public class DriverSettings
     public required string HomeUrl { get; set; }
     public bool Maximize { get; set; }
     public bool Incognito { get; set; }
-    public string Locale { get; set; }
+    public required string Locale { get; set; }
     public PageLoadStrategy LoadStrategy { get; set; }
 }
