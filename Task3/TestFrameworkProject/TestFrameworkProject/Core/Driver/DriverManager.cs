@@ -1,6 +1,5 @@
 using OpenQA.Selenium;
 using TaskTwoTestProject.Core;
-using TaskTwoTestProject.Models;
 
 namespace TaskTwoTestProject.Utils;
 

@@ -10,7 +10,6 @@ public class ChromeDriverBuilder : WebDriverBuilder
     public override IWebDriver Build(DriverSettings settings)
     {
         LogBuild();
-        
         var options = new ChromeOptions();
         
         options.PageLoadStrategy = settings.LoadStrategy;
