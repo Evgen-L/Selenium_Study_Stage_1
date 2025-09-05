@@ -24,8 +24,7 @@ public class FramePage : BaseForm
         Logger.Debug($"[FRAMES] First frame text: '{text}'");
         return text;
     }
-
-
+    
     public string GetSecondFrameText()
     {
         Logger.Debug("[FRAMES] Switching to Frame 2");

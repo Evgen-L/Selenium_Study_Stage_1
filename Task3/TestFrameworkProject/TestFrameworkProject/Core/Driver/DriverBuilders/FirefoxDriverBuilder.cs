@@ -7,9 +7,7 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public class FirefoxDriverBuilder : WebDriverBuilder
 {
-    public FirefoxDriverBuilder(DriverSettings settings) : base(settings)
-    {
-    }
+    public FirefoxDriverBuilder(DriverSettings settings) : base(settings) { }
 
     public override IWebDriver Build()
     {
@@ -30,7 +28,7 @@ public class FirefoxDriverBuilder : WebDriverBuilder
             driver.Manage().Window.Maximize();
         }
 
-        Logger.Debug($"[DRIVER CREATED] Firefox");
+        Logger.Debug("[DRIVER CREATED] Firefox");
         return driver;
     }
 }

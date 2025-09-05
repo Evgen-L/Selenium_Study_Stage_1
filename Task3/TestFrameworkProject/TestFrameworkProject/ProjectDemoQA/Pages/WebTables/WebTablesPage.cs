@@ -7,7 +7,7 @@ namespace TestFrameworkProject.DemoQAPages;
 
 public class WebTablesPage : BaseForm
 {
-    private By _recordsLocator = By.XPath("//*[@class='rt-tr-group' and .//*[contains(@class, 'rt-tr') and not(contains(@class, '-padRow'))]]");  
+    private By _recordsLocator = By.XPath("//*[@class='rt-tr-group' and .//*[contains(@class, 'rt-tr') and not(contains(@class, '-padRow'))]]");
     private readonly Label _webTablesLabel = new(By.XPath("//*[@class='web-tables-wrapper']"), "Web Tables");
     private readonly Button _addButton = new(By.XPath("//*[@id='addNewRecordButton']"), "Add New");
     protected override string PageTitle => "Web Tables Form";
@@ -28,7 +28,6 @@ public class WebTablesPage : BaseForm
                 and
                 .//*[@role='gridcell'][6][text()='{5}']
             ]";
-    
     private const string DeleteRecordButtonLocator = "//span[contains(@id, 'delete-record-')]";
 
     public void ClickAddButton()

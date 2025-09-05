@@ -1,5 +1,3 @@
-using OpenQA.Selenium;
-
 namespace TaskTwoTestProject.Utils;
 
 public static class WindowHelper

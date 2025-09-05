@@ -6,7 +6,6 @@ namespace TaskTwoTestProject.Pages;
 public abstract class BaseElement
 {
     protected By _locator;
-    
     public string Name { get; }
 
     public BaseElement(By locator, string name)

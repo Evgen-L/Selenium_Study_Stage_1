@@ -1,6 +1,5 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using SeleniumExtras.WaitHelpers;
 
 namespace TaskTwoTestProject.Utils;
 
@@ -46,6 +45,7 @@ public static class WaitHelper
             return !IsStale(element);
         }, timeout);
     }
+    
     private static bool IsStale(IWebElement element)
     {
         try

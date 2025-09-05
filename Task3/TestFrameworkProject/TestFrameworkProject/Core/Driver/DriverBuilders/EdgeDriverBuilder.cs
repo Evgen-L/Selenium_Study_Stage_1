@@ -7,9 +7,7 @@ namespace TaskTwoTestProject.Core.DriverBuilders;
 
 public class EdgeDriverBuilder : WebDriverBuilder
 {
-    public EdgeDriverBuilder(DriverSettings settings) : base(settings)
-    {
-    }
+    public EdgeDriverBuilder(DriverSettings settings) : base(settings) { }
 
     public override IWebDriver Build()
     {
@@ -27,9 +25,7 @@ public class EdgeDriverBuilder : WebDriverBuilder
         options.AddArgument($"--lang={_settings.Locale}");
 
         var driver = new EdgeDriver(options);
-
-        Logger.Debug($"[DRIVER CREATED] Edge");
-
+        Logger.Debug("[DRIVER CREATED] Edge");
         return driver;
     }
 }
