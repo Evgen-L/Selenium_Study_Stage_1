@@ -4,11 +4,11 @@ namespace TaskTwoTestProject.Utils;
 
 public static class AlertHelper
 {
-    public static bool IsAlertPresent(TimeSpan? timeout = null)
+    public static bool WaitForAlertPresent(TimeSpan? timeout = null)
     {
         try
         {
-            WaitForAlertToBePresent(timeout);
+            WaitHelper.WaitForAlert(timeout);
             Logger.Debug("[ALERT] Alert is present");
             return true;
         }
@@ -17,11 +17,6 @@ public static class AlertHelper
             Logger.Debug("[ALERT] Alert is not present");
             return false;
         }
-    }
-
-    public static IAlert? WaitForAlertToBePresent(TimeSpan? timeout = null)
-    {
-        return WaitHelper.WaitForAlert(timeout);
     }
 
     public static string GetAlertText()

@@ -27,32 +27,32 @@ public class AlertsTest : BaseDemoQATest
         
         Logger.Step(3, "Clicking 'See Alert' button");
         alertPage.ClickButtonByDescription(testData.Elements.Buttons["callAlert"]);
-        Assert.IsTrue(AlertHelper.IsAlertPresent(), "Alert did not appear");
+        Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Alert did not appear");
         
         string alertText = AlertHelper.GetAlertText();
         Assert.That(testData.Messages.AlertNotify, Is.EqualTo(alertText), "Alert text mismatch");
         
         Logger.Step(4, "Accepting alert");
         AlertHelper.AcceptAlert();
-        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Alert did not close after Accept");
+        Assert.IsFalse(AlertHelper.WaitForAlertPresent(), "Alert did not close after Accept");
         
         Logger.Step(5, "Clicking 'Confirm Box' button");
         alertPage.ClickButtonByDescription(testData.Elements.Buttons["appearConfirmBox"]);
-        Assert.IsTrue(AlertHelper.IsAlertPresent(), "Confirm alert did not appear");
+        Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Confirm alert did not appear");
         
         alertText = AlertHelper.GetAlertText();
         Assert.That(testData.Messages.AlertConfirm, Is.EqualTo(alertText), "Alert text mismatch");
         
         Logger.Step(6, "Accepting confirm alert");
         AlertHelper.AcceptAlert();
-        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Confirm alert did not close after Accept");
+        Assert.IsFalse(AlertHelper.WaitForAlertPresent(), "Confirm alert did not close after Accept");
         
         Assert.That(alertPage.GetConfirmResult(), Is.EqualTo(testData.Messages.AlertOk), "Confirm result text mismatch");
         
         Logger.Step(7, "Clicking 'Prompt Box' button");
         alertPage.ClickButtonByDescription(testData.Elements.Buttons["appearPromptBox"]);
         
-        Assert.IsTrue(AlertHelper.IsAlertPresent(), "Prompt alert did not appear");
+        Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Prompt alert did not appear");
         alertText = AlertHelper.GetAlertText();
         Assert.That(testData.Messages.AlertEnterName, Is.EqualTo(alertText), "Prompt alert text mismatch");
         
@@ -61,7 +61,7 @@ public class AlertsTest : BaseDemoQATest
         AlertHelper.SendKeysToAlert(randomText);
         
         AlertHelper.AcceptAlert();
-        Assert.IsFalse(AlertHelper.IsAlertPresent(), "Prompt alert did not close after Accept");
+        Assert.IsFalse(AlertHelper.WaitForAlertPresent(), "Prompt alert did not close after Accept");
         
         var expectedResult = string.Format(testData.Messages.AlertYouEntered, randomText);
         Assert.That(alertPage.GetPromptResult(), Is.EqualTo(expectedResult), "Prompt result text mismatch");
