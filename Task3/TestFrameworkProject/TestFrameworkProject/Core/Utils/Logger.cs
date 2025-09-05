@@ -41,12 +41,13 @@ public static class Logger
         {
             var consoleTarget = new ColoredConsoleTarget(ConsoleTargetName)
             {
-                Layout = ConsoleLayout
+                Layout = ConsoleLayout,
             };
 
             var minConsoleLevel = LogLevel.FromString(loggingConfig.Console.MinLevel);
             var maxConsoleLevel = LogLevel.FromString(loggingConfig.Console.MaxLevel);
             config.AddRule(minConsoleLevel, maxConsoleLevel, consoleTarget);
+            consoleTarget.AutoFlush = true;
         }
 
         LogManager.Configuration = config;
