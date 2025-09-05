@@ -18,16 +18,6 @@ public class JsActions
     {
         Logger.Debug($"[JS] Scroll to element: {Element.TagName}, alignToTop: {alignToTop}, offset: {offset}");
         
-        var script = $@"
-                arguments[0].scrollIntoView({alignToTop.ToString().ToLower()});
-                window.scrollBy(0, {offset});
-            ";
-        ExecuteScript(script, Element);
-    }
-    
-    private void ExecuteScript(string script, params object[] args)
-    {
-        var driver = (IJavaScriptExecutor)Driver;
-        driver.ExecuteScript(script, args);
+        JsScriptHelper.Execute(Driver, "scroll.js", Element, alignToTop, offset);
     }
 }
