@@ -2,7 +2,7 @@ namespace TaskTwoTestProject.Utils;
 
 public static class RandomUtility
 {
-    const string Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    private const string Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
     public static string GenerateText(int length)
     {
