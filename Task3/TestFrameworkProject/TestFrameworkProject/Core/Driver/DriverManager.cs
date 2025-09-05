@@ -7,15 +7,17 @@ namespace TaskTwoTestProject.Utils;
 public class DriverManager : Singleton<DriverManager>
 {
     private IWebDriver _driver;
-    private DriverConfig _config;
 
     public IWebDriver GetDriver()
     {
         if (_driver == null)
         {
-            _config = ConfigManager.GetConfig().DriverConfig;
-            Logger.Debug($"[DRIVER INIT] Browser: {_config.Browser}, URL: {_config.DriverSettings.HomeUrl} Maximize: {_config.DriverSettings.Maximize}, Incognito: {_config.DriverSettings.Incognito}");
-            _driver = DriverFactory.CreateDriver(_config);
+            var driverConfig = ConfigManager.Instance.GetConfig().DriverConfig;
+            Logger.Debug($"[DRIVER INIT] Browser: {driverConfig.Browser}, " +
+                         $"URL: {driverConfig.DriverSettings.HomeUrl} " +
+                         $"Maximize: {driverConfig.DriverSettings.Maximize}, " +
+                         $"Incognito: {driverConfig.DriverSettings.Incognito}");
+            _driver = DriverFactory.CreateDriver(driverConfig);
         }
         
         return _driver;
@@ -24,7 +26,7 @@ public class DriverManager : Singleton<DriverManager>
     public void GoToHome()
     {
         Logger.Debug("[DRIVER GOTO HOME]");
-        Instance.GetDriver().Navigate().GoToUrl(_config.DriverSettings.HomeUrl);
+        Instance.GetDriver().Navigate().GoToUrl(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.HomeUrl);
     }
 
     public void QuitDriver()

@@ -5,19 +5,17 @@ namespace TaskTwoTestProject.Utils;
 
 public static class WaitHelper
 {
-    private static TimeSpan DefaultTimeout => TimeSpan.FromSeconds(ConfigManager.GetConfig().DriverConfig.DriverSettings.Timeout);
-    
     public static bool WaitForCondition(Func<IWebDriver, bool> condition, TimeSpan? timeout = null)
     {
         Logger.Debug("[WAIT] Waiting for condition (bool)");
-        var wait = new WebDriverWait(DriverManager.Instance.GetDriver(), timeout ?? DefaultTimeout);
+        var wait = new WebDriverWait(DriverManager.Instance.GetDriver(), timeout ?? GetTimeoutFromConfig());
         return wait.Until(condition);
     }
     
     public static T WaitForCondition<T>(Func<IWebDriver, T> condition, TimeSpan? timeout = null) where T : class
     {
         Logger.Debug($"[WAIT] Waiting for condition (T): {typeof(T).Name}");
-        var wait = new WebDriverWait(DriverManager.Instance.GetDriver(), timeout ?? DefaultTimeout);
+        var wait = new WebDriverWait(DriverManager.Instance.GetDriver(), timeout ?? GetTimeoutFromConfig());
         return wait.Until(condition);
     }
     
@@ -57,5 +55,10 @@ public static class WaitHelper
         {
             return true;
         }
+    }
+
+    private static TimeSpan GetTimeoutFromConfig()
+    {
+        return TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.Timeout);
     }
 }

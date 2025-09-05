@@ -2,10 +2,16 @@ using TaskTwoTestProject.Models;
 
 namespace TaskTwoTestProject.Utils;
 
-public static class ConfigManager
+public class ConfigManager : Singleton<ConfigManager>
 {
-    public static Config GetConfig()
+    private Config _config;
+    public Config GetConfig()
     {
-        return JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json"));
+        if (_config == null)
+        {
+            _config = JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json"));
+        }
+        
+        return _config; 
     }
 }

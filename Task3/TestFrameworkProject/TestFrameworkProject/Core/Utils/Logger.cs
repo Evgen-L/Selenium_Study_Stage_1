@@ -18,7 +18,7 @@ public static class Logger
     static Logger()
     {
         var config = new LoggingConfiguration();
-        var loggingConfig = ConfigManager.GetConfig().Logging;
+        var loggingConfig = ConfigManager.Instance.GetConfig().Logging;
 
         var logDirectory = ProjectPathsUtility.GetLogsPath();
         if (!Directory.Exists(logDirectory))
