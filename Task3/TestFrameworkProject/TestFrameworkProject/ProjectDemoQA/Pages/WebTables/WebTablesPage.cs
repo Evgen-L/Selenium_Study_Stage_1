@@ -73,7 +73,7 @@ public class WebTablesPage : BaseForm
         var salary = user.Salary.ToString();
         var department = user.Department;
 
-        var userLocator = LocatorsUtility.XpathToFind(OneRecordLocator, firstName, lastName, age, email, salary, department);
+        var userLocator = string.Format(OneRecordLocator, firstName, lastName, age, email, salary, department);
         return userLocator;
     }
 
