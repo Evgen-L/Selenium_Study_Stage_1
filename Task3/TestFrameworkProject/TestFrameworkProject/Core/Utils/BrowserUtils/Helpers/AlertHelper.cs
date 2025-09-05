@@ -6,8 +6,6 @@ namespace TaskTwoTestProject.Utils;
 
 public static class AlertHelper
 {
-    private static IWebDriver Driver => DriverManager.Instance.GetDriver();
-
     public static bool IsAlertPresent(TimeSpan? timeout = null)
     {
         try
@@ -30,7 +28,7 @@ public static class AlertHelper
 
     public static string GetAlertText()
     {
-        var text = Driver.SwitchTo().Alert().Text;
+        var text = DriverManager.Instance.GetDriver().SwitchTo().Alert().Text;
         Logger.Debug($"[ALERT] Got text: '{text}'");
         return text;
     }
@@ -38,19 +36,19 @@ public static class AlertHelper
     public static void AcceptAlert()
     {
         Logger.Debug("[ALERT] Accepting alert");
-        Driver.SwitchTo().Alert().Accept();
+        DriverManager.Instance.GetDriver().SwitchTo().Alert().Accept();
     }
 
     public static void DismissAlert()
     {
         Logger.Debug("[ALERT] Dismissing alert");
-        Driver.SwitchTo().Alert().Dismiss();
+        DriverManager.Instance.GetDriver().SwitchTo().Alert().Dismiss();
     }
 
     public static void SendKeysToAlertAndAccept(string text)
     {
         Logger.Debug($"[ALERT] Sending keys and accepting: '{text}'");
-        var alert = Driver.SwitchTo().Alert();
+        var alert = DriverManager.Instance.GetDriver().SwitchTo().Alert();
         alert.SendKeys(text);
         alert.Accept();
     }
@@ -58,6 +56,6 @@ public static class AlertHelper
     public static void SendKeysToAlert(string text)
     {
         Logger.Debug($"[ALERT] Sending keys to alert: '{text}'");
-        Driver.SwitchTo().Alert().SendKeys(text);
+        DriverManager.Instance.GetDriver().SwitchTo().Alert().SendKeys(text);
     }
 }

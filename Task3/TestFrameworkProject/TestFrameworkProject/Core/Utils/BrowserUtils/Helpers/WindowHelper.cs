@@ -4,38 +4,36 @@ namespace TaskTwoTestProject.Utils;
 
 public static class WindowHelper
 {
-    private static IWebDriver Driver => DriverManager.Instance.GetDriver();
-    
     public static string GetCurrentHandle()
     {
-        var handle = Driver.CurrentWindowHandle;
+        var handle = DriverManager.Instance.GetDriver().CurrentWindowHandle;
         Logger.Debug($"[WINDOW] Current handle: {handle}");
-        return Driver.CurrentWindowHandle;
+        return DriverManager.Instance.GetDriver().CurrentWindowHandle;
     }
     
     public static void SwitchTo(string handle)
     {
         Logger.Debug($"[WINDOW] Switching to window: {handle}");
-        Driver.SwitchTo().Window(handle);
+        DriverManager.Instance.GetDriver().SwitchTo().Window(handle);
     }
     
     public static void SwitchToLast()
     {
-        var lastHandle = Driver.WindowHandles.Last();
+        var lastHandle = DriverManager.Instance.GetDriver().WindowHandles.Last();
         Logger.Debug($"[WINDOW] Switching to last window: {lastHandle}");
-        Driver.SwitchTo().Window(Driver.WindowHandles.Last());
+        DriverManager.Instance.GetDriver().SwitchTo().Window(DriverManager.Instance.GetDriver().WindowHandles.Last());
     }
 
     public static bool CurrentUrlContains(string value)
     {
-        var contains = Driver.Url.Contains(value);
-        Logger.Debug($"[WINDOW] URL {Driver.Url} contains '{value}': {contains}");
+        var contains = DriverManager.Instance.GetDriver().Url.Contains(value);
+        Logger.Debug($"[WINDOW] URL {DriverManager.Instance.GetDriver().Url} contains '{value}': {contains}");
         return contains;
     }
 
     public static void CloseCurrent()
     {
         Logger.Debug("[WINDOW] Closing current window");
-        Driver.Close();
+        DriverManager.Instance.GetDriver().Close();
     }
 }
