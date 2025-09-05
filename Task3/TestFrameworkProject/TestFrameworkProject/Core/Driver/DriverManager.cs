@@ -26,7 +26,7 @@ public class DriverManager : Singleton<DriverManager>
     public void GoToHome()
     {
         Logger.Debug("[DRIVER GOTO HOME]");
-        Instance.GetDriver().Navigate().GoToUrl(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.HomeUrl);
+        GetDriver().Navigate().GoToUrl(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.HomeUrl);
     }
 
     public void QuitDriver()
