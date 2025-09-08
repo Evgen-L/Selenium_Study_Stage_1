@@ -21,7 +21,6 @@ public class LeftMenu : BaseForm
         "//*[contains(@class, 'element-list')]";
     protected override string PageTitle => "Left Menu Form";
     protected override BaseElement UniqueElement => _menuLabel;
-    private const int ExpandWaitSecondsTime = 3;
 
     public void ClickMenuItem(string itemName)
     {
@@ -65,7 +64,7 @@ public class LeftMenu : BaseForm
 
             WaitHelper.WaitForCondition(_ =>
                     IsSectionExpanded(itemName),
-                TimeSpan.FromSeconds(ExpandWaitSecondsTime)
+                TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.ExpandSecondsTimeout)
             );
 
             Logger.Debug($"[LEFT MENU] Section expanded successfully for: {itemName}");

@@ -5,6 +5,7 @@
       "Maximize": true,
       "Incognito": true,
       "Timeout": 5,
+      "ExpandSecondsTimeout": 3,
       "Locale": "en-US",
       "HomeUrl": "https://demoqa.com/",
       "LoadStrategy": "Eager"
