@@ -1,4 +1,4 @@
-namespace TestFrameworkProject.ProjectDemoQA.Models;
+namespace TestFrameworkProject.ProjectDemoQA.Models.TestData;
 
 public class WebTablesData
 {

@@ -1,4 +1,4 @@
-namespace TestFrameworkProject.ProjectDemoQA.Models;
+namespace TestFrameworkProject.ProjectDemoQA.Models.TestData;
 
 public class MessagesData
 {
@@ -7,6 +7,5 @@ public class MessagesData
     public string AlertConfirm { get; set; } = string.Empty;
     public string AlertOk { get; set; } = string.Empty;
     public string AlertEnterName { get; set; } = string.Empty;
-    
     public string AlertYouEntered { get; set; } = string.Empty;
 }
