@@ -16,7 +16,6 @@ public class HandlesTest : BaseDemoQATest
         var linksPage = new LinksPage();
         var simplePage = new SimplePage();
         var leftMenu = new LeftMenu();
-        var secondsTimeout = 10;
 
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
 
@@ -33,7 +32,7 @@ public class HandlesTest : BaseDemoQATest
         browserWindowsPage.ClickOnButton(testData.Elements.Buttons["newTab"]);
         WindowHelper.SwitchToLast();
         
-        Assert.IsTrue(simplePage.WaitForLoad(secondsTimeout), "Sample page did not open in new tab");
+        Assert.IsTrue(simplePage.WaitForLoad(), "Sample page did not open in new tab");
         Assert.IsTrue(WindowHelper.CurrentUrlContains("sample"), "New tab URL does not contain 'sample'");
 
         Logger.Step(4, "Closing new tab");
@@ -49,7 +48,7 @@ public class HandlesTest : BaseDemoQATest
         Logger.Step(6, "Opening 'Home' link in new tab");
         linksPage.OpenLink(testData.Elements.Links["home"]);
         WindowHelper.SwitchToLast();
-        Assert.IsTrue(homePage.WaitForLoad(secondsTimeout), "Home page did not open in new tab");
+        Assert.IsTrue(homePage.WaitForLoad(), "Home page did not open in new tab");
         Assert.IsTrue(WindowHelper.CurrentUrlContains(testData.Urls.HomePage), "New tab is not on demoqa.com");
         
         Logger.Step(7, "Switching back to Links page");

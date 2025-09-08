@@ -8,7 +8,7 @@ public class FramePage : BaseForm
 {
     private By _frameOneLocator = By.XPath("//*[@id='frame1']");
     private By _frameTwoLocator = By.XPath("//*[@id='frame2']");
-    private By _frameBodyTextLocator = By.XPath("//body");
+    private By _frameBodyTextLocator = By.XPath(".//body");
     private readonly Label _framesLabel = new(By.XPath("//*[@class='text-center' and text()='Frames']"), "Frames");
     protected override string PageTitle => "Frame Form";
     protected override BaseElement UniqueElement => _framesLabel;

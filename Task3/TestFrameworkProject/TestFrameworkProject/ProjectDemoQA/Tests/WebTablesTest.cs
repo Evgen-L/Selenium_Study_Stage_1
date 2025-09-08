@@ -31,12 +31,12 @@ public class WebTablesTest : BaseDemoQATest
         
         Logger.Step(4, "Clicking 'Add' button");
         webTablesPage.ClickAddButton();
-        Assert.IsTrue(WaitHelper.WaitForCondition(_ => registrationForm.IsLoaded()), "Registration form did not open");
+        Assert.IsTrue(registrationForm.WaitForLoad(), "Registration form did not open");
         
         Logger.Step(5, "Filling registration form");
         registrationForm.EnterUserData(user);
         registrationForm.ClickSubmitForm();
-        Assert.IsTrue(WaitHelper.WaitForCondition(_ => !registrationForm.IsLoaded()), "Registration form did not close");
+        Assert.IsTrue(registrationForm.WaitForClosed(), "Registration form did not close");
         
         Logger.Step(6, "Verifying user appears in table");
         Assert.IsTrue(webTablesPage.IsUserPresent(user), $"User {user.FirstName} {user.LastName} did not appear in table");
