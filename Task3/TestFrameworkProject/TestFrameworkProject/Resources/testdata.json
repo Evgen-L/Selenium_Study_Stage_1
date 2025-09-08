@@ -21,25 +21,25 @@
   },
   "Elements": {
     "Cards": {
-      "alertsFrameWindows": "Alerts, Frame & Windows",
-      "elements": "Elements"
+      "AlertsFrameWindows": "Alerts, Frame & Windows",
+      "Elements": "Elements"
     },
     "MenuItems": {
-      "webTables": "Web Tables",
-      "links": "Links",
-      "alerts": "Alerts",
-      "browserWindows": "Browser Windows",
-      "nestedFrames": "Nested Frames",
-      "frames": "Frames"
+      "WebTables": "Web Tables",
+      "Links": "Links",
+      "Alerts": "Alerts",
+      "BrowserWindows": "Browser Windows",
+      "NestedFrames": "Nested Frames",
+      "Frames": "Frames"
     },
     "Buttons": {
-      "newTab": "New Tab",
-      "appearConfirmBox": "On button click, confirm box will appear",
-      "appearPromptBox": "On button click, prompt box will appear",
-      "callAlert": "Click Button to see alert"
+      "NewTab": "New Tab",
+      "AppearConfirmBox": "On button click, confirm box will appear",
+      "AppearPromptBox": "On button click, prompt box will appear",
+      "CallAlert": "Click Button to see alert"
     },
     "Links": {
-      "home": "Home"
+      "Home": "Home"
     }
   },
   "Messages": {
