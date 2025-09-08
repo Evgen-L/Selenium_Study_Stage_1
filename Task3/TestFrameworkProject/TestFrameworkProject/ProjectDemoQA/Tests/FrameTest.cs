@@ -17,15 +17,15 @@ public class FrameTest : BaseDemoQATest
         var nestedFramesPage = new NestedFramesPage();
         var framePage = new FramePage();
 
-        Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
+        Assert.That(homePage.IsLoaded(), Is.True, "Home page did not load");
 
         Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
         homePage.ClickOnCard(testData.Elements.GetCardName(CardName.AlertsFrameWindows));
-        Assert.IsTrue(elementsSectionPage.IsLoaded(), "Alerts, Frame & Windows section did not load");
+        Assert.That(elementsSectionPage.IsLoaded(), Is.True, "Alerts, Frame & Windows section did not load");
 
         Logger.Step(2, "Clicking 'Nested Frames'");
         leftMenu.ClickMenuItem(testData.Elements.GetMenuName(MenuName.NestedFrames));
-        Assert.IsTrue(nestedFramesPage.IsLoaded(), "Nested Frames page did not load");
+        Assert.That(nestedFramesPage.IsLoaded(), Is.True, "Nested Frames page did not load");
 
         var parentFrameText = nestedFramesPage.GetParentFrameText();
         Assert.That(parentFrameText, Is.EqualTo(testData.FrameText.ParentFrame), 
