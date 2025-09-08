@@ -1,6 +1,7 @@
 using OpenQA.Selenium;
+using TestFrameworkProject.Core.Driver;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils.BrowserUtils;
 
 public static class FrameHelper
 {

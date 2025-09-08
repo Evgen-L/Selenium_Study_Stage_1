@@ -1,7 +1,8 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Driver;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Pages;
+namespace TestFrameworkProject.Core.Elements;
 
 public abstract class BaseElement
 {

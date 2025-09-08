@@ -1,4 +1,6 @@
-namespace TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Driver;
+
+namespace TestFrameworkProject.Core.Utils.BrowserUtils;
 
 public static class WindowHelper
 {

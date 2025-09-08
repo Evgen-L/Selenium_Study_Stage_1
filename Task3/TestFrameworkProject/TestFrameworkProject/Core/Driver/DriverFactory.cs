@@ -1,8 +1,8 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Core.DriverBuilders;
-using TaskTwoTestProject.Models;
+using TestFrameworkProject.Core.Driver.DriverBuilders;
+using TestFrameworkProject.Core.Models;
 
-namespace TaskTwoTestProject.Core;
+namespace TestFrameworkProject.Core.Driver;
 
 public static class DriverFactory
 {

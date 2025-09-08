@@ -1,6 +1,7 @@
-using TaskTwoTestProject.Models;
+using TestFrameworkProject.Core.Models;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core;
 
 public class ConfigManager : Singleton<ConfigManager>
 {

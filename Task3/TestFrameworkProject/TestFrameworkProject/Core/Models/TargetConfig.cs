@@ -1,4 +1,4 @@
-namespace TaskTwoTestProject.Models;
+namespace TestFrameworkProject.Core.Models;
 
 public class TargetConfig
 {

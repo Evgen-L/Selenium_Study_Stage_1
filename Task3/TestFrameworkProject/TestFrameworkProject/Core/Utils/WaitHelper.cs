@@ -1,7 +1,8 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using TestFrameworkProject.Core.Driver;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils;
 
 public static class WaitHelper
 {

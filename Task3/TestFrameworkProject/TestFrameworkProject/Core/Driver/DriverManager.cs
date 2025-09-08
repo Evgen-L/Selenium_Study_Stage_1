@@ -1,7 +1,7 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Core;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Driver;
 
 public class DriverManager : Singleton<DriverManager>
 {

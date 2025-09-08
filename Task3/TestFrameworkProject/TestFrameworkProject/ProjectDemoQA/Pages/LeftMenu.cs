@@ -1,8 +1,10 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Pages;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core;
+using TestFrameworkProject.Core.Driver;
+using TestFrameworkProject.Core.Elements;
+using TestFrameworkProject.Core.Utils;
 
-namespace TestFrameworkProject.DemoQAPages;
+namespace TestFrameworkProject.ProjectDemoQA.Pages;
 
 public class LeftMenu : BaseForm
 {

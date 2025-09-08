@@ -1,9 +1,9 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using TaskTwoTestProject.Models;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Models;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Core.DriverBuilders;
+namespace TestFrameworkProject.Core.Driver.DriverBuilders;
 
 public class ChromeDriverBuilder : WebDriverBuilder
 {

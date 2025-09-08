@@ -1,9 +1,11 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Pages;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core;
+using TestFrameworkProject.Core.Driver;
+using TestFrameworkProject.Core.Elements;
+using TestFrameworkProject.Core.Utils;
 using TestFrameworkProject.ProjectDemoQA.Models;
 
-namespace TestFrameworkProject.DemoQAPages;
+namespace TestFrameworkProject.ProjectDemoQA.Pages.WebTables;
 
 public class WebTablesPage : BaseForm
 {

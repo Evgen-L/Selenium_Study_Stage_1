@@ -1,7 +1,8 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Elements;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Pages;
+namespace TestFrameworkProject.Core;
 
 public abstract class BaseForm
 {

@@ -1,7 +1,8 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Pages;
+using TestFrameworkProject.Core;
+using TestFrameworkProject.Core.Elements;
 
-namespace TestFrameworkProject.DemoQAPages;
+namespace TestFrameworkProject.ProjectDemoQA.Pages;
 
 public class SimplePage : BaseForm
 {

@@ -1,6 +1,7 @@
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Driver;
+using TestFrameworkProject.Core.Utils;
 
-namespace TestFrameworkProject.DemoQATests;
+namespace TestFrameworkProject.Core.Tests;
 
 public abstract class BaseDemoQATest
 {

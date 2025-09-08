@@ -1,4 +1,4 @@
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils;
 
 public static class ProjectPathsUtility
 {

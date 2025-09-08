@@ -2,7 +2,7 @@ using NLog;
 using NLog.Config;
 using NLog.Targets;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils;
 
 public static class Logger
 {
@@ -54,11 +54,11 @@ public static class Logger
         _logger = LogManager.GetLogger(LoggerName);
     }
     
-    public static void Info(string message) => _logger?.Info(message);
-    public static void Debug(string message) => _logger?.Debug(message);
-    public static void Warn(string message) => _logger?.Warn(message);
-    public static void Error(string message) => _logger?.Error(message);
-    public static void Fatal(string message) => _logger?.Fatal(message);
+    public static void Info(string message) => _logger.Info(message);
+    public static void Debug(string message) => _logger.Debug(message);
+    public static void Warn(string message) => _logger.Warn(message);
+    public static void Error(string message) => _logger.Error(message);
+    public static void Fatal(string message) => _logger.Fatal(message);
     
     public static void Error(Exception ex, string message = null)
     {

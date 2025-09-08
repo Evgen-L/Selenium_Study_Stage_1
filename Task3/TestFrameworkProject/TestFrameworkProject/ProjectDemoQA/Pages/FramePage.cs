@@ -1,8 +1,10 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Pages;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core;
+using TestFrameworkProject.Core.Elements;
+using TestFrameworkProject.Core.Utils;
+using TestFrameworkProject.Core.Utils.BrowserUtils;
 
-namespace TestFrameworkProject.DemoQAPages;
+namespace TestFrameworkProject.ProjectDemoQA.Pages;
 
 public class FramePage : BaseForm
 {
@@ -21,6 +23,7 @@ public class FramePage : BaseForm
         FrameHelper.SwitchTo(_frameOneLocator);
         var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
         FrameHelper.SwitchToDefault();
+        
         Logger.Debug($"[FRAMES] First frame text: '{text}'");
         return text;
     }
@@ -28,10 +31,12 @@ public class FramePage : BaseForm
     public string GetSecondFrameText()
     {
         Logger.Debug("[FRAMES] Switching to Frame 2");
+        
         WaitHelper.WaitForElementBeStable(_frameTwoLocator);
         FrameHelper.SwitchTo(_frameTwoLocator);
         var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
         FrameHelper.SwitchToDefault();
+        
         Logger.Debug($"[FRAMES] Second frame text: '{text}'");
         return text;
     }

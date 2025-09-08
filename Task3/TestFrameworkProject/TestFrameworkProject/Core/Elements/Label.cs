@@ -1,6 +1,6 @@
 using OpenQA.Selenium;
 
-namespace TaskTwoTestProject.Pages;
+namespace TestFrameworkProject.Core.Elements;
 
 public class Label : BaseElement
 {

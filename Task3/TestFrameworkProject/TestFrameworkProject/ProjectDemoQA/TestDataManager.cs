@@ -1,5 +1,5 @@
-using TaskTwoTestProject.Utils;
-using TestFrameworkProject.ProjectDemoQA.Models;
+using TestFrameworkProject.Core.Utils;
+using TestFrameworkProject.ProjectDemoQA.Models.TestData;
 
 namespace TestFrameworkProject.ProjectDemoQA;
 

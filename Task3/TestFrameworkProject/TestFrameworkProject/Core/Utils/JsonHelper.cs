@@ -1,11 +1,11 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils;
 
 public static class JsonHelper
 {
-    private static JsonSerializerOptions _options = new JsonSerializerOptions
+    private static JsonSerializerOptions _options = new()
     {
         PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter() }

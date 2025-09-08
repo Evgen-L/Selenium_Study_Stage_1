@@ -1,11 +1,11 @@
-using TaskTwoTestProject.Utils;
-using TestFrameworkProject.DemoQAPages;
-using TestFrameworkProject.ProjectDemoQA;
+using TestFrameworkProject.Core.Tests;
+using TestFrameworkProject.Core.Utils;
 using TestFrameworkProject.ProjectDemoQA.Models;
-using TestFrameworkProject.ProjectDemoQA.Models.TestData;
 using TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
+using TestFrameworkProject.ProjectDemoQA.Pages;
+using TestFrameworkProject.ProjectDemoQA.Pages.WebTables;
 
-namespace TestFrameworkProject.DemoQATests;
+namespace TestFrameworkProject.ProjectDemoQA.Tests;
 
 public class WebTablesTest : BaseDemoQATest
 {

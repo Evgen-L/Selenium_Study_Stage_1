@@ -1,8 +1,8 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Models;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core.Models;
+using TestFrameworkProject.Core.Utils;
 
-namespace TaskTwoTestProject.Core.DriverBuilders;
+namespace TestFrameworkProject.Core.Driver.DriverBuilders;
 
 public abstract class WebDriverBuilder
 {

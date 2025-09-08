@@ -1,6 +1,6 @@
 using OpenQA.Selenium;
 
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core.Utils;
 
 public static class LocatorsUtility
 {

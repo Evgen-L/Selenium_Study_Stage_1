@@ -1,8 +1,10 @@
 using OpenQA.Selenium;
-using TaskTwoTestProject.Pages;
-using TaskTwoTestProject.Utils;
+using TestFrameworkProject.Core;
+using TestFrameworkProject.Core.Elements;
+using TestFrameworkProject.Core.Utils;
+using TestFrameworkProject.Core.Utils.BrowserUtils;
 
-namespace TestFrameworkProject.DemoQAPages;
+namespace TestFrameworkProject.ProjectDemoQA.Pages;
 
 public class NestedFramesPage : BaseForm
 {

@@ -1,11 +1,10 @@
-using TaskTwoTestProject.Utils;
-using TestFrameworkProject.DemoQAPages;
-using TestFrameworkProject.ProjectDemoQA;
-using TestFrameworkProject.ProjectDemoQA.Models;
-using TestFrameworkProject.ProjectDemoQA.Models.TestData;
+using TestFrameworkProject.Core.Tests;
+using TestFrameworkProject.Core.Utils;
+using TestFrameworkProject.Core.Utils.BrowserUtils;
 using TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
+using TestFrameworkProject.ProjectDemoQA.Pages;
 
-namespace TestFrameworkProject.DemoQATests;
+namespace TestFrameworkProject.ProjectDemoQA.Tests;
 
 public class HandlesTest : BaseDemoQATest
 {

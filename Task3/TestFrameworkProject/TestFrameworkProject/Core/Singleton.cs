@@ -1,4 +1,4 @@
-namespace TaskTwoTestProject.Utils;
+namespace TestFrameworkProject.Core;
 
 public abstract class Singleton<T> where T : class, new()
 {
