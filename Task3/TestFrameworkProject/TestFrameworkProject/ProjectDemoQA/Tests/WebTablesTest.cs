@@ -2,6 +2,8 @@ using TaskTwoTestProject.Utils;
 using TestFrameworkProject.DemoQAPages;
 using TestFrameworkProject.ProjectDemoQA;
 using TestFrameworkProject.ProjectDemoQA.Models;
+using TestFrameworkProject.ProjectDemoQA.Models.TestData;
+using TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
 
 namespace TestFrameworkProject.DemoQATests;
 
@@ -22,11 +24,11 @@ public class WebTablesTest : BaseDemoQATest
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
         
         Logger.Step(2, "Clicking 'Elements' card");
-        homePage.ClickOnCard(testData.Elements.Cards["elements"]);
+        homePage.ClickOnCard(testData.Elements.GetCardName(CardName.Elements));
         Assert.IsTrue(elementsSectionPage.IsLoaded(), "Elements section did not load");
         
         Logger.Step(3, "Clicking 'Web Tables' in left menu");
-        leftMenu.ClickMenuItem(testData.Elements.MenuItems["webTables"]);
+        leftMenu.ClickMenuItem(testData.Elements.GetMenuName(MenuName.WebTables));
         Assert.IsTrue(webTablesPage.IsLoaded(), "Web Tables page did not load");
         
         Logger.Step(4, "Clicking 'Add' button");

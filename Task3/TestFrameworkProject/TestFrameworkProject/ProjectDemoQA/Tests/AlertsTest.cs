@@ -1,6 +1,9 @@
 using TaskTwoTestProject.Utils;
 using TestFrameworkProject.DemoQAPages;
 using TestFrameworkProject.ProjectDemoQA;
+using TestFrameworkProject.ProjectDemoQA.Models;
+using TestFrameworkProject.ProjectDemoQA.Models.TestData;
+using TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
 
 namespace TestFrameworkProject.DemoQATests;
 
@@ -18,15 +21,15 @@ public class AlertsTest : BaseDemoQATest
         Assert.IsTrue(homePage.IsLoaded(), "Home page did not load");
         
         Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
-        homePage.ClickOnCard(testData.Elements.Cards["alertsFrameWindows"]);
+        homePage.ClickOnCard(testData.Elements.GetCardName(CardName.AlertsFrameWindows));
         Assert.IsTrue(elementsSectionPage.IsLoaded(), "Alert section did not load");
         
         Logger.Step(2, "Clicking 'Alerts' in left menu");
-        leftMenu.ClickMenuItem(testData.Elements.MenuItems["alerts"]);
+        leftMenu.ClickMenuItem(testData.Elements.GetMenuName(MenuName.Alerts));
         Assert.IsTrue(alertPage.IsLoaded(), "Alert page did not load");
         
         Logger.Step(3, "Clicking 'See Alert' button");
-        alertPage.ClickButtonByDescription(testData.Elements.Buttons["callAlert"]);
+        alertPage.ClickButtonByDescription(testData.Elements.GetButtonName(ButtonName.CallAlert));
         Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Alert did not appear");
         
         string alertText = AlertHelper.GetAlertText();
@@ -37,7 +40,7 @@ public class AlertsTest : BaseDemoQATest
         Assert.IsFalse(AlertHelper.WaitForAlertPresent(), "Alert did not close after Accept");
         
         Logger.Step(5, "Clicking 'Confirm Box' button");
-        alertPage.ClickButtonByDescription(testData.Elements.Buttons["appearConfirmBox"]);
+        alertPage.ClickButtonByDescription(testData.Elements.GetButtonName(ButtonName.AppearConfirmBox));
         Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Confirm alert did not appear");
         
         alertText = AlertHelper.GetAlertText();
@@ -50,7 +53,7 @@ public class AlertsTest : BaseDemoQATest
         Assert.That(alertPage.GetConfirmResult(), Is.EqualTo(testData.Messages.AlertOk), "Confirm result text mismatch");
         
         Logger.Step(7, "Clicking 'Prompt Box' button");
-        alertPage.ClickButtonByDescription(testData.Elements.Buttons["appearPromptBox"]);
+        alertPage.ClickButtonByDescription(testData.Elements.GetButtonName(ButtonName.AppearPromptBox));
         
         Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Prompt alert did not appear");
         alertText = AlertHelper.GetAlertText();
