@@ -19,7 +19,6 @@ public class FramePage : BaseForm
     {
         Logger.Debug("[FRAMES] Switching to Frame 1");
         
-        WaitHelper.WaitForElementBeStable(_frameOneLocator);
         FrameHelper.SwitchTo(_frameOneLocator);
         var text = new Label(_frameBodyTextLocator, "First Frame Text").GetText();
         FrameHelper.SwitchToDefault();
@@ -32,7 +31,6 @@ public class FramePage : BaseForm
     {
         Logger.Debug("[FRAMES] Switching to Frame 2");
         
-        WaitHelper.WaitForElementBeStable(_frameTwoLocator);
         FrameHelper.SwitchTo(_frameTwoLocator);
         var text = new Label(_frameBodyTextLocator, "Second Frame Text").GetText();
         FrameHelper.SwitchToDefault();

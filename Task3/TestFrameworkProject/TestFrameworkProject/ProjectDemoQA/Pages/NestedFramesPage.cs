@@ -19,7 +19,6 @@ public class NestedFramesPage : BaseForm
     public string GetParentFrameText()
     {
         Logger.Debug("[NESTED FRAMES] Switching to Parent Frame");
-        WaitHelper.WaitForElementBeStable(_parentFrameLocator);
         FrameHelper.SwitchTo(_parentFrameLocator);
         var text = new Label(_frameBodyTextLocator, "Parent Frame Text").GetText();
         FrameHelper.SwitchToDefault();
@@ -30,10 +29,7 @@ public class NestedFramesPage : BaseForm
     public string GetChildFrameText()
     {
         Logger.Debug("[NESTED FRAMES] Switching to Child Frame");
-        WaitHelper.WaitForElementBeStable(_parentFrameLocator);
         FrameHelper.SwitchTo(_parentFrameLocator);
-        
-        WaitHelper.WaitForElementBeStable(_childFrameLocator);
         FrameHelper.SwitchTo(_childFrameLocator);
         
         var text = new Label(_childLabelLocator, "Child Frame Text").GetText(); 

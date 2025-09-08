@@ -1,3 +1,4 @@
+using TestFrameworkProject.Core.Extensions;
 using TestFrameworkProject.Core.Tests;
 using TestFrameworkProject.Core.Utils;
 using TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
@@ -20,28 +21,28 @@ public class FrameTest : BaseDemoQATest
         Assert.That(homePage.IsLoaded(), Is.True, "Home page did not load");
 
         Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
-        homePage.ClickOnCard(testData.Elements.GetCardName(CardName.AlertsFrameWindows));
+        homePage.ClickOnCard(CardName.AlertsFrameWindows.GetDescription());
         Assert.That(elementsSectionPage.IsLoaded(), Is.True, "Alerts, Frame & Windows section did not load");
 
         Logger.Step(2, "Clicking 'Nested Frames'");
-        leftMenu.ClickMenuItem(testData.Elements.GetMenuName(MenuName.NestedFrames));
+        leftMenu.ClickMenuItem(MenuName.NestedFrames.GetDescription());
         Assert.That(nestedFramesPage.IsLoaded(), Is.True, "Nested Frames page did not load");
 
         var parentFrameText = nestedFramesPage.GetParentFrameText();
-        Assert.That(parentFrameText, Is.EqualTo(testData.FrameText.ParentFrame), 
+        Assert.That(parentFrameText, Is.EqualTo(testData.FrameText.ParentFrame),
             "Parent frame text mismatch");
 
         var childFrameText = nestedFramesPage.GetChildFrameText();
-        Assert.That(childFrameText, Is.EqualTo(testData.FrameText.ChildFrame), 
+        Assert.That(childFrameText, Is.EqualTo(testData.FrameText.ChildFrame),
             "Child frame text mismatch");
 
         Logger.Step(3, "Clicking 'Frames'");
-        leftMenu.ClickMenuItem(testData.Elements.GetMenuName(MenuName.Frames));
+        leftMenu.ClickMenuItem(MenuName.Frames.GetDescription());
         Assert.IsTrue(framePage.IsLoaded(), "Frames page did not load");
 
         var firstFrameText = framePage.GetFirstFrameText();
         var secondFrameText = framePage.GetSecondFrameText();
-        
+
         Assert.That(firstFrameText, Is.EqualTo(secondFrameText), "Text in frames mismatch");
     }
 }

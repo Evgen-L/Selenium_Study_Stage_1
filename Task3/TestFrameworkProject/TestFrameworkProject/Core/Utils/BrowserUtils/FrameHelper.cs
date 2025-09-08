@@ -7,6 +7,8 @@ public static class FrameHelper
 {
     public static void SwitchTo(By frameLocator)
     {
+        WaitHelper.WaitForElementBeStable(frameLocator);
+        
         Logger.Debug($"[FRAME SWITCH] locator: {frameLocator} ");
         var frameElement = DriverManager.Instance.GetDriver().FindElement(frameLocator);
         DriverManager.Instance.GetDriver().SwitchTo().Frame(frameElement);

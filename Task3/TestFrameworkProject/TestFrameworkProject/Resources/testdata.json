@@ -19,37 +19,6 @@
       }
     ]
   },
-  "Elements": {
-    "Cards": {
-      "AlertsFrameWindows": "Alerts, Frame & Windows",
-      "Elements": "Elements"
-    },
-    "MenuItems": {
-      "WebTables": "Web Tables",
-      "Links": "Links",
-      "Alerts": "Alerts",
-      "BrowserWindows": "Browser Windows",
-      "NestedFrames": "Nested Frames",
-      "Frames": "Frames"
-    },
-    "Buttons": {
-      "NewTab": "New Tab",
-      "AppearConfirmBox": "On button click, confirm box will appear",
-      "AppearPromptBox": "On button click, prompt box will appear",
-      "CallAlert": "Click Button to see alert"
-    },
-    "Links": {
-      "Home": "Home"
-    }
-  },
-  "Messages": {
-    "samplePageTitle": "Sample Page",
-    "alertNotify": "You clicked a button",
-    "alertConfirm": "Do you confirm action?",
-    "alertOk": "You selected Ok",
-    "alertEnterName": "Please enter your name",
-    "alertYouEntered": "You entered {0}"
-  },
   "Urls": {
     "samplePage": "/sample",
     "homePage": "https://demoqa.com"
