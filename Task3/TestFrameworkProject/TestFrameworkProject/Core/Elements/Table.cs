@@ -25,7 +25,7 @@ public class Table : BaseElement
         ).ToList();
     }
 
-    protected List<IWebElement> GetCellsInRow(IWebElement row)
+    private List<IWebElement> GetCellsInRow(IWebElement row)
     {
         return row.FindElements(_cellLocator).ToList();
     }
