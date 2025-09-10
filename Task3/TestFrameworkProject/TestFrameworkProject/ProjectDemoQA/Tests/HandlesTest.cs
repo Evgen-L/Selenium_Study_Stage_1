@@ -33,7 +33,7 @@ public class HandlesTest : BaseDemoQATest
         var currentHandle = WindowHelper.GetCurrentHandle();
 
         Logger.Step(3, "Clicking 'New Tab' button");
-        browserWindowsPage.ClickOnButton(ButtonName.NewTab.GetDescription());
+        browserWindowsPage.ClickButtonById(ButtonId.NewTab.GetDescription());
         WindowHelper.SwitchToLast();
         Assert.Multiple(() =>
         {

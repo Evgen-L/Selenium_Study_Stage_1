@@ -30,7 +30,7 @@ public class AlertsTest : BaseDemoQATest
         Assert.That(alertPage.WaitForDisplay(), Is.True, "Alert page did not load");
         
         Logger.Step(3, "Clicking 'See Alert' button");
-        alertPage.ClickButtonByDescription(ButtonName.CallAlert.GetDescription());
+        alertPage.ClickButtonById(ButtonId.CallAlert.GetDescription());
         Assert.That(AlertHelper.WaitForAlertPresent(), Is.True, "Alert did not appear");
         
         var alertText = AlertHelper.GetAlertText();
@@ -41,7 +41,7 @@ public class AlertsTest : BaseDemoQATest
         Assert.That(AlertHelper.WaitForAlertPresent(), Is.False, "Alert did not close after Accept");
         
         Logger.Step(5, "Clicking 'Confirm Box' button");
-        alertPage.ClickButtonByDescription(ButtonName.AppearConfirmBox.GetDescription());
+        alertPage.ClickButtonById(ButtonId.AppearConfirmBox.GetDescription());
         Assert.That(AlertHelper.WaitForAlertPresent(), Is.True, "Confirm alert did not appear");
         
         alertText = AlertHelper.GetAlertText();
@@ -56,7 +56,7 @@ public class AlertsTest : BaseDemoQATest
         });
 
         Logger.Step(7, "Clicking 'Prompt Box' button");
-        alertPage.ClickButtonByDescription(ButtonName.AppearPromptBox.GetDescription());
+        alertPage.ClickButtonById(ButtonId.AppearPromptBox.GetDescription());
         
         Assert.IsTrue(AlertHelper.WaitForAlertPresent(), "Prompt alert did not appear");
         alertText = AlertHelper.GetAlertText();

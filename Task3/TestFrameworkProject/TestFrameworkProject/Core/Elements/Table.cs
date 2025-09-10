@@ -21,7 +21,6 @@ public class Table : BaseElement
             .FindElements(_rowLocator);
 
         return allRows.Where(row =>
-            !row.GetAttribute("class").Contains("-padRow") &&
             !string.IsNullOrEmpty(row.Text.Trim())
         ).ToList();
     }

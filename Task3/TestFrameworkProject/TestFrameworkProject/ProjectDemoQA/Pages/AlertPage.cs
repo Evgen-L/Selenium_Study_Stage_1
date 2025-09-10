@@ -10,15 +10,14 @@ public class AlertPage : BaseForm
     private By _confirmResultLocator = By.XPath("//*[@id='confirmResult']");
     private By _promptResultLocator = By.XPath("//*[@id='promptResult']");
     private readonly Label _alertLabel = new(By.XPath("//*[@id='javascriptAlertsWrapper']"), "Alerts");
-    private const string ButtonText = "Click me";
-    private static readonly string ButtonByDescriptionLocator = "//*[contains(., '{0}')]/../following-sibling::*//button[text()='{1}']";
+    private static readonly string ButtonIdLocator = "//*[@id='{0}']";
     protected override string PageTitle => "Alert Form";
     protected override BaseElement UniqueElement => _alertLabel;
 
-    public void ClickButtonByDescription(string descriptionText)
+    public void ClickButtonById(string id)
     {
-        var buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonByDescriptionLocator, descriptionText, ButtonText);
-        var button = new Button(buttonLocator, $"{descriptionText}");
+        var buttonLocator = LocatorsUtility.ConstructXPathLocator(ButtonIdLocator, id);
+        var button = new Button(buttonLocator, $"{id}");
         button.Click();
     }
 
