@@ -8,24 +8,20 @@ public abstract class BaseForm
 {
     protected abstract string PageTitle { get; }
     protected abstract BaseElement UniqueElement { get; }
-    
-    public bool IsLoaded()
-    {
-        return UniqueElement.IsDisplayed();
-    }
 
-    public bool WaitForLoad(TimeSpan? timeout = null)
+    public bool WaitForDisplay()
     {
-        Logger.Debug($"[PAGE] Wait for load {PageTitle}");
+        var timeout = TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.PageLoadingTimeout);
+        Logger.Debug($"[PAGE] Wait for display {PageTitle}");
         try
         {
             WaitHelper.WaitForCondition(_ => UniqueElement.IsDisplayed(), timeout);
-            Logger.Debug($"[PAGE] {PageTitle} successfully loaded");
+            Logger.Debug($"[PAGE] {PageTitle} currently displayed");
             return true;
         }
         catch (WebDriverTimeoutException)
         {
-            Logger.Debug($"[PAGE] {PageTitle} failed to loaded");
+            Logger.Debug($"[PAGE] {PageTitle} NOT currently displayed");
             return false;
         }
     }

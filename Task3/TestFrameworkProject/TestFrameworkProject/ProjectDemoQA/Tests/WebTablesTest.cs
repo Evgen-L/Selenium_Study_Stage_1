@@ -21,19 +21,19 @@ public class WebTablesTest : BaseDemoQATest
 
         Logger.Info($"Starting test for user: {user.FirstName} {user.LastName}");
 
-        Assert.That(homePage.IsLoaded(), Is.True, "Home page did not load");
+        Assert.That(homePage.WaitForDisplay(), Is.True, "Home page did not load");
 
         Logger.Step(1, "Clicking 'Elements' card");
         homePage.ClickOnCard(CardName.Elements.GetDescription());
-        Assert.That(elementsSectionPage.IsLoaded(), Is.True, "Elements section did not load");
+        Assert.That(elementsSectionPage.WaitForDisplay(), Is.True, "Elements section did not load");
 
         Logger.Step(2, "Clicking 'Web Tables' in left menu");
         leftMenu.ClickMenuItem(MenuName.WebTables.GetDescription());
-        Assert.That(webTablesPage.IsLoaded(), Is.True, "Web Tables page did not load");
+        Assert.That(webTablesPage.WaitForDisplay(), Is.True, "Web Tables page did not load");
 
         Logger.Step(3, "Clicking 'Add' button");
         webTablesPage.ClickAddButton();
-        Assert.That(registrationForm.WaitForLoad(), Is.True, "Registration form did not open");
+        Assert.That(registrationForm.WaitForDisplay(), Is.True, "Registration form did not open");
 
         Logger.Step(4, "Filling registration form");
         registrationForm.EnterUserData(user);

@@ -19,15 +19,15 @@ public class AlertsTest : BaseDemoQATest
         var elementsSectionPage = new ElementsSectionPage();
         var alertPage = new AlertPage();
 
-        Assert.That(homePage.IsLoaded(), Is.True, "Home page did not load");
+        Assert.That(homePage.WaitForDisplay(), Is.True, "Home page did not load");
         
         Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
         homePage.ClickOnCard(CardName.AlertsFrameWindows.GetDescription());
-        Assert.That(elementsSectionPage.IsLoaded(), Is.True, "Alert section did not load");
+        Assert.That(elementsSectionPage.WaitForDisplay(), Is.True, "Alert section did not load");
         
         Logger.Step(2, "Clicking 'Alerts' in left menu");
         leftMenu.ClickMenuItem(MenuName.Alerts.GetDescription());
-        Assert.That(alertPage.IsLoaded(), Is.True, "Alert page did not load");
+        Assert.That(alertPage.WaitForDisplay(), Is.True, "Alert page did not load");
         
         Logger.Step(3, "Clicking 'See Alert' button");
         alertPage.ClickButtonByDescription(ButtonName.CallAlert.GetDescription());

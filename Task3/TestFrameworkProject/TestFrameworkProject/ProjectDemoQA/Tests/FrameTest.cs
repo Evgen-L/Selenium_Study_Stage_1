@@ -18,15 +18,15 @@ public class FrameTest : BaseDemoQATest
         var nestedFramesPage = new NestedFramesPage();
         var framePage = new FramePage();
 
-        Assert.That(homePage.IsLoaded(), Is.True, "Home page did not load");
+        Assert.That(homePage.WaitForDisplay(), Is.True, "Home page did not load");
 
         Logger.Step(1, "Clicking 'Alerts, Frame & Windows' card");
         homePage.ClickOnCard(CardName.AlertsFrameWindows.GetDescription());
-        Assert.That(elementsSectionPage.IsLoaded(), Is.True, "Alerts, Frame & Windows section did not load");
+        Assert.That(elementsSectionPage.WaitForDisplay(), Is.True, "Alerts, Frame & Windows section did not load");
 
         Logger.Step(2, "Clicking 'Nested Frames'");
         leftMenu.ClickMenuItem(MenuName.NestedFrames.GetDescription());
-        Assert.That(nestedFramesPage.IsLoaded(), Is.True, "Nested Frames page did not load");
+        Assert.That(nestedFramesPage.WaitForDisplay(), Is.True, "Nested Frames page did not load");
 
         var parentFrameText = nestedFramesPage.GetParentFrameText();
         Assert.That(parentFrameText, Is.EqualTo(testData.FrameText.ParentFrame),
@@ -38,7 +38,7 @@ public class FrameTest : BaseDemoQATest
 
         Logger.Step(3, "Clicking 'Frames'");
         leftMenu.ClickMenuItem(MenuName.Frames.GetDescription());
-        Assert.IsTrue(framePage.IsLoaded(), "Frames page did not load");
+        Assert.That(framePage.WaitForDisplay(), Is.True, "Frames page did not load");
 
         var firstFrameText = framePage.GetFirstFrameText();
         var secondFrameText = framePage.GetSecondFrameText();
