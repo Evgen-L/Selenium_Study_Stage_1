@@ -9,7 +9,7 @@ public abstract class BaseElement
     protected By _locator;
     public string Name { get; }
 
-    public BaseElement(By locator, string name)
+    protected BaseElement(By locator, string name)
     {
         _locator = locator;
         Name = name;
@@ -27,15 +27,10 @@ public abstract class BaseElement
         catch (ElementNotInteractableException)
         {
             Logger.Debug($"[FAILED CLICK] {GetType().Name}: {Name} (ElementNotInteractableException) Trying again with scroll to element");
-            ScrollToElementWithClick();
+            JsScriptHelper.ScrollToElement(DriverManager.Instance.GetDriver().FindElement(_locator));
+            DriverManager.Instance.GetDriver().FindElement(_locator).Click();
             LogSuccessClickMade();
         }
-    }
-
-    private void ScrollToElementWithClick()
-    {
-        JsScriptHelper.ScrollToElement(DriverManager.Instance.GetDriver().FindElement(_locator));
-        DriverManager.Instance.GetDriver().FindElement(_locator).Click();
     }
 
     public string GetText()
