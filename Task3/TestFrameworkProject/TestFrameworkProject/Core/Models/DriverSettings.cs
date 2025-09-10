@@ -7,6 +7,7 @@ public class DriverSettings
     public int Timeout { get; set; }
     public int ExpandSecondsTimeout { get; set; }
     public int PageLoadingTimeout { get; set; }
+    public int ElementStableTimeout { get; set; }
     public required string HomeUrl { get; set; }
     public bool Maximize { get; set; }
     public bool Incognito { get; set; }

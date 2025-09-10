@@ -7,6 +7,7 @@
       "Timeout": 5,
       "ExpandSecondsTimeout": 3,
       "PageLoadingTimeout": 4,
+      "ElementStableTimeout": 5,
       "Locale": "en-US",
       "HomeUrl": "https://demoqa.com/",
       "LoadStrategy": "Eager"
