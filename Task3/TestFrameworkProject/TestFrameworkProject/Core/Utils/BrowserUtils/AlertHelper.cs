@@ -9,8 +9,7 @@ public static class AlertHelper
     {
         try
         {
-            var timeout = TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.AlertPresentTimeout);
-            WaitForAlert(timeout);
+            WaitForAlert();
             Logger.Debug("[ALERT] Alert is present");
             return true;
         }
@@ -46,9 +45,10 @@ public static class AlertHelper
         DriverManager.Instance.GetDriver().SwitchTo().Alert().SendKeys(text);
     }
     
-    private static IAlert? WaitForAlert(TimeSpan? timeout = null)
+    private static IAlert? WaitForAlert()
     {
         Logger.Debug("[WAIT] Waiting for alert to be present");
+        var timeout = TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.AlertPresentTimeout);
         return WaitHelper.WaitForCondition(driver =>
         {
             try
