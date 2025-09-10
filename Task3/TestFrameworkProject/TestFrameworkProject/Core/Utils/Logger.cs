@@ -74,7 +74,7 @@ public static class Logger
 
     public static void EndTest(string testName, bool passed = true)
     {
-        string status = passed ? "PASSED" : "FAILED";
+        var status = passed ? "PASSED" : "FAILED";
         Info($"============  {testName}  ============");
         Info($"============  {status}  ============");
         Info("============  TEST ENDED ============\n");

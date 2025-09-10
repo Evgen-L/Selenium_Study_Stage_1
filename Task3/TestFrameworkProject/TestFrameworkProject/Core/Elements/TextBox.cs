@@ -11,7 +11,7 @@ public class TextBox : BaseElement
     public void TypeText(string text)
     {
         Logger.Debug($"[TYPE TEXT] {Name} = '{text}'");
-        IWebElement element = DriverManager.Instance.GetDriver().FindElement(_locator);
+        var element = DriverManager.Instance.GetDriver().FindElement(_locator);
         element.Clear();
         element.SendKeys(text);
     }
