@@ -20,22 +20,6 @@ public static class WaitHelper
         return wait.Until(condition);
     }
     
-    public static IAlert? WaitForAlert(TimeSpan? timeout = null)
-    {
-        Logger.Debug("[WAIT] Waiting for alert to be present");
-        return WaitForCondition(driver =>
-        {
-            try
-            {
-                return driver.SwitchTo().Alert();
-            }
-            catch (NoAlertPresentException)
-            {
-                return null;
-            }
-        }, timeout);
-    }
-    
     public static bool WaitForElementBeStable(By locator)
     {
         return WaitForCondition(driver =>

@@ -5,11 +5,12 @@ namespace TestFrameworkProject.Core.Utils.BrowserUtils;
 
 public static class AlertHelper
 {
-    public static bool WaitForAlertPresent(TimeSpan? timeout = null)
+    public static bool WaitForAlertPresent()
     {
         try
         {
-            WaitHelper.WaitForAlert(timeout);
+            var timeout = TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.AlertPresentTimeout);
+            WaitForAlert(timeout);
             Logger.Debug("[ALERT] Alert is present");
             return true;
         }
@@ -43,5 +44,21 @@ public static class AlertHelper
     {
         Logger.Debug($"[ALERT] Sending keys to alert: '{text}'");
         DriverManager.Instance.GetDriver().SwitchTo().Alert().SendKeys(text);
+    }
+    
+    private static IAlert? WaitForAlert(TimeSpan? timeout = null)
+    {
+        Logger.Debug("[WAIT] Waiting for alert to be present");
+        return WaitHelper.WaitForCondition(driver =>
+        {
+            try
+            {
+                return driver.SwitchTo().Alert();
+            }
+            catch (NoAlertPresentException)
+            {
+                return null;
+            }
+        }, timeout);
     }
 }
