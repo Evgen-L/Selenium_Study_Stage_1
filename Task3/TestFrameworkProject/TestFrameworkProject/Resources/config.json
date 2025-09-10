@@ -6,6 +6,7 @@
       "Incognito": true,
       "Timeout": 5,
       "ExpandSecondsTimeout": 3,
+      "PageLoadingTimeout": 4,
       "Locale": "en-US",
       "HomeUrl": "https://demoqa.com/",
       "LoadStrategy": "Eager"
