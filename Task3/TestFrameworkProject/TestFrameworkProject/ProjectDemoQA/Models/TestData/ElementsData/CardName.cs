@@ -1,10 +1,12 @@
+using DescriptionAttribute = System.ComponentModel.DescriptionAttribute;
+
 namespace TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
 
 public enum CardName
 {
-    [System.ComponentModel.Description("Alerts, Frame & Windows")]
+    [Description("Alerts, Frame & Windows")]
     AlertsFrameWindows,
 
-    [System.ComponentModel.Description("Elements")]
+    [Description("Elements")]
     Elements
 }

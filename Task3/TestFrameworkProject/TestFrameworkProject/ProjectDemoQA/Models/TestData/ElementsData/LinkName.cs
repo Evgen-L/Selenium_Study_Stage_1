@@ -1,7 +1,9 @@
+using DescriptionAttribute = System.ComponentModel.DescriptionAttribute;
+
 namespace TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
 
 public enum LinkName
 {
-    [System.ComponentModel.Description("Home")]
+    [Description("Home")]
     Home
 }

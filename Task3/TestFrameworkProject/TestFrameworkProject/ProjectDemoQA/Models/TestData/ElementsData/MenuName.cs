@@ -1,21 +1,24 @@
+using DescriptionAttribute = System.ComponentModel.DescriptionAttribute;
+
 namespace TestFrameworkProject.ProjectDemoQA.Models.TestData.ElementsData;
+
 public enum MenuName
 {
-    [System.ComponentModel.Description("Web Tables")]
+    [Description("Web Tables")]
     WebTables,
         
-    [System.ComponentModel.Description("Links")]
+    [Description("Links")]
     Links,
         
-    [System.ComponentModel.Description("Alerts")]
+    [Description("Alerts")]
     Alerts,
         
-    [System.ComponentModel.Description("Browser Windows")]
+    [Description("Browser Windows")]
     BrowserWindows,
         
-    [System.ComponentModel.Description("Nested Frames")]
+    [Description("Nested Frames")]
     NestedFrames,
         
-    [System.ComponentModel.Description("Frames")]
+    [Description("Frames")]
     Frames
 }
