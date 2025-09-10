@@ -10,7 +10,7 @@ public class EdgeDriverBuilder : WebDriverBuilder
     public override IWebDriver Build(DriverSettings settings)
     {
         LogBuild();
-        EdgeOptions options = new EdgeOptions();
+        var options = new EdgeOptions();
         
         options.PageLoadStrategy = settings.LoadStrategy;
 
