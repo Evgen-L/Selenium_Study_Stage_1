@@ -10,11 +10,11 @@ public class LinksPage : BaseForm
     private readonly Label _linksLabel = new(By.XPath("//*[@id='linkWrapper']"), "Links");
     protected override string PageTitle => "Links Form";
     protected override BaseElement UniqueElement => _linksLabel;
-    private const string  LinkLocator = "//a[text()='{0}']";
+    private const string  LinkIdLocator = "//a[@id='{0}']";
     
-    public void OpenLink(string linkName)
+    public void OpenLinkById(string linkName)
     {
-        var linkLocator = LocatorsUtility.ConstructXPathLocator(LinkLocator, linkName);
+        var linkLocator = LocatorsUtility.ConstructXPathLocator(LinkIdLocator, linkName);
         var link = new Link(linkLocator, linkName);
         link.Click();
     }

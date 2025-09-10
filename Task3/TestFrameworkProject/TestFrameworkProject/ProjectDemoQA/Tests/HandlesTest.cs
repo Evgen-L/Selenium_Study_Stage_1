@@ -53,7 +53,7 @@ public class HandlesTest : BaseDemoQATest
         currentHandle = WindowHelper.GetCurrentHandle();
 
         Logger.Step(6, "Opening 'Home' link in new tab");
-        linksPage.OpenLink(LinkName.Home.GetDescription());
+        linksPage.OpenLinkById(LinkId.Home.GetDescription());
         WindowHelper.SwitchToLast();
         Assert.Multiple(() =>
         {
