@@ -26,18 +26,15 @@ public abstract class BaseForm
         }
     }
     
-    public bool WaitForClosed(TimeSpan? timeout = null)
+    public bool WaitForDisappear()
     {
-        Logger.Debug($"[PAGE] Wait for close {PageTitle}");
         try
         {
-            WaitHelper.WaitForCondition(_ => !UniqueElement.IsDisplayed(), timeout);
-            Logger.Debug($"[PAGE] {PageTitle} successfully closed");
+            WaitHelper.WaitForCondition(_ => !WaitForDisplay());
             return true;
         }
         catch (WebDriverTimeoutException)
         {
-            Logger.Debug($"[PAGE] {PageTitle} failed to close");
             return false;
         }
     }

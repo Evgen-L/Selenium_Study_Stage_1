@@ -40,7 +40,7 @@ public class WebTablesTest : BaseDemoQATest
         registrationForm.ClickSubmitForm();
         Assert.Multiple(() =>
         {
-            Assert.That(registrationForm.WaitForClosed(), Is.True, "Registration form did not close");
+            Assert.That(registrationForm.WaitForDisappear(), Is.True, "Registration form did not close");
             Assert.That(webTablesPage.WaitForUserAppear(user), Is.True,
                 $"User {user.FirstName} {user.LastName} did not appear in table");
         });
