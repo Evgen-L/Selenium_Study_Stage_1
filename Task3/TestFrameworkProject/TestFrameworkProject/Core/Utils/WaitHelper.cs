@@ -36,13 +36,13 @@ public static class WaitHelper
         }, timeout);
     }
     
-    public static bool WaitForElementBeStable(By locator, TimeSpan? timeout = null)
+    public static bool WaitForElementBeStable(By locator)
     {
         return WaitForCondition(driver =>
         {
             var element = driver.FindElement(locator);
             return !IsStale(element);
-        }, timeout);
+        }, TimeSpan.FromSeconds(ConfigManager.Instance.GetConfig().DriverConfig.DriverSettings.ElementStableTimeout));
     }
     
     private static bool IsStale(IWebElement element)
